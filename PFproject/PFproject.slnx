@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="ConsoleApplication1/ConsoleApplication1.vcxproj" />
+  <Project Path="PFproject/PFproject.vcxproj" Id="4f87a1f7-20c5-4bb0-9d92-57484b4f506e" />
 </Solution>
