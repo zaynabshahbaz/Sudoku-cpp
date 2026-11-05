@@ -6,6 +6,7 @@ using namespace std;
 int main()
 {
         cout << "We are amking suduko!!!!!";
+        cout << " ";
 }
 
 // Run program: Ctrl + F5 or Debug > Start Without Debugging menu
