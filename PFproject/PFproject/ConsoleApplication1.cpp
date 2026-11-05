@@ -5,13 +5,7 @@
 using namespace std;
 int main()
 {
-<<<<<<< HEAD
-    cout << "Hello World!\n";
-    cout << "This is testing";
-=======
-    
-    std::cout << "Hello World!\n";
->>>>>>> def48f428cc633b5f0e8fff0854afebee42679ab
+        cout << "We are amking suduko!!!!!";
 }
 
 // Run program: Ctrl + F5 or Debug > Start Without Debugging menu
