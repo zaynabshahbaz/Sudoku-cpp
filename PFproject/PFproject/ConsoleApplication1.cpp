@@ -12,4 +12,24 @@ using namespace std;
  void is_valid_board();
  void is_valid_input();
  //member 2 module:
- void pr
+ void find_empty_cell();
+ void solve_sudoku();
+ void count_solutions();
+ void is_puzzle_solvable();
+ void fill_diagnol_boxes();
+ void fill_remainig();
+ void generate_full_board();
+ void remove_numbers();
+ //member 3 module:
+ void place_number();
+ void remove_number();
+ void is_fixed_cell();
+ void check_mistake();
+ void set_difficulty();
+ void check_win();
+ void reset_game();
+ void get_hint();
+ void calculate_score();
+
+
+
