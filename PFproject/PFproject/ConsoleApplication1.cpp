@@ -1,21 +1,15 @@
-// ConsoleApplication1.cpp : This file contains the 'main' function. Program execution begins and ends there.
-//
-
-#include <iostream>
+ 
+#include<iostream>
 using namespace std;
-int main()
-{
-        cout << "We are amking suduko!!!!!";
-        cout << " ";
-}
-
-// Run program: Ctrl + F5 or Debug > Start Without Debugging menu
-// Debug program: F5 or Debug > Start Debugging menu
-
-// Tips for Getting Started: 
-//   1. Use the Solution Explorer window to add/manage files
-//   2. Use the Team Explorer window to connect to source control
-//   3. Use the Output window to see build output and other messages
-//   4. Use the Error List window to view errors
-//   5. Go to Project > Add New Item to create new code files, or Project > Add Existing Item to add existing code files to the project
-//   6. In the future, to open this project again, go to File > Open > Project and select the .sln file
+//member 1 module:
+ void initialize_board();
+ void load_puzzle();
+ void copy_board();
+ void is_valid_row();
+ void is_valid_column();
+ void is_valid_box();
+ void is_safe();
+ void is_valid_board();
+ void is_valid_input();
+ //member 2 module:
+ void pr
