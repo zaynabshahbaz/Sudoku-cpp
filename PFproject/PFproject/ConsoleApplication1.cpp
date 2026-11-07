@@ -3,11 +3,12 @@
 using namespace std;
 void initialzieBoard(int game[9][9], int level);
 void copyBoard(int source[9][9], int result[9][9]);
- void is_valid_row();
- void is_valid_column();
- void is_valid_box();
- void is_safe();
- void is_valid_board();
+bool validR(int board[9][9], int n, int row);
+bool validC(int board[9][9], int n, int col);
+bool validB(int board[9][9], int n, int row, int col);
+bool safe(int board[9][9], int n, int row, int col);
+bool validInput(int n);
+
  void is_valid_input();
  //member 2 module:
  void find_empty_cell();
@@ -93,4 +94,59 @@ void copyBoard(int source[9][9], int result[9][9]);
              result[row][col] = source[row][col];
          }
      }
+ }
+ bool validR(int board[9][9], int n, int row) //n is the number that user entered
+ {
+     for (int col = 0;col < 9;col++)
+     {
+         if (board[row][col] == n)
+         {
+             return false;
+         }
+     }
+     return true;
+ }
+ bool validC(int board[9][9], int n, int col) 
+ {
+     for (int row = 0;row < 9;row++)
+     {
+         if (board[row][col] == n)
+         {
+             return false;
+         }
+     }
+     return true;
+ }
+ bool validB(int board[9][9], int n, int row, int col)
+ {
+     int startR = (row / 3) * 3;
+     int startC = (col / 3) * 3;
+     for (int i = startR;i < startR + 3;i++)
+     {
+         for (int j = startC;j < startC + 3;j++)
+         {
+             if (board[i][j] == n)
+             {
+                 return false;
+             }
+         }
+
+     }
+     return true;
+ }
+ bool safe(int board[9][9], int n, int row, int col)
+ {
+     if (validR(board, n, row) && validC(board, n, col) && validB(board, n, row, col))
+     {
+         return true;
+     }
+     return false;
+ }
+ bool validInput(int n)
+ {
+     if (n < 1 || n>9)
+     {
+         return false;
+     }
+     return true;
  }
