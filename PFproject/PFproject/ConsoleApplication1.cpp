@@ -2,7 +2,7 @@
 #include<iostream>
 using namespace std;
 void initialzieBoard(int game[9][9], int level);
-void copyBoard(int source[9][9], int result[9][9]);
+void copy_board(int source[9][9], int result[9][9]);
 bool validR(int board[9][9], int n, int row);
 bool validC(int board[9][9], int n, int col);
 bool validB(int board[9][9], int n, int row, int col);
@@ -32,14 +32,15 @@ bool validInput(int n);
 
  int main()
  {
-     int game[9][9];
+     int board[9][9],game[9][9];
      int level;
      cout << "Enter level number(-1 for easy,0 for medium ,1 for hard)";
      cin >> level;
-     initialzieBoard(game, level);
+     initialzieBoard(board, level);
+     copy_board(board, game);
 
  }
- void initialzieBoard(int game[9][9], int level)
+ void initialzieBoard(int board[9][9], int level)
  {
      int easy[9][9] = {
          { 1,8,6,0,0,0,0,0,5 },
@@ -76,14 +77,14 @@ bool validInput(int n);
      };
      if (level == -1)
      {
-         copyBoard(easy, game);
+         copyBoard(easy, board);
      }
      else if (level == 0)
      {
-         copyBoard(medium, game);
+         copyBoard(medium, board);
      }
      else
-         copyBoard(hard, game);
+         copyBoard(hard, board);
  }
  void copyBoard(int source[9][9], int result[9][9])
  {
