@@ -22,8 +22,8 @@ bool validInput(int n);
  //member 3 module:
  void place_number();
  void remove_number();
- void is_fixed_cell();
- void check_mistake();
+ bool is_fixed_cell();
+ bool check_mistake();
  void set_difficulty();
  void check_win();
  void reset_game();
@@ -161,7 +161,7 @@ bool validInput(int n);
 
      //MEMBER 3
 
-     int place_number(int board[9][9], int game[9][9],int row, int column, int number) {
+     void place_number(int board[9][9], int game[9][9],int row, int column, int number) {
 
 
         int x= is_fixed_cell(board, row, column);
@@ -180,6 +180,9 @@ bool validInput(int n);
             cout << "Wrong Move!" << endl;
             return 0;
         }
+        board[row][column] = n;
+        cout << "Number placed!" << endl;
+
 
 
      }
