@@ -25,7 +25,7 @@ bool validInput(int n);
  bool is_fixed_cell();
  bool check_mistake();
  void set_difficulty();
- void check_win();
+ bool check_win();
  void reset_game();
  void get_hint();
  void calculate_score();
@@ -39,6 +39,33 @@ bool validInput(int n);
      cin >> level;
      initialzieBoard(board, level);
      copy_board(board, game);
+
+     int row, column, number;
+     int option;
+
+     cout << "Enter 1 for entering a number and 0 for removing a number: ";
+     cin >> option;
+
+     cout << "Enter the row (1-9) :";
+     cin >> row;
+     row--;
+
+     cout << "Enter the column (1-9) :";
+     cin >> column;
+     column--;
+
+     cout << "Enter teh number: ";
+     cin >> number;
+
+     if (option == 1) {
+         place_number(board, game, row, column,number);
+     }
+     else {
+         remove_number(board, game, row, column);
+     }
+     if (check_win(game, solution/*solution board by zainab*/)) {
+         cout << "You Won!";
+     }
 
  }
  void initialzieBoard(int board[9][9], int level)
@@ -205,3 +232,34 @@ bool validInput(int n);
          }
 
      }
+     void remove_number(int board[9][9], int game[9][9], int row, int column) {
+         int x = is_fixed_cell(board, row, column);
+         if (x) {
+             cout << "It is a fixed cell!";
+             return 0;
+
+         }
+         game[row][column] = 0;
+         cout << "Number removed successfuly! ";
+     }
+     bool check_win(int game[9][9], int solution[9][9]) {
+         for (int i = 0;i < 9;i++) {
+             for (int j = 0;j < 9;j++{
+                 if (game[i][j] != solution[i][j]) {
+                     cout<<"Error somewhere! ";
+                     return false;
+                 }
+
+                 if(game[i][j]==0) {
+                     cout<<"There is still an empty cell!";
+                     return false;
+
+                 }
+             }
+        
+
+         }
+         return true;
+     }
+
+
