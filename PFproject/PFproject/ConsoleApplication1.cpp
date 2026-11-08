@@ -196,11 +196,12 @@ bool validInput(int n);
      }
      bool check_mistake(int game[9][9], int row, int column, int number) {
          int z = safe(game, number, row, column) {
-             if(!z){
-        
+             if (!z) {
+
                  return true;
              }
              else
                  return false;
+         }
 
      }
