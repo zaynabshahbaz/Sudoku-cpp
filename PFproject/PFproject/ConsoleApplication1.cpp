@@ -11,14 +11,14 @@ bool validInput(int n);
 
  void is_valid_input();
  //member 2 module:
- void find_empty_cell();
- void solve_sudoku();
- void count_solutions();
- void is_puzzle_solvable();
- void fill_diagnol_boxes();
- void fill_remainig();
- void generate_full_board();
- void remove_numbers();
+ bool find_empty_cell(int board[9][9],int &row,int &col);//calling by reference so that the solver knows the coordinates on which candidate innput value can be put
+ bool solve_sudoku(int board[9][9]);//it will use backtracking to see if there are still empty spots on the grid,if not it will return 0
+ int count_solutions(int board[9][9],int &count);//will track no of valid answers across all recursive calls
+ bool is_puzzle_solvable(int board[9][9]);
+ void fill_diagnol_boxes(int board[9][9]);
+ bool fill_remainig(int board[9][9]);
+ void generate_full_board(int board[9][9]);
+ void remove_numbers(int board[9][9],int remove_cells);
  //member 3 module:
  void place_number();
  void remove_number();
@@ -43,7 +43,7 @@ bool validInput(int n);
  {
      int easy[9][9] = {
          { 1,8,6,0,0,0,0,0,5 },
-         { 0,0,5,0,0,0,1,0,4 },
+         { 0,0,5,0,0,0,1,0,4 },  
          { 0,9,0,0,0,1,0,0,0 },
          { 0,5,0,1,0,2,0,8,0 },
          { 0,0,1,4,0,0,7,0,0 },
