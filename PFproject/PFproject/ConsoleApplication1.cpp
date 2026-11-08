@@ -151,3 +151,8 @@ bool validInput(int n);
      }
      return true;
  }
+ bool find_empty_cell(int board[9][9], int& roe, int& col) {
+     for (row = 0;row < 9;row++) {
+         for (col = 0;col < 9;col++) {
+             if (board[row][col] == 0) { return 1; }}
+     }return 0;//outdise all loops that means if it returns false that means all the locations are filled }
