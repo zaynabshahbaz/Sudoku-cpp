@@ -32,6 +32,7 @@ bool validInput(int n);
 
  int main()
  {
+
      int board[9][9],game[9][9];
      int level;
      cout << "Enter level number(-1 for easy,0 for medium ,1 for hard)";
@@ -156,3 +157,47 @@ bool validInput(int n);
          for (col = 0;col < 9;col++) {
              if (board[row][col] == 0) { return 1; }}
      }return 0;//outdise all loops that means if it returns false that means all the locations are filled }
+
+
+     //MEMBER 3
+
+     int place_number(int board[9][9], int game[9][9],int row, int column, int number) {
+
+
+        int x= is_fixed_cell(board, row, column);
+        if (x) {
+            cout << "It is a fixed cell!" << endl;
+            return 0;
+        }
+        int t= validInput(number);
+        if (t) {
+            cout << "Invalid number!";
+            return 0;
+        }
+
+        int y= check_mistake(game,row,column,number);
+        if (y) {
+            cout << "Wrong Move!" << endl;
+            return 0;
+        }
+
+
+     }
+     bool is_fixed_cell(int board[9][9], int row, int column) {
+         if (board[row][column] == 0)
+             return false;
+
+         else
+             return true;
+
+     }
+     bool check_mistake(int game[9][9], int row, int column, int number) {
+         int z = safe(game, number, row, column) {
+             if(!z){
+        
+                 return true;
+             }
+             else
+                 return false;
+
+     }
