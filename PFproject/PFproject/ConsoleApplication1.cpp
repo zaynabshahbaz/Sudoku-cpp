@@ -1,6 +1,7 @@
  
 #include<iostream>
 using namespace std;
+int count = 0;//global varoiable used in count_solutions functions
 void initialzieBoard(int game[9][9], int level);
 void copy_board(int source[9][9], int result[9][9]);
 bool validR(int board[9][9], int n, int row);
@@ -13,7 +14,7 @@ bool validInput(int n);
  //member 2 module:
  bool find_empty_cell(int board[9][9],int &row,int &col);//calling by reference so that the solver knows the coordinates on which candidate innput value can be put
  bool solve_sudoku(int board[9][9]);//it will use backtracking to see if there are still empty spots on the grid,if not it will return 0
- int count_solutions(int board[9][9],int &count);//will track no of valid answers across all recursive calls
+ void count_solutions(int board[9][9],int &count);//will track no of valid answers across all recursive calls
  bool is_puzzle_solvable(int board[9][9]);
  void fill_diagnol_boxes(int board[9][9]);
  bool fill_remainig(int board[9][9]);
@@ -195,33 +196,60 @@ bool validInput(int n);
 
  //this function will be used at two events,1. at start for puzzle generation to make sure exactly one solvable puzzle exists, 2. when user asks for hint 
      //solve sudoku by backtracking, bool is false if invalidation causes backtracking and true if grid is solved
-     bool solve_sudoku(int board[9][9]) {
-         int r;
-         int c;
-             //traversal order is row by row
-         if (!find_empty_cell(board, r, c) { return true; }
-         for (int n = 1; n <= 9; n++) {
+ bool solve_sudoku(int board[9][9]) {//its backtraking checks if the active board is valid and slvabke
+     int r;
+     int c;
+     //traversal order is row by row
+     if (!find_empty_cell(board, r, c)) { return true; }
+     for (int n = 1; n <= 9; n++) {
 
-                 //if numbers passes validation cjeck or row,col and sub grid
-                 if (safe(board, r, c, n)) {
+         //if numbers passes validation cjeck or row,col and sub grid
+         if (safe(board, n,r,c)) {
 
-                     // Tentative Assignment
-                     board[r][c] = n;
+             // Tentative Assignment
+             board[r][c] = n;
 
-                     // recursion
-                     if (solve_sudoku(board, r, c + 1)) {
-                         return true;
-                     }
-
-                     // bacjtracking(removed n from this cell back to 0)
-                     board[r][c] = 0;
-                 }
+             // recursion
+             if (solve_sudoku(board)) {
+                 return true;
              }
 
-             // returning false (wrong path)
-             return 0;
+             // bacjtracking(removed n from this cell back to 0)
+             board[r][c] = 0;
          }
+     }
 
+     // returning false (wrong path)
+     return 0;
+ }
+ //this backtrack forces the loop to keep searching for other valid answers after finding one valid answer
+ void count_solutions(int board[9][9], int& count) {
+
+     if (count > 1) {
+         return;//if exactly one solution donot exist then it it will stop the search to save time
+     }
+
+     int r, c;
+
+
+     if (!find_empty_cell(board, r, c)) {
+         count++; // all cells are filled so it increment count to exactly 1(success)
+         return;
+     }
+
+
+     for (int n = 1; n <= 9; n++) if (safe(board, n, r, c)) {
+
+         board[r][c] = n; // Tentative placement
+
+         //recursion
+         count_solutions(board, count);
+
+         //even after finding one valid solution we are wiping off cells to find secondary valid answers
+         // This forces the loop to try the next digits and scan for alternative solutions.
+         board[r][c] = 0;
+     }
+ }
      //MEMBER 3
 
      void place_number(int board[9][9], int game[9][9],int row, int column, int number,int count1,int count3) {
