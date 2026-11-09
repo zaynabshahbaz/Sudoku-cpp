@@ -20,19 +20,21 @@ bool validInput(int n);
  void generate_full_board(int board[9][9]);
  void remove_numbers(int board[9][9],int remove_cells);
  //member 3 module:
- void place_number();
- void remove_number();
- bool is_fixed_cell();
- bool check_mistake();
+ void place_number(int board[9][9], int game[9][9], int row, int column, int number,int count1,int count3);
+ void remove_number(int board[9][9], int game[9][9], int row, int column);
+ bool is_fixed_cell(int board[9][9], int row, int column);
+ bool check_mistake(int game[9][9], int row, int column, int number);
  void set_difficulty();
- bool check_win();
- void reset_game();
- void get_hint();
- void calculate_score();
+ bool check_win(int game[9][9], int solution[9][9]);
+ void reset_game(int board[9][9], int game[9][9]);
+ void get_hint(int board[9][9], int game[9][9], int solution[9][9], int row, int column,int count2);
+ int calculate_score(int count1, int count2, int count3);
 
  int main()
  {
-
+     int count1 = 0;
+     int count2 = 0;
+     int count3 = 0;
      int board[9][9],game[9][9];
      int level;
      cout << "Enter level number(-1 for easy,0 for medium ,1 for hard)";
@@ -54,18 +56,21 @@ bool validInput(int n);
      cin >> column;
      column--;
 
-     cout << "Enter teh number: ";
+     cout << "Enter the number: ";
      cin >> number;
 
      if (option == 1) {
-         place_number(board, game, row, column,number);
+         place_number(board, game, row, column,number,count1,count3);
      }
      else {
          remove_number(board, game, row, column);
      }
+
      if (check_win(game, solution/*solution board by zainab*/)) {
          cout << "You Won!";
      }
+     cout<<"Your score is: "<< calculate_score(count1, count2, count3);
+
 
  }
  void initialzieBoard(int board[9][9], int level)
@@ -114,7 +119,7 @@ bool validInput(int n);
      else
          copyBoard(hard, board);
  }
- void copyBoard(int source[9][9], int result[9][9])
+ void copy_board(int source[9][9], int result[9][9])
  {
      for (int row = 0;row < 9;row++)
      {
@@ -188,8 +193,8 @@ bool validInput(int n);
 
      //MEMBER 3
 
-     void place_number(int board[9][9], int game[9][9],int row, int column, int number) {
-
+     void place_number(int board[9][9], int game[9][9],int row, int column, int number,int count1,int count3) {
+         
 
         int x= is_fixed_cell(board, row, column);
         if (x) {
@@ -205,10 +210,12 @@ bool validInput(int n);
         int y= check_mistake(game,row,column,number);
         if (y) {
             cout << "Wrong Move!" << endl;
+            count3++;
             return 0;
         }
         board[row][column] = n;
         cout << "Number placed!" << endl;
+        count1++;
 
 
 
@@ -261,5 +268,33 @@ bool validInput(int n);
          }
          return true;
      }
+     void reset_game(int board[9][9], int game[9][9]) {
+         copy_board(board, game);
+         cout << "Game reset! ";
 
+
+     }
+     void get_hint(int board[9][9], int game[9][9], int solution[9][9], int row, int column,int count2) {
+         int x = is_fixed_cell(board, row, column);
+         if (x) {
+             cout << "It is a fixed cell! ";
+         }
+         if (game[row][column] == 0) {
+             game[row][column] = solution[row][column];
+             cout << "Hint prvided! ";
+         }
+         else {
+             cout << "Cell is already filled! ";
+             return 0;
+         }
+         count2++;
+
+     }
+     int calculate_score(int count1, int count2, int count3) {
+         int score = (count1 * 5) - (count2 * 2) - (count3 * 2);
+         if (score < 0) {
+             score = 0;
+         }
+         return score;
+     }
 
