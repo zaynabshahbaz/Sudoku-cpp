@@ -12,7 +12,7 @@ bool validInput(int n);
  void is_valid_input();
  //member 2 module:
  bool find_empty_cell(int board[9][9],int &row,int &col);//calling by reference so that the solver knows the coordinates on which candidate innput value can be put
- bool solve_sudoku(int board[9][9]);//it will use backtracking to see if there are still empty spots on the grid,if not it will return 0
+ bool solve_sudoku(int board[9][9],int r,int c);//it will use backtracking to see if there are still empty spots on the grid,if not it will return 0
  int count_solutions(int board[9][9],int &count);//will track no of valid answers across all recursive calls
  bool is_puzzle_solvable(int board[9][9]);
  void fill_diagnol_boxes(int board[9][9]);
@@ -184,12 +184,55 @@ bool validInput(int n);
      }
      return true;
  }
- bool find_empty_cell(int board[9][9], int& roe, int& col) {
+ //member 2
+ bool find_empty_cell(int board[9][9], int& row, int& col) {//calling by reference so that the bool check is applied directly on original variables
      for (row = 0;row < 9;row++) {
          for (col = 0;col < 9;col++) {
-             if (board[row][col] == 0) { return 1; }}
-     }return 0;//outdise all loops that means if it returns false that means all the locations are filled }
+             if (board[row][col] == 0) { return 1; }
+         }
+     }return 0;//outside all loops that means if it returns false that means all the locations are filled 
+ }
 
+ //this function will be used at two events,1. at start for puzzle generation to make sure exactly one solvable puzzle exists, 2. when user asks for hint 
+     //solve sudoku by backtracking, bool is false if invalidation causes backtracking and true if grid is solved
+     bool solve_sudoku(int board[9][9]) {
+         bool solve_sudoku(int board[9][9], int r, int c) {
+             //traversal order is row by row
+             //case for success
+             if (r == 9) {
+                 return true;
+             }
+
+             // when reaches col 9 it updates to col 0 of next row
+             if (c == 9) {
+                 return solve_sudoku(board, r + 1, 0);
+            }
+
+             //move to nect col if current cell is filled(not 0)
+                         if (board[r][c] != 0) {
+                 return solve_sudoku(board, r, c + 1);
+             }
+             for (int n = 1; n <= 9; n++) {
+
+                 //if numbers passes validation cjeck or row,col and sub grid
+                 if (safe(board, r, c, n)) {
+
+                     // Tentative Assignment
+                     board[r][c] = n;
+
+                     // recursion
+                     if (solve_sudoku(board, r, c + 1)) {
+                         return true;
+                     }
+
+                     // bacjtracking(removed n from this cell back to 0)
+                     board[r][c] = 0;
+                 }
+             }
+
+             // returning false (wrong path)
+             return 0;
+         }
 
      //MEMBER 3
 
