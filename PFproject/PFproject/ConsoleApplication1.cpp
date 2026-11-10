@@ -1,28 +1,30 @@
  
 #include<iostream>
-#include<random>//for generating random num,usind random_device and mt19937
+#include<random>//for generating random num by mt19937
 #include<algorithm>//required for shuffle
+#include<ctime>//for generating the seed value
 using namespace std;
 int board[9][9] = { 0 }
+mt19937 gen(time(0));//to make code lines smaller and efficient
 int count = 0;//global varoiable used in count_solutions functions
-void initialzieBoard(int game[9][9], int level);
+void initialzieBoard(int level);
 void copy_board(int source[9][9], int result[9][9]);
-bool validR(int board[9][9], int n, int row);
-bool validC(int board[9][9], int n, int col);
-bool validB(int board[9][9], int n, int row, int col);
-bool safe(int board[9][9], int n, int row, int col);
+bool validR( int n, int row);
+bool validC(int n, int col);
+bool validB( int n, int row, int col);
+bool safe(int n, int row, int col);
 bool validInput(int n);
 
  void is_valid_input();
  //member 2 module:
- bool find_empty_cell(int board[9][9],int &row,int &col);//calling by reference so that the solver knows the coordinates on which candidate innput value can be put
- bool solve_sudoku(int board[9][9]);//it will use backtracking to see if there are still empty spots on the grid,if not it will return 0
- void count_solutions(int board[9][9],int &count);//will track no of valid answers across all recursive calls
+ bool find_empty_cell(int &row,int &col);//calling by reference so that the solver knows the coordinates on which candidate innput value can be put
+ bool solve_sudoku();//it will use backtracking to see if there are still empty spots on the grid,if not it will return 0
+ void count_solutions(int &count);//will track no of valid answers across all recursive calls
  bool is_puzzle_solvable();
  void fill_diagnol_boxes();
  bool fill_remaining(int row,int col);
  void generate_full_board();
- void remove_numbers(int board[9][9],int remove_cells);
+ void remove_numbers(int remove_cells);
  //member 3 module:
  void place_number(int board[9][9], int game[9][9], int row, int column, int number,int count1,int count3);
  void remove_number(int board[9][9], int game[9][9], int row, int column);
@@ -77,7 +79,7 @@ bool validInput(int n);
 
 
  }
- void initialzieBoard(int board[9][9], int level)
+ void initialzieBoard(int level)
  {
      int easy[9][9] = {
          { 1,8,6,0,0,0,0,0,5 },
@@ -133,7 +135,7 @@ bool validInput(int n);
          }
      }
  }
- bool validR(int board[9][9], int n, int row) //n is the number that user entered
+ bool validR(int n, int row) //n is the number that user entered
  {
      for (int col = 0;col < 9;col++)
      {
@@ -144,7 +146,7 @@ bool validInput(int n);
      }
      return true;
  }
- bool validC(int board[9][9], int n, int col) 
+ bool validC(int n, int col) 
  {
      for (int row = 0;row < 9;row++)
      {
@@ -155,7 +157,7 @@ bool validInput(int n);
      }
      return true;
  }
- bool validB(int board[9][9], int n, int row, int col)
+ bool valid(int n, int row, int col)
  {
      int startR = (row / 3) * 3;
      int startC = (col / 3) * 3;
@@ -172,7 +174,7 @@ bool validInput(int n);
      }
      return true;
  }
- bool safe(int board[9][9], int n, int row, int col)
+ bool safe(int n, int row, int col)
  {
      if (validR(board, n, row) && validC(board, n, col) && validB(board, n, row, col))
      {
@@ -189,8 +191,8 @@ bool validInput(int n);
      return true;
  }
  //member 2
- bool find_empty_cell(int board[9][9], int& row, int& col) {
-     / calling by reference so that the bool check is applied directly on original variable
+ bool find_empty_cell(int& row, int& col) {
+     // calling by reference so that the bool check is applied directly on original variable
          for (row = 0;row < 9;row++) {
              for (col = 0;col < 9;col++) {
                  if (board[row][col] == 0) { return 1; }
@@ -200,18 +202,17 @@ bool validInput(int n);
  }//this function will be used at two events,1. at start for puzzle generation to make sure exactly one solvable puzzle exist,2. when hint is to be required
   //solve sudoku by backtracking, bool is false if invalidation causes backtracking and true if grid is solved
 
- bool solve_sudoku(int board[9][9]) {  //its backtraking checks if the active board is valid and slvabke
-
+ bool solve_sudoku(){  //its backtraking checks if the active board is valid and slvabke
      int r;
      int c;
      // traversal order is row by row
-     if (!find_empty_cell(board, r, c)) { return true; }
+     if (!find_empty_cell(r, c)) { return true; }
      for (int n = 1;n <= 9;n++) {
-         if (safe(board, n, r, c)) {
+         if (safe(n, r, c)) {
              //temporary assignment
              board[r][c] = n;
              //recursion
-             if (solve_sudoku(board)) {
+             if (solve_sudoku()) {
                  return true;
              }
              // bacjtracking(removed n from this cell back to 0)
@@ -223,17 +224,17 @@ bool validInput(int n);
  }
  //this backtrack forces the loop to keep searching for other valid answers after finding one valid answer
 
- int count_solutions(int board[9][9], int& count) {
+ int count_solutions(int& count) {
      if (count > 1) {
          return;//if exactly one solution exist(succes) then it will stop
      }
      int r, c;
-     if (!find_empty_cell(board, r, c)) {
+     if (!find_empty_cell(r, c)) {
          count++;//all cells are filled so it increment from zero to exactly one
          return;
      }
      for (int n = 1;n <= 9;n++) {
-         if (safe(board, n, r, c)) {
+         if (safe(n, r, c)) {
              //temporary assignment
              board[r][c] = n;
              //recursion
@@ -258,10 +259,7 @@ bool validInput(int n);
      }
 
      void fill_diagnol_boxes() {
-         int seed;
-         seed = time(0);//the o tells just return current time without storing it anywhere else,standard way of taking time in seconds for generating rand nums
-         mt19937 gen(seed);
-
+         
          //loop for subgrids main diagnols
          //top_left=r=0,c=0
          //center r=3,c=3
@@ -279,8 +277,8 @@ bool validInput(int n);
          }
      }
 
-     bool fill_remaining(int row;int col) {
-         row = 0, col = 3;
+     bool fill_remaining(int row=0;int col=3) {
+      
          if (col >= 9 && row < 8) {
              row += 1;
              col = 0;
@@ -320,6 +318,21 @@ bool validInput(int n);
          fill_remaining(0, 3);
      }
 
+//it will give player empty numbers to solve
+     void remove_numbers(int remove_cells)
+         while (remove_cells > 0) {
+
+             int cell_id;
+             cell_id = gen() % 81;
+             int r, c;
+             r = cell_id / 9;
+             c = cell_id % 9;
+             if (board[r][c] != 0;) {
+                 board[r][c] = 0;
+                 remove_cells--;
+             }
+         }
+     }
 
 
 
