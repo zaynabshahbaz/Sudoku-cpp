@@ -207,7 +207,7 @@ bool validInput(int n);
  }
  bool safe(int n, int row, int col)
  {
-     if (validR(board, n, row) && validC(board, n, col) && validB(board, n, row, col))
+     if (validR(n, row) && validC(n, col) && validB(n, row, col))
      {
          return true;
      }
