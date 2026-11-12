@@ -30,7 +30,7 @@ bool validInput(int n);
  void remove_number(int board[9][9], int game[9][9], int row, int column);
  bool is_fixed_cell(int board[9][9], int row, int column);
  bool check_mistake(int game[9][9], int row, int column, int number);
- void set_difficulty();
+ int set_difficulty(int level);
  bool check_win(int game[9][9], int solution[9][9]);
  void reset_game(int board[9][9], int game[9][9]);
  void get_hint(int board[9][9], int game[9][9], int solution[9][9], int row, int column,int count2);
@@ -44,7 +44,8 @@ bool validInput(int n);
      int board[9][9],game[9][9];
      int level;
      cout << "Enter level number(-1 for easy,0 for medium ,1 for hard)";
-     cin >> level;
+     cin >> level;             //later used for setting difficulty
+     int empty_cell=set_difficulty(level);
      initialzieBoard(board, level);
      copy_board(board, game);
 
@@ -443,5 +444,21 @@ bool validInput(int n);
              score = 0;
          }
          return score;
+     }
+     int set_difficulty(int level) {
+         if (level == -1) {
+             return 30;
+         }
+         else if (level == 0) {
+             return 40;
+         }
+         else if (level == 1) {
+             return 50;
+         }
+         else {
+             cout << "Invalid choice";
+             return 0;
+         }
+
      }
 
