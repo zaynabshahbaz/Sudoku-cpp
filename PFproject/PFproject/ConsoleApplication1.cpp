@@ -26,15 +26,15 @@ bool validInput(int n);
  void generate_full_board();
  void remove_numbers(int remove_cells);
  //member 3 module:
- void place_number(int board[9][9], int game[9][9], int row, int column, int number,int count1,int count3);
- void remove_number(int board[9][9], int game[9][9], int row, int column);
- bool is_fixed_cell(int board[9][9], int row, int column);
- bool check_mistake(int game[9][9], int row, int column, int number);
- int set_difficulty(int level);
- bool check_win(int game[9][9], int solution[9][9]);
- void reset_game(int board[9][9], int game[9][9]);
+ void place_number(int board[9][9], int game[9][9], int row, int column, int number,int count1,int count3);   //takes input and check its validation and whether it is with in the domain
+ void remove_number(int board[9][9], int game[9][9], int row, int column);                //helps to remove the input you gave
+ bool is_fixed_cell(int board[9][9], int row, int column);                //checks whether the cell in which user is giving input is fixed or not
+ bool check_mistake(int game[9][9], int row, int column, int number);                  //calls the abov esafe function to determine whether the input is correct or not
+ int set_difficulty(int level);                      //suggests the number of cell that will remain empty in order set the difficulty
+ bool check_win(int game[9][9], int solution[9][9]);            //It will compare the user board with the solution to check whether he won or not
+ void reset_game(int board[9][9], int game[9][9]);                 
  void get_hint(int board[9][9], int game[9][9], int solution[9][9], int row, int column,int count2);
- int calculate_score(int count1, int count2, int count3);
+ int calculate_score(int count1, int count2, int count3);     
 
  int main()
  {
