@@ -4,10 +4,10 @@
 #include<algorithm>//required for shuffle
 #include<ctime>//for generating the seed value
 using namespace std;
-int board[9][9] = { 0 }
+int board[9][9] = { 0 };
 mt19937 gen(time(0));//to make code lines smaller and efficient
-int count = 0;//global varoiable used in count_solutions functions
-void initialzieBoard(int level);
+void count = 0;//global varoiable used in count_solutions functions
+void initializeBoard(int level);
 void copy_board(int source[9][9], int result[9][9]);
 bool validR( int n, int row);
 bool validC(int n, int col);
@@ -255,7 +255,7 @@ bool validInput(int n);
  }
  //this backtrack forces the loop to keep searching for other valid answers after finding one valid answer
 
- int count_solutions(int& count) {
+ void count_solutions(int& count) {
      if (count > 1) {
          return;//if exactly one solution exist(succes) then it will stop
      }
@@ -269,7 +269,7 @@ bool validInput(int n);
              //temporary assignment
              board[r][c] = n;
              //recursion
-             count_solutions(board, count);
+             count_solutions(count);
              //even after finding one valid sol we will continue the search to find secondary solutions
                           // This forces the loop to try the next digits and scan for alternative solutions.
 
@@ -277,6 +277,7 @@ bool validInput(int n);
 
          }
      }
+ }
      bool is_puzzle_solvable() {
          bool solvable;
          int backup_board[9][9];
@@ -286,8 +287,9 @@ bool validInput(int n);
          solvable = solve_sudoku();
          //here we are taking untouached game from backupp and copy it back to source(board),the global variable board(),we just know noe that puzzle is solvable
          copy_board(backup_board, board);
-         return solvanle;
+         return solvable;
      }
+ 
 
      void fill_diagnol_boxes() {
          
@@ -308,7 +310,7 @@ bool validInput(int n);
          }
      }
 
-     bool fill_remaining(int row=0;int col=3) {
+     bool fill_remaining(int row=0,int col=3) {
       
          if (col >= 9 && row < 8) {
              row += 1;
@@ -344,13 +346,13 @@ bool validInput(int n);
      }
 
      void generate_full_board() {
-         initialize_board();
+         initializeBoard();
          fill_diagnol_boxes();
          fill_remaining(0, 3);
      }
 
 //it will give player empty numbers to solve
-     void remove_numbers(int remove_cells)
+     void remove_numbers(int remove_cells) {
          while (remove_cells > 0) {
 
              int cell_id;
@@ -358,17 +360,12 @@ bool validInput(int n);
              int r, c;
              r = cell_id / 9;
              c = cell_id % 9;
-             if (board[r][c] != 0;) {
+             if (board[r][c] != 0) {
                  board[r][c] = 0;
                  remove_cells--;
              }
          }
      }
-
-
-
-
-
      //MEMBER 3
 
      void place_number(int board[9][9], int game[9][9],int row, int column, int number,int count1,int count3) {
