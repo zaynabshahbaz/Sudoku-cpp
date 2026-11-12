@@ -62,12 +62,12 @@ bool validInput(int n);
      int row, column, number;
      int option;
      cout << "Enter the choice" << endl;
-     cout << "To eneter a number: 1"<<endl<<"To remove a number: 2"<<endl<<"To check win: 3"<<endl<<"To quit: 4"
+     cout << "To eneter a number: 1" << endl << "To remove a number: 2" << endl << "To check win: 3" << endl << "To quit: 4";
      cin >> option;
      while(option > 4 || option < 1) {
          cout << "Invalid option!";
              cout << "Enter the choice" << endl;
-         cout << "To eneter a number: 1" << endl << "To remove a number: 2" << endl << "To check win: 3" << endl << "To quit: 4"
+             cout << "To eneter a number: 1" << endl << "To remove a number: 2" << endl << "To check win: 3" << endl << "To quit: 4";
              cin >> option;
 
         
@@ -85,20 +85,22 @@ bool validInput(int n);
          cout << "Enter the number: ";
          cin >> number;
 
-         if (option == 1) {
+         if (option == 1) 
+         {
              place_number(board, game, row, column, number, count1, count3);
          }
          else {
              remove_number(board, game, row, column);
          }
-     }elseif(option==3) {
+     }else if(option==3) 
+     {
          check_win(game, solution/*solution board by zainab*/)
          cout << "You Won!" << endl;
 
          cout << "Your score is: " << calculate_score(count1, count2, count3);
          break;
      }
-     elseif(option==4) {
+     else if(option==4) {
          cout << "Game ended!";
          break;
 
@@ -115,16 +117,7 @@ bool validInput(int n);
      
     
     
-     if (level == -1)
-     {
-         copyBoard(easy, board);
-     }
-     else if (level == 0)
-     {
-         copyBoard(medium, board);
-     }
-     else
-         copyBoard(hard, board);
+    
  }
  void copy_board(int source[9][9], int result[9][9])
  {
