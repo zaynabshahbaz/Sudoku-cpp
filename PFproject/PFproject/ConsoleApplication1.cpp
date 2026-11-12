@@ -26,15 +26,15 @@ bool validInput(int n);
  void generate_full_board();
  void remove_numbers(int remove_cells);
  //member 3 module:
- void place_number(int board[9][9], int game[9][9], int row, int column, int number,int count1,int count3);
- void remove_number(int board[9][9], int game[9][9], int row, int column);
- bool is_fixed_cell(int board[9][9], int row, int column);
- bool check_mistake(int game[9][9], int row, int column, int number);
- void set_difficulty();
- bool check_win(int game[9][9], int solution[9][9]);
- void reset_game(int board[9][9], int game[9][9]);
+ void place_number(int board[9][9], int game[9][9], int row, int column, int number,int count1,int count3);   //takes input and check its validation and whether it is with in the domain
+ void remove_number(int board[9][9], int game[9][9], int row, int column);                //helps to remove the input you gave
+ bool is_fixed_cell(int board[9][9], int row, int column);                //checks whether the cell in which user is giving input is fixed or not
+ bool check_mistake(int game[9][9], int row, int column, int number);                  //calls the abov esafe function to determine whether the input is correct or not
+ int set_difficulty(int level);                      //suggests the number of cell that will remain empty in order set the difficulty
+ bool check_win(int game[9][9], int solution[9][9]);            //It will compare the user board with the solution to check whether he won or not
+ void reset_game(int board[9][9], int game[9][9]);                 
  void get_hint(int board[9][9], int game[9][9], int solution[9][9], int row, int column,int count2);
- int calculate_score(int count1, int count2, int count3);
+ int calculate_score(int count1, int count2, int count3);     
 
  int main()
  {
@@ -44,38 +44,69 @@ bool validInput(int n);
      int board[9][9],game[9][9];
      int level;
      cout << "Enter level number(-1 for easy,0 for medium ,1 for hard)";
-     cin >> level;
+     cin >> level;             //later used for setting difficulty
+    
+     
+     int empty_cell=set_difficulty(level);
+     while (set_difficulty(level)==1) {            //If user enters wrong level it will ask again 
+         cout << "Input level";
+         empty_cell = set_difficulty(level);
+
+
+     }
+
      initialzieBoard(board, level);
      copy_board(board, game);
+      remove_numbers(remove_cells);
 
      int row, column, number;
      int option;
-
-     cout << "Enter 1 for entering a number and 0 for removing a number: ";
+     cout << "Enter the choice" << endl;
+     cout << "To eneter a number: 1"<<endl<<"To remove a number: 2"<<endl<<"To check win: 3"<<endl<<"To quit: 4"
      cin >> option;
+     while(option > 4 || option < 1) {
+         cout << "Invalid option!";
+             cout << "Enter the choice" << endl;
+         cout << "To eneter a number: 1" << endl << "To remove a number: 2" << endl << "To check win: 3" << endl << "To quit: 4"
+             cin >> option;
 
-     cout << "Enter the row (1-9) :";
-     cin >> row;
-     row--;
+        
+     }
 
-     cout << "Enter the column (1-9) :";
-     cin >> column;
-     column--;
+     if (option == 1||option==2) {
+         cout << "Enter the row (1-9) :";
+         cin >> row;
+         row--;
 
-     cout << "Enter the number: ";
-     cin >> number;
+         cout << "Enter the column (1-9) :";
+         cin >> column;
+         column--;
 
-     if (option == 1) {
-         place_number(board, game, row, column,number,count1,count3);
+         cout << "Enter the number: ";
+         cin >> number;
+
+         if (option == 1) {
+             place_number(board, game, row, column, number, count1, count3);
+         }
+         else {
+             remove_number(board, game, row, column);
+         }
+     }elseif(option==3) {
+         check_win(game, solution/*solution board by zainab*/)
+         cout << "You Won!" << endl;
+
+         cout << "Your score is: " << calculate_score(count1, count2, count3);
+         break;
+     }
+     elseif(option==4) {
+         cout << "Game ended!";
+         break;
+
      }
      else {
-         remove_number(board, game, row, column);
+         cout << "invalid option!";
      }
 
-     if (check_win(game, solution/*solution board by zainab*/)) {
-         cout << "You Won!";
-     }
-     cout<<"Your score is: "<< calculate_score(count1, count2, count3);
 
 
  }
@@ -440,5 +471,21 @@ bool validInput(int n);
              score = 0;
          }
          return score;
+     }
+     int set_difficulty(int level) {
+         if (level == -1) {
+             return 30;
+         }
+         else if (level == 0) {
+             return 40;
+         }
+         else if (level == 1) {
+             return 50;
+         }
+         else {
+             cout << "Invalid choice";
+             return 1;
+         }
+
      }
 
