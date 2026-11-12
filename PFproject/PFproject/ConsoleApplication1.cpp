@@ -45,38 +45,68 @@ bool validInput(int n);
      int level;
      cout << "Enter level number(-1 for easy,0 for medium ,1 for hard)";
      cin >> level;             //later used for setting difficulty
+    
+     
      int empty_cell=set_difficulty(level);
+     while (set_difficulty(level)==1) {            //If user enters wrong level it will ask again 
+         cout << "Input level";
+         empty_cell = set_difficulty(level);
+
+
+     }
+
      initialzieBoard(board, level);
      copy_board(board, game);
+      remove_numbers(remove_cells);
 
      int row, column, number;
      int option;
-
-     cout << "Enter 1 for entering a number and 0 for removing a number: ";
+     cout << "Enter the choice" << endl;
+     cout << "To eneter a number: 1"<<endl<<"To remove a number: 2"<<endl<<"To check win: 3"<<endl<<"To quit: 4"
      cin >> option;
+     while(option > 4 || option < 1) {
+         cout << "Invalid option!";
+             cout << "Enter the choice" << endl;
+         cout << "To eneter a number: 1" << endl << "To remove a number: 2" << endl << "To check win: 3" << endl << "To quit: 4"
+             cin >> option;
 
-     cout << "Enter the row (1-9) :";
-     cin >> row;
-     row--;
+        
+     }
 
-     cout << "Enter the column (1-9) :";
-     cin >> column;
-     column--;
+     if (option == 1||option==2) {
+         cout << "Enter the row (1-9) :";
+         cin >> row;
+         row--;
 
-     cout << "Enter the number: ";
-     cin >> number;
+         cout << "Enter the column (1-9) :";
+         cin >> column;
+         column--;
 
-     if (option == 1) {
-         place_number(board, game, row, column,number,count1,count3);
+         cout << "Enter the number: ";
+         cin >> number;
+
+         if (option == 1) {
+             place_number(board, game, row, column, number, count1, count3);
+         }
+         else {
+             remove_number(board, game, row, column);
+         }
+     }elseif(option==3) {
+         check_win(game, solution/*solution board by zainab*/)
+         cout << "You Won!" << endl;
+
+         cout << "Your score is: " << calculate_score(count1, count2, count3);
+         break;
+     }
+     elseif(option==4) {
+         cout << "Game ended!";
+         break;
+
      }
      else {
-         remove_number(board, game, row, column);
+         cout << "invalid option!";
      }
 
-     if (check_win(game, solution/*solution board by zainab*/)) {
-         cout << "You Won!";
-     }
-     cout<<"Your score is: "<< calculate_score(count1, count2, count3);
 
 
  }
@@ -457,7 +487,7 @@ bool validInput(int n);
          }
          else {
              cout << "Invalid choice";
-             return 0;
+             return 1;
          }
 
      }
