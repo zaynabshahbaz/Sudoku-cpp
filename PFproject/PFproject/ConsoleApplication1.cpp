@@ -72,40 +72,41 @@ bool validInput(int n);
              cin >> option;
 
         
-     }1                                         
+     }while (true) {
 
-     if (option == 1||option==2) {
-         cout << "Enter the row (1-9) :";
-         cin >> row;
-         row--;
+         if (option == 1 || option == 2) {
+             cout << "Enter the row (1-9) :";
+             cin >> row;
+             row--;
 
-         cout << "Enter the column (1-9) :";
-         cin >> column;
-         column--;
+             cout << "Enter the column (1-9) :";
+             cin >> column;
+             column--;
 
-         cout << "Enter the number: ";
-         cin >> number;
+             cout << "Enter the number: ";
+             cin >> number;
 
-         if (option == 1) {
-             place_number(board, game, row, column, number, count1, count3);
+             if (option == 1) {
+                 place_number(board, game, row, column, number, count1, count3);
+             }
+             else {
+                 undo_number(board, game, row, column);
+             }
+         }elseif(option == 3) {
+             check_win(game, solution/*solution board by zainab*/)
+                 cout << "You Won!" << endl;
+
+             cout << "Your score is: " << calculate_score(count1, count2, count3);
+             break;
+         }
+         elseif(option == 4) {
+             cout << "Game ended!";
+             break;
+
          }
          else {
-             undo_number(board, game, row, column);
+             cout << "invalid option!";
          }
-     }elseif(option==3) {
-         check_win(game, solution/*solution board by zainab*/)
-         cout << "You Won!" << endl;
-
-         cout << "Your score is: " << calculate_score(count1, count2, count3);
-         break;
-     }
-     elseif(option==4) {
-         cout << "Game ended!";
-         break;
-
-     }
-     else {
-         cout << "invalid option!";
      }
 
 
