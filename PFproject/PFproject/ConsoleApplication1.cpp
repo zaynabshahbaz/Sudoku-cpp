@@ -30,7 +30,7 @@ void print(int game[9][9]);
  void place_number(int board[9][9], int game[9][9], int row, int column, int number,int &count1,int &count3);   //takes input and check its validation and whether it is with in the domain
  void undo_number(int board[9][9], int game[9][9], int row, int column);                //helps to remove the input you gave
  bool is_fixed_cell(int board[9][9], int row, int column);                //checks whether the cell in which user is giving input is fixed or not
- bool check_mistake(int row, int column, int number);                  //calls the abov esafe function to determine whether the input is correct or not
+ bool check_mistake(int game[9][9],int row, int column, int number);                  //calls the abov esafe function to determine whether the input is correct or not
  int set_difficulty(int level);                      //suggests the number of cell that will remain empty in order set the difficulty
  bool check_win(int game[9][9], int solution[9][9]);            //It will compare the user board with the solution to check whether he won or not
  void reset_game(int board[9][9], int game[9][9]);                 
@@ -363,7 +363,7 @@ void print(int game[9][9]);
             return ;
         }
 
-        int y= check_mistake(row,column,number);
+        int y= check_mistake(game,row,column,number);
         if (y) {
             cout << "Wrong Move!" << endl;
             count3++;
@@ -384,16 +384,33 @@ void print(int game[9][9]);
              return true;
 
      }
-     bool check_mistake(int row, int column, int number)
+     bool check_mistake(int game[9][9],int row, int column, int number)
      {
-         int z = safe(number, row, column); 
-             if (!z) {
+         for (int i = 0;i < 9;i++) {            //row check
+			 if (i != column && game[row][i] == number) {
+				 return true;
+			 }
 
+        }
+         for (int j = 0;j < 9;j++) {
+             if (j != row && game[j][column] == number) {
                  return true;
              }
-             else
-                 return false;
-         
+         }
+         //to find the starting position of the 3*3 box
+         int start_row = (row / 3) * 3;
+         int start_column = (column / 3) * 3;
+           
+
+         //Check for box
+         for (int i = start_row;i < start_row + 3;i++) {
+                          for (int j = start_column;j < start_column + 3;j++) {
+                 if (i != row && j != column && game[i][j] == number) {
+                     return true;
+                 }
+             }
+         }
+         return false;
 
      }
      void undo_number(int board[9][9],int game[9][9], int row, int column){
