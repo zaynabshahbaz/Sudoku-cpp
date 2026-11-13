@@ -1,4 +1,5 @@
 # sudoku
-pf project\n
-author Hadia \n
+pf project.
+
+Author Hadia 
 and zainab and shifa 
