@@ -5,6 +5,7 @@
 #include<ctime>//for generating the seed value
 using namespace std;
 int board[9][9] = { 0 };
+int solution[9][9] = { 0 };
 mt19937 gen(static_cast<unsigned int>(time(0)));//to make code lines smaller and efficient
 int count = 0;//global varoiable used in count_solutions functions
 void copy_board(int source[9][9], int result[9][9]);
@@ -60,8 +61,8 @@ bool validInput(int n);
      generate_full_board();
 
 
-     copy_board(solution, board);
-     remove_numbers(level);
+     copy_board(board, solution);
+     remove_numbers(empty_cell);
      copy_board(board, game); //for user
 
      int row, column, number;
@@ -72,7 +73,7 @@ bool validInput(int n);
          cout << "To eneter a number: 1" << endl << "To remove a number: 2" << endl << "To check win: 3" << endl << "To get hint: 4";
          cout << "TO reset Game: 5" << endl << "To exit: 6" << endl;
          cin >> option;
-         if (option > 4 || option < 1) {
+         if (option > 6 || option < 1) {
              cout << "Invalid option!";
              continue;
 
@@ -312,7 +313,7 @@ bool validInput(int n);
          }
          //main back_tracking
          for (int num = 1;num <= 9;++num) {
-             if (safe(row, col, num)) {
+             if (safe(num, row, col)) {
                  board[row][col] = num;
 
                  if (fill_remaining(row, col + 1))return true;
@@ -379,7 +380,8 @@ bool validInput(int n);
              return true;
 
      }
-     bool check_mistake(int row, int column, int number){
+     bool check_mistake(int row, int column, int number)
+     {
          int z = safe(number, row, column); 
              if (!z) {
 
