@@ -5,7 +5,7 @@
 #include<ctime>//for generating the seed value
 using namespace std;
 int board[9][9] = { 0 };
-mt19937 gen(time(0));//to make code lines smaller and efficient
+mt19937 gen(static_cast<unsigned int>(time(0)));//to make code lines smaller and efficient
 int count = 0;//global varoiable used in count_solutions functions
 void copy_board(int source[9][9], int result[9][9]);
 bool validR( int n, int row);
@@ -44,10 +44,10 @@ bool validInput(int n);
      int level;
      cout << "Enter level number(-1 for easy,0 for medium ,1 for hard)";
      cin >> level;             //later used for setting difficulty
-    
-     
-     int empty_cell=set_difficulty(level);
-     while (empty_cell==1) {            //If user enters wrong level it will ask again 
+
+
+     int empty_cell = set_difficulty(level);
+     while (empty_cell == 1) {            //If user enters wrong level it will ask again 
          cout << "Invalid Level" << endl;
          cout << "Input level";
          cin >> level;
@@ -56,79 +56,79 @@ bool validInput(int n);
 
      }
 
-    
+
      generate_full_board();
 
 
      copy_board(solution, board);
-     remove_numbers( level);
+     remove_numbers(level);
      copy_board(board, game); //for user
 
      int row, column, number;
      int option;
 
-     while(true){
-     cout << "Enter the choice" << endl;
-     cout << "To eneter a number: 1" << endl << "To remove a number: 2" << endl << "To check win: 3" << endl << "To get hint: 4";
-	 cout << "TO reset Game: 5" << endl << "To exit: 6" << endl;
-     cin >> option;
-     if(option > 4 || option < 1) {
-         cout << "Invalid option!";
-         continue;
+     while (true) {
+         cout << "Enter the choice" << endl;
+         cout << "To eneter a number: 1" << endl << "To remove a number: 2" << endl << "To check win: 3" << endl << "To get hint: 4";
+         cout << "TO reset Game: 5" << endl << "To exit: 6" << endl;
+         cin >> option;
+         if (option > 4 || option < 1) {
+             cout << "Invalid option!";
+             continue;
 
-        
 
-     }
-     if (option == 3) {
-         if (check_win(game, solution/*solution board by zainab*/)) {
-             cout << "You Won!" << endl;
 
-             cout << "Your score is: " << calculate_score(count1, count2, count3);
+         }
+         if (option == 6) {
+             cout << "Game Ended!";
              break;
          }
+         if (option == 3) {
+             if (check_win(game, solution/*solution board by zainab*/)) {
+                 cout << "You Won!" << endl;
+
+                 cout << "Your score is: " << calculate_score(count1, count2, count3);
+                 break;
+             }
+             else {
+                 cout << "You have not completed the puzzle yet!" << endl;
+             }
+         }
+         else if (option == 5) {
+             reset_game(board, game);
+         }
          else {
-             cout << "You have not completed the puzzle yet!" << endl;
-         }
-	 }
-	 else if (option == 5) {
-		 reset_game(board, game);
-	 }
-     else {
-         cout << "Enter the row (1-9) :";
-         cin >> row;
-         row--;
+             cout << "Enter the row (1-9) :";
+             cin >> row;
+             row--;
 
-         cout << "Enter the column (1-9) :";
-         cin >> column;
-         column--;
-		 if (row < 0 || row>8 || column < 0 || column>8) {
-			 cout << "Invalid input!";
-			 continue;
-		 }
-         if (option == 1) {
+             cout << "Enter the column (1-9) :";
+             cin >> column;
+             column--;
+             if (row < 0 || row>8 || column < 0 || column>8) {
+                 cout << "Invalid input!";
+                 continue;
+             }
+             if (option == 1) {
 
 
-             cout << "Enter the number: ";
-             cin >> number;
-             place_number(board, game, row, column, number, count1, count3);
+                 cout << "Enter the number: ";
+                 cin >> number;
+                 place_number(board, game, row, column, number, count1, count3);
+             }
+             else if (option == 2) {
+                 undo_number(board, game, row, column);
+             }
+             else if (option == 4) {
+                 get_hint(board, game, solution, row, column, count2);
+             }
          }
-         else if (option == 2) {
-             undo_number(board, game, row, column);
-		 }
-         else if (option == 4) {
-             get_hint(board, game, solution, row, column, count2);
-         }
+       
      }
-     if (option == 6) {
-         cout << "Game Ended!";
-         break;
-     }
-     
      return 0;
 
-
-
-         }
+ }
+ 
 
  
 
