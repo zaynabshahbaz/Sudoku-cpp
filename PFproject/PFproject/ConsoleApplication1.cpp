@@ -118,7 +118,7 @@ bool validInput(int n);
 <<<<<<< HEAD
      }else if(option==3) 
      {
-         check_win(game, solution/*solution board by zainab*/)
+    check_win(game, solution);/*solution board by zainab*/)
          cout << "You Won!" << endl;
 
          cout << "Your score is: " << calculate_score(count1, count2, count3);
@@ -185,7 +185,7 @@ bool validInput(int n);
      }
      return true;
  }
- bool valid(int n, int row, int col)
+ bool validB(int n, int row, int col)
  {
      int startR = (row / 3) * 3;
      int startC = (col / 3) * 3;
