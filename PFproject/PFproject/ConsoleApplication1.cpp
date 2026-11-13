@@ -387,24 +387,24 @@ void print(int game[9][9]);
      bool check_mistake(int game[9][9],int row, int column, int number)
      {
          for (int i = 0;i < 9;i++) {            //row check
-			 if (i != column && game[row][i] == number) {
+			 if (i != column && game[row][i] == number) {        //fixes the row and navigates through column
 				 return true;
 			 }
 
         }
          for (int j = 0;j < 9;j++) {
-             if (j != row && game[j][column] == number) {
+             if (j != row && game[j][column] == number) {              //fix the column and then navigates through the rows
                  return true;
              }
          }
          //to find the starting position of the 3*3 box
-         int start_row = (row / 3) * 3;
+         int start_row = (row / 3) * 3;                               //from the current row and column it finds the starting point of box
          int start_column = (column / 3) * 3;
            
 
          //Check for box
          for (int i = start_row;i < start_row + 3;i++) {
-                          for (int j = start_column;j < start_column + 3;j++) {
+                          for (int j = start_column;j < start_column + 3;j++) {   //Navigates through the box
                  if (i != row && j != column && game[i][j] == number) {
                      return true;
                  }
