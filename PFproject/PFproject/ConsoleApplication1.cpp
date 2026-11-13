@@ -6,7 +6,7 @@
 using namespace std;
 int board[9][9] = { 0 };
 mt19937 gen(time(0));//to make code lines smaller and efficient
-void count = 0;//global varoiable used in count_solutions functions
+int count = 0;//global varoiable used in count_solutions functions
 void copy_board(int source[9][9], int result[9][9]);
 bool validR( int n, int row);
 bool validC(int n, int col);
@@ -28,7 +28,7 @@ bool validInput(int n);
  void place_number(int board[9][9], int game[9][9], int row, int column, int number,int count1,int count3);   //takes input and check its validation and whether it is with in the domain
  void undo_number(int board[9][9], int game[9][9], int row, int column);                //helps to remove the input you gave
  bool is_fixed_cell(int board[9][9], int row, int column);                //checks whether the cell in which user is giving input is fixed or not
- bool check_mistake(int game[9][9], int row, int column, int number);                  //calls the abov esafe function to determine whether the input is correct or not
+ bool check_mistake(int row, int column, int number);                  //calls the abov esafe function to determine whether the input is correct or not
  int set_difficulty(int level);                      //suggests the number of cell that will remain empty in order set the difficulty
  bool check_win(int game[9][9], int solution[9][9]);            //It will compare the user board with the solution to check whether he won or not
  void reset_game(int board[9][9], int game[9][9]);                 
@@ -63,12 +63,12 @@ bool validInput(int n);
      int row, column, number;
      int option;
      cout << "Enter the choice" << endl;
-     cout << "To eneter a number: 1"<<endl<<"To remove a number: 2"<<endl<<"To check win: 3"<<endl<<"To quit: 4"
+     cout << "To eneter a number: 1" << endl << "To remove a number: 2" << endl << "To check win: 3" << endl << "To quit: 4";
      cin >> option;
      while(option > 4 || option < 1) {
          cout << "Invalid option!";
              cout << "Enter the choice" << endl;
-         cout << "To eneter a number: 1" << endl << "To remove a number: 2" << endl << "To check win: 3" << endl << "To quit: 4"
+             cout << "To eneter a number: 1" << endl << "To remove a number: 2" << endl << "To check win: 3" << endl << "To quit: 4";
              cin >> option;
 
         
@@ -94,14 +94,14 @@ bool validInput(int n);
              else {
                  undo_number(board, game, row, column);
              }
-         }elseif(option == 3) {
-             check_win(game, solution/*solution board by zainab*/)
+         }else if(option == 3) {
+             check_win(game, solution/*solution board by zainab*/);
                  cout << "You Won!" << endl;
 
              cout << "Your score is: " << calculate_score(count1, count2, count3);
              break;
          }
-         elseif(option == 4) {
+         else if(option == 4) {
              cout << "Game ended!";
              break;
 
@@ -329,34 +329,34 @@ bool validInput(int n);
      }
      //MEMBER 3
 
-     void place_number(int game[9][9],int row, int column, int number,int count1,int count3) {
+     void place_number(int board[9][9], int game[9][9],int row, int column, int number,int &count1,int &count3) {
          
 
-        int x= is_fixed_cell(row, column);
+        int x= is_fixed_cell(board,row, column);
         if (x) {
             cout << "It is a fixed cell!" << endl;
-            return 0;
+            return ;
         }
-        int t= validInput(number);
-        if (t) {
+        
+        if (!validInput(number)) {
             cout << "Invalid number!";
-            return 0;
+            return ;
         }
 
-        int y= check_mistake(game,row,column,number);
+        int y= check_mistake(row,column,number);
         if (y) {
             cout << "Wrong Move!" << endl;
             count3++;
-            return 0;
+            return ;
         }
-        board[row][column] = n;
+        game[row][column] = number;
         cout << "Number placed!" << endl;
         count1++;
 
 
 
      }
-     bool is_fixed_cell( int row, int column) {
+     bool is_fixed_cell(int board[9][9],int row, int column) {
          if (board[row][column] == 0)
              return false;
 
@@ -364,56 +364,58 @@ bool validInput(int n);
              return true;
 
      }
-     bool check_mistake(int game[9][9], int row, int column, int number) {
-         int z = safe(game, number, row, column) {
+     bool check_mistake(int row, int column, int number){
+         int z = safe(number, row, column); 
              if (!z) {
 
                  return true;
              }
              else
                  return false;
-         }
+         
 
      }
-     void remove_number(int game[9][9], int row, int column) {
-         int x = is_fixed_cell(row, column);
+     void undo_number(int board[9][9],int game[9][9], int row, int column){
+         int x = is_fixed_cell(board,row, column);
          if (x) {
              cout << "It is a fixed cell!";
-             return 0;
+             return ;
 
          }
          game[row][column] = 0;
          cout << "Number removed successfuly! ";
      }
      bool check_win(int game[9][9], int solution[9][9]) {
-         for (int i = 0;i < 9;i++) {
-             for (int j = 0;j < 9;j++{
-                 if (game[i][j] != solution[i][j]) {
-                     cout<<"Error somewhere! ";
-                     return false;
-                 }
-
-                 if(game[i][j]==0) {
+         for (int i = 0;i < 9;i++){
+             for (int j = 0;j < 9;j++){
+                 
+                 if(game[i][j]==0){
                      cout<<"There is still an empty cell!";
                      return false;
 
                  }
+                 if (game[i][j] != solution[i][j]) {
+                     cout << "Error somewhere! ";
+                     return false;
+                 }
+
              }
         
 
          }
          return true;
      }
-     void reset_game(int game[9][9]) {
+     void reset_game(int game[9][9],int board[9][9]) {
          copy_board(board,game);
          cout << "Game reset! ";
 
 
      }
-     void get_hint(int game[9][9], int solution[9][9], int row, int column,int count2) {
-         int x = is_fixed_cell(row, column);
+     void get_hint(int board[9][9], int game[9][9], int solution[9][9], int row, int column,int &count2) {
+         int x = is_fixed_cell(board, row, column);
          if (x) {
              cout << "It is a fixed cell! ";
+             return;
          }
          if (game[row][column] == 0) {
              game[row][column] = solution[row][column];
@@ -421,7 +423,7 @@ bool validInput(int n);
          }
          else {
              cout << "Cell is already filled! ";
-             return 0;
+             return ;
          }
          count2++;
 
