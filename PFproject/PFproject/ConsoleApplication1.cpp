@@ -58,8 +58,10 @@ bool validInput(int n);
 
     
      generate_full_board();
-     copy_board(board, solution);
-     remove_numbers(board, level);
+
+
+     copy_board(solution, board);
+     remove_numbers( level);
      copy_board(board, game); //for user
 
      int row, column, number;
@@ -125,11 +127,11 @@ bool validInput(int n);
      return 0;
 
 
- }
+
+         }
+
  
-   
- 
- 
+
  void copy_board(int source[9][9], int result[9][9])
  {
      for (int row = 0;row < 9;row++)
@@ -162,7 +164,7 @@ bool validInput(int n);
      }
      return true;
  }
- bool valid(int n, int row, int col)
+ bool validB(int n, int row, int col)
  {
      int startR = (row / 3) * 3;
      int startC = (col / 3) * 3;
