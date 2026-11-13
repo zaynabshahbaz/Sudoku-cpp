@@ -14,6 +14,7 @@ bool validC(int n, int col);
 bool validB( int n, int row, int col);
 bool safe(int n, int row, int col);
 bool validInput(int n);
+void print(int game[9][9]);
 
  void is_valid_input();
  //member 2 module:
@@ -34,7 +35,8 @@ bool validInput(int n);
  bool check_win(int game[9][9], int solution[9][9]);            //It will compare the user board with the solution to check whether he won or not
  void reset_game(int board[9][9], int game[9][9]);                 
  void get_hint(int board[9][9], int game[9][9], int solution[9][9], int row, int column,int &count2);
- int calculate_score(int count1, int count2, int count3);     
+ int calculate_score(int count1, int count2, int count3);
+ 
 
  int main()
  {
@@ -68,9 +70,11 @@ bool validInput(int n);
      int row, column, number;
      int option;
 
-     while (true) {
+     while (true) 
+     {
+         print(game);
          cout << "Enter the choice" << endl;
-         cout << "To eneter a number: 1" << endl << "To remove a number: 2" << endl << "To check win: 3" << endl << "To get hint: 4";
+         cout << "To eneter a number: 1" << endl << "To remove a number: 2" << endl << "To check win: 3" << endl << "To get hint: 4" <<endl;
          cout << "TO reset Game: 5" << endl << "To exit: 6" << endl;
          cin >> option;
          if (option > 6 || option < 1) {
@@ -467,5 +471,38 @@ bool validInput(int n);
              return 1;
          }
 
+     }
+
+    void print(int game[9][9])
+
+     {
+        cout << endl << "    1 2 3   4 5 6   7 8 9 " << endl;
+        for (int r = 0;r < 9;r++)
+        {
+            if (r % 3 == 0)
+            {
+                cout << "  +-------+-------+-------+" << endl;
+
+            }
+            cout << r + 1 << " |";
+            for (int c = 0;c < 9;c++)
+            {
+                cout << ' ';
+                    if (game[r][c] == 0)
+                    {
+                        cout << '.';
+                    }
+                    else
+                    {
+                        cout << game[r][c];
+                    }
+                    if (c % 3 == 2)
+                    {
+                        cout << " |";
+                    }
+            }
+            cout << endl;
+        }
+        cout << "  +-------+-------+-------+" << endl;
      }
 
