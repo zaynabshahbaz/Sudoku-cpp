@@ -110,12 +110,12 @@ bool validInput(int n);
              cout << "Game ended!";
              break;
 
->>>>>>> 11dca15040345a4799891555c3d368f555dbcf9d
+
          }
-         else {
+         else
+ {
              cout << "invalid option!";
          }
-<<<<<<< HEAD
      }else if(option==3) 
      {
     check_win(game, solution);/*solution board by zainab*/)
