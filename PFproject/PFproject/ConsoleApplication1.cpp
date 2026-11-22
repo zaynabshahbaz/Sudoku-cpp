@@ -1,43 +1,45 @@
-// 
-//#include<iostream>
-//#include<random>//for generating random num by mt19937
-//#include<algorithm>//required for shuffle
-//#include<ctime>//for generating the seed value
-//using namespace std;
-//int board[9][9] = { 0 };
-//int solution[9][9] = { 0 };
-//mt19937 gen(static_cast<unsigned int>(time(0)));//to make code lines smaller and efficient
-//int count = 0;//global varoiable used in count_solutions functions
-//void copy_board(int source[9][9], int result[9][9]);
-//bool validR( int n, int row);
-//bool validC(int n, int col);
-//bool validB( int n, int row, int col);
-//bool safe(int n, int row, int col);
-//bool validInput(int n);
-//void print(int game[9][9]);
-//
-// void is_valid_input();
-// //member 2 module:
-// bool find_empty_cell(int &row,int &col);//calling by reference so that the solver knows the coordinates on which candidate innput value can be put
-// bool solve_sudoku();//it will use backtracking to see if there are still empty spots on the grid,if not it will return 0
-// void count_solutions(int &count);//will track no of valid answers across all recursive calls
-// bool is_puzzle_solvable();
-// void fill_diagnol_boxes();
-// bool fill_remaining(int row,int col);
-// void generate_full_board();
-// void remove_numbers(int remove_cells);
-// //member 3 module:
-// void place_number(int board[9][9], int game[9][9], int row, int column, int number,int &count1,int &count3);   //takes input and check its validation and whether it is with in the domain
-// void undo_number(int board[9][9], int game[9][9], int row, int column);                //helps to remove the input you gave
-// bool is_fixed_cell(int board[9][9], int row, int column);                //checks whether the cell in which user is giving input is fixed or not
-// bool check_mistake(int game[9][9],int row, int column, int number);                  //calls the abov esafe function to determine whether the input is correct or not
-// int set_difficulty(int level);                      //suggests the number of cell that will remain empty in order set the difficulty
-// bool check_win(int game[9][9], int solution[9][9]);            //It will compare the user board with the solution to check whether he won or not
-// void reset_game(int board[9][9], int game[9][9]);                 
-// void get_hint(int board[9][9], int game[9][9], int solution[9][9], int row, int column,int &count2);
-// int calculate_score(int count1, int count2, int count3);
-// 
-//
+ 
+#include<iostream>
+#include<random>//for generating random num by mt19937
+#include<algorithm>//required for shuffle
+#include<ctime>//for generating the seed value
+using namespace std;
+int board[9][9] = { 0 };
+int solution[9][9] = { 0 };
+int game[9][9] = { 0 }; // temp, only when connecting sfml with the CLI
+int selected_r = -1;
+int selected_c = -1;
+mt19937 gen(static_cast<unsigned int>(time(0)));//to make code lines smaller and efficient
+int count = 0;//global varoiable used in count_solutions functions
+void copy_board(int source[9][9], int result[9][9]);
+bool validR( int n, int row);
+bool validC(int n, int col);
+bool validB( int n, int row, int col);
+bool safe(int n, int row, int col);
+bool validInput(int n);
+void print(int game[9][9]);
+
+ void is_valid_input();
+ //member 2 module:
+ bool find_empty_cell(int &row,int &col);//calling by reference so that the solver knows the coordinates on which candidate innput value can be put
+bool solve_sudoku();//it will use backtracking to see if there are still empty spots on the grid,if not it will return 0
+ void count_solutions(int &count);//will track no of valid answers across all recursive calls
+ bool is_puzzle_solvable();
+ void fill_diagnol_boxes();
+ bool fill_remaining(int row,int col);
+ void generate_full_board();
+void remove_numbers(int remove_cells);
+ //member 3 module:
+ void place_number(int board[9][9], int game[9][9], int row, int column, int number,int &count1,int &count3);   //takes input and check its validation and whether it is with in the domain
+ void undo_number(int board[9][9], int game[9][9], int row, int column);                //helps to remove the input you gave
+ bool is_fixed_cell(int board[9][9], int row, int column);                //checks whether the cell in which user is giving input is fixed or not
+ bool check_mistake(int game[9][9],int row, int column, int number);                  //calls the abov esafe function to determine whether the input is correct or not
+int set_difficulty(int level);                      //suggests the number of cell that will remain empty in order set the difficulty
+ bool check_win(int game[9][9], int solution[9][9]);            //It will compare the user board with the solution to check whether he won or not
+ void reset_game(int board[9][9], int game[9][9]);                 
+ void get_hint(int board[9][9], int game[9][9], int solution[9][9], int row, int column,int &count2);
+ int calculate_score(int count1, int count2, int count3);
+
 // int main()
 // {
 //     int count1 = 0;
@@ -137,63 +139,63 @@
 //
 // 
 //
-// void copy_board(int source[9][9], int result[9][9])
-// {
-//     for (int row = 0;row < 9;row++)
-//     {
-//         for (int col = 0;col < 9;col++)
-//         {
-//             result[row][col] = source[row][col];
-//         }
-//     }
-// }
-// bool validR(int n, int row) //n is the number that user entered
-// {
-//     for (int col = 0;col < 9;col++)
-//     {
-//         if (board[row][col] == n)
-//         {
-//             return false;
-//         }
-//     }
-//     return true;
-// }
-// bool validC(int n, int col) 
-// {
-//     for (int row = 0;row < 9;row++)
-//     {
-//         if (board[row][col] == n)
-//         {
-//             return false;
-//         }
-//     }
-//     return true;
-// }
-// bool validB(int n, int row, int col)
-// {
-//     int startR = (row / 3) * 3;
-//     int startC = (col / 3) * 3;
-//     for (int i = startR;i < startR + 3;i++)
-//     {
-//         for (int j = startC;j < startC + 3;j++)
-//         {
-//             if (board[i][j] == n)
-//             {
-//                 return false;
-//             }
-//         }
-//
-//     }
-//     return true;
-// }
-// bool safe(int n, int row, int col)
-// {
-//     if (validR(n, row) && validC(n, col) && validB(n, row, col))
-//     {
-//         return true;
-//     }
-//     return false;
-// }
+ void copy_board(int source[9][9], int result[9][9])
+ {
+     for (int row = 0;row < 9;row++)
+     {
+         for (int col = 0;col < 9;col++)
+         {
+             result[row][col] = source[row][col];
+         }
+     }
+ }
+ bool validR(int n, int row) //n is the number that user entered
+ {
+     for (int col = 0;col < 9;col++)
+     {
+         if (board[row][col] == n)
+         {
+             return false;
+         }
+     }
+     return true;
+ }
+ bool validC(int n, int col) 
+ {
+     for (int row = 0;row < 9;row++)
+     {
+         if (board[row][col] == n)
+         {
+             return false;
+         }
+     }
+     return true;
+ }
+ bool validB(int n, int row, int col)
+ {
+     int startR = (row / 3) * 3;
+     int startC = (col / 3) * 3;
+     for (int i = startR;i < startR + 3;i++)
+     {
+         for (int j = startC;j < startC + 3;j++)
+         {
+             if (board[i][j] == n)
+             {
+                 return false;
+             }
+         }
+
+     }
+     return true;
+ }
+ bool safe(int n, int row, int col)
+ {
+     if (validR(n, row) && validC(n, col) && validB(n, row, col))
+     {
+         return true;
+     }
+     return false;
+ }
 // bool validInput(int n)
 // {
 //     if (n < 1 || n>9)
@@ -272,81 +274,81 @@
 //     }
 // 
 //
-//     void fill_diagnol_boxes() {
-//         
-//         //loop for subgrids main diagnols
-//         //top_left=r=0,c=0
-//         //center r=3,c=3
-//         //bottom_right r=6,c=6
-//         for (int i = 0;i < 9;i += 3) {
-//             int number[] = { 1,2,3,4,5,6,7,8,9 };
-//             shuffle(number, number + 9, gen);
-//             int pop_index;
-//             pop_index = 0;
-//             for (int r = 0;r < 3;r++) {
-//                 for (int c = 0;c < 3;c++) {
-//                     board[i + r][i + c] = number[pop_index++];
-//                 }
-//             }
-//         }
-//     }
-//
-//     bool fill_remaining(int row=0,int col=3) {
-//      
-//         if (col >= 9 && row < 8) {
-//             row += 1;
-//             col = 0;
-//         }
-//
-//         if (row >= 9 && col >= 9)return true;
-//
-//         if (row < 3) {
-//             if (col < 3)col = 3;
-//         }
-//
-//         else if (row < 6) {
-//             if (col == (row / 3) * 3)col += 3;
-//         }
-//
-//         else {
-//             if (col == 6) {
-//                 row += 1;
-//                 col = 0;
-//                 if (row >= 9)return true;
-//             }
-//         }
-//         //main back_tracking
-//         for (int num = 1;num <= 9;++num) {
-//             if (safe(num, row, col)) {
-//                 board[row][col] = num;
-//
-//                 if (fill_remaining(row, col + 1))return true;
-//                 board[row][col] = 0;
-//             }
-//         }return false;
-//     }
-//
-//     void generate_full_board() 
-//     {
-//         fill_diagnol_boxes();
-//         fill_remaining(0, 3);
-//     }
-//
-////it will give player empty numbers to solve
-//     void remove_numbers(int remove_cells) {
-//         while (remove_cells > 0) {
-//
-//             int cell_id;
-//             cell_id = gen() % 81;
-//             int r, c;
-//             r = cell_id / 9;
-//             c = cell_id % 9;
-//             if (board[r][c] != 0) {
-//                 board[r][c] = 0;
-//                 remove_cells--;
-//             }
-//         }
-//     }
+     void fill_diagnol_boxes() {
+         
+         //loop for subgrids main diagnols
+         //top_left=r=0,c=0
+         //center r=3,c=3
+         //bottom_right r=6,c=6
+         for (int i = 0;i < 9;i += 3) {
+             int number[] = { 1,2,3,4,5,6,7,8,9 };
+             shuffle(number, number + 9, gen);
+             int pop_index;
+             pop_index = 0;
+             for (int r = 0;r < 3;r++) {
+                 for (int c = 0;c < 3;c++) {
+                     board[i + r][i + c] = number[pop_index++];
+                 }
+             }
+         }
+     }
+
+     bool fill_remaining(int row=0,int col=3) {
+      
+         if (col >= 9 && row < 8) {
+             row += 1;
+             col = 0;
+         }
+
+         if (row >= 9 && col >= 9)return true;
+
+         if (row < 3) {
+             if (col < 3)col = 3;
+         }
+
+         else if (row < 6) {
+             if (col == (row / 3) * 3)col += 3;
+         }
+
+         else {
+             if (col == 6) {
+                 row += 1;
+                 col = 0;
+                 if (row >= 9)return true;
+             }
+         }
+         //main back_tracking
+         for (int num = 1;num <= 9;++num) {
+             if (safe(num, row, col)) {
+                 board[row][col] = num;
+
+                 if (fill_remaining(row, col + 1))return true;
+                 board[row][col] = 0;
+             }
+         }return false;
+     }
+
+     void generate_full_board() 
+     {
+         fill_diagnol_boxes();
+         fill_remaining(0, 3);
+     }
+
+//it will give player empty numbers to solve
+     void remove_numbers(int remove_cells) {
+         while (remove_cells > 0) {
+
+             int cell_id;
+             cell_id = gen() % 81;
+             int r, c;
+             r = cell_id / 9;
+             c = cell_id % 9;
+             if (board[r][c] != 0) {
+                 board[r][c] = 0;
+                 remove_cells--;
+             }
+         }
+     }
 //     //MEMBER 3
 //
 //     void place_number(int board[9][9], int game[9][9],int row, int column, int number,int &count1,int &count3) {
@@ -376,14 +378,14 @@
 //
 //
 //     }
-//     bool is_fixed_cell(int board[9][9],int row, int column) {
-//         if (board[row][column] == 0)
-//             return false;
-//
-//         else
-//             return true;
-//
-//     }
+     bool is_fixed_cell(int board[9][9],int row, int column) {
+         if (board[row][column] == 0)
+             return false;
+
+         else
+             return true;
+
+     }
 //     bool check_mistake(int game[9][9],int row, int column, int number)
 //     {
 //         for (int i = 0;i < 9;i++) {            //row check
@@ -530,8 +532,13 @@ using namespace sf;
 int main()
 {
     int menu = 0, game_start = 0;
+    int empty_cell = 30;
+    generate_full_board();
+    copy_board(board, solution);
+    remove_numbers(empty_cell);
+    copy_board(board, game);
     Font font;
-    if(!font.openFromFile("Poppins-Regular.ttf"))
+    if (!font.openFromFile("Poppins-Regular.ttf"))
     {
         return -1;
     }
@@ -542,7 +549,7 @@ int main()
     title.setCharacterSize(60);
     title.setPosition({ 300,150 });
 
-    RectangleShape play_button({ 300,80 }); 
+    RectangleShape play_button({ 300,80 });
     play_button.setPosition({ 400,300 });
     play_button.setFillColor(Color(70, 130, 180));
     Text play_text(font);
@@ -568,17 +575,17 @@ int main()
     level.setPosition({ 350, 100 });
 
     RectangleShape easy(Vector2f(200, 60));
-    easy.setFillColor(Color(70,130,180));
+    easy.setFillColor(Color(70, 130, 180));
     easy.setPosition(Vector2f(300, 200));
-     
+
     Text easy_text(font);
     easy_text.setString("Easy");
     easy_text.setCharacterSize(25);
-    easy_text.setFillColor(Color:: Black);
+    easy_text.setFillColor(Color::Black);
     easy_text.setPosition(Vector2f(370, 215));
 
     RectangleShape medium(Vector2f(200, 60));
-    medium.setFillColor(Color(70,130,180));
+    medium.setFillColor(Color(70, 130, 180));
     medium.setPosition(Vector2f(300, 280));
 
     Text medium_text(font);
@@ -588,7 +595,7 @@ int main()
     medium_text.setPosition(Vector2f(350, 295));
 
     RectangleShape hard(Vector2f(200, 60));
-    hard.setFillColor(Color(70,130,180));
+    hard.setFillColor(Color(70, 130, 180));
     hard.setPosition(Vector2f(300, 360));
 
     Text hard_text(font);
@@ -597,14 +604,16 @@ int main()
     hard_text.setFillColor(Color::Black);
     hard_text.setPosition(Vector2f(370, 375));
 
-
+    Text number(font);
+    number.setCharacterSize(30);
+    number.setFillColor(Color::Black);
 
 
 
 
     while (window.isOpen())
     {
-       
+
         while (const optional event = window.pollEvent())
         {
             if (event->is<Event::Closed>())
@@ -617,30 +626,39 @@ int main()
                 int hori = mouse_coordinates.x;
                 int vert = mouse_coordinates.y;
 
+                if (menu == 2)
+                {
+                    if (hori >= 290 && hori < 740 && vert >= 80 && vert < 530)
+                    {
+                        selected_c = (hori - 290) / 50;
+                        selected_r = (vert - 80) / 50;
+                    }
+                }
+
                 if (play_button.getGlobalBounds().contains(Vector2f(hori, vert)))
                 {
                     menu = 1;
                 }
-                if (easy.getGlobalBounds().contains(Vector2f(hori, vert)))
+                if (menu==1 && easy.getGlobalBounds().contains(Vector2f(hori, vert)))
                 {
                     //set_difficulty(-1);
                     menu = 2; // sudkuko grid
                 }
-                if (medium.getGlobalBounds().contains(Vector2f(hori, vert)))
+                if (menu==1&& medium.getGlobalBounds().contains(Vector2f(hori, vert)))
                 {
-                   // set_difficulty(0);
+                    // set_difficulty(0);
                     menu = 2;
                 }
-                if (hard.getGlobalBounds().contains(Vector2f(hori, vert)))
+                if (menu==1 && hard.getGlobalBounds().contains(Vector2f(hori, vert)))
                 {
-                   // set_difficulty(1);
+                    // set_difficulty(1);
                     menu = 2;
                 }
 
             }
         }
 
-        window.clear(Color:: White);
+        window.clear(Color::White);
         if (menu == 0) // main screen
         {
             window.draw(title);
@@ -661,14 +679,21 @@ int main()
             window.draw(hard);
             window.draw(hard_text);
         }
-        else if (menu == 2)
+        else if (menu == 2) // soduko screen
         {
             for (int r = 0;r < 9;r++)
             {
                 for (int c = 0;c < 9;c++)
                 {
                     RectangleShape cell(Vector2f(50, 50));
-                    cell.setFillColor(Color:: White);
+                    if (r == selected_r && c == selected_c)
+                    {
+                        cell.setFillColor(Color(173, 216, 230));
+                    }
+                    else
+                    {
+                        cell.setFillColor(Color:: White);
+                    }
                     cell.setOutlineColor(Color::Black);
                     cell.setOutlineThickness(1);
                     cell.setPosition(Vector2f(290 + c * 50, 80 + r * 50));
@@ -680,18 +705,42 @@ int main()
             {
                 RectangleShape vertical_line(Vector2f(4, 9 * 50));
                 vertical_line.setFillColor(Color::Black);
-                vertical_line.setPosition(Vector2f(290 + i *3 *50, 80));
+                vertical_line.setPosition(Vector2f(290 + i * 3 * 50, 80));
                 window.draw(vertical_line);
 
-                RectangleShape horizontal_line(Vector2f( 9 * 50,4));
+                RectangleShape horizontal_line(Vector2f(9 * 50, 4));
                 horizontal_line.setFillColor(Color::Black);
-                horizontal_line.setPosition(Vector2f(290 ,80+ i * 3 *50));
+                horizontal_line.setPosition(Vector2f(290, 80 + i * 3 * 50));
                 window.draw(horizontal_line);
 
 
             }
-        }
+            for (int r = 0;r < 9;r++)
+            {
+                for (int c = 0;c < 9;c++)
+                {
+                    if (game[r][c] != 0)
+                    {
+                        number.setString(to_string(game[r][c]));
+                        number.setPosition(Vector2f(298 + c * 50, 88 + r * 50));
 
+                        if (is_fixed_cell(board, r, c))
+                        {
+                            number.setFillColor(Color::Black);
+                        }
+                        else
+                        {
+                            number.setFillColor(Color::Blue);
+                        }
+                        window.draw(number);
+                    }
+                }
+            }
+
+        }
+       
         window.display();
     }
 }
+    
+
