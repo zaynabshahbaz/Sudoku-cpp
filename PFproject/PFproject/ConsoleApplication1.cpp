@@ -632,10 +632,7 @@ int main()
 {
     int menu = 0, game_start = 0;
     int empty_cell = 30;
-    generate_full_board();
-    copy_board(board, solution);
-    remove_numbers(empty_cell);
-    copy_board(board, game);
+    
     Font font;
     if (!font.openFromFile("Poppins-Regular.ttf"))
     {
@@ -852,23 +849,31 @@ int main()
                         }
                     }
                 }
+                if (menu==2&& new_game_button.getGlobalBounds().contains(Vector2f(hori,vert))) {
+                    new_game(current_level);
 
+                    feedback.setFillColor(Color::Green);
+                    feedback_msg = "New Game!";
+                }
                 if (play_button.getGlobalBounds().contains(Vector2f(hori, vert)))
                 {
                     menu = 1;
                 }
                 if (menu == 1 && easy.getGlobalBounds().contains(Vector2f(hori, vert)))
                 {
+                    new_game(-1);
                     //set_difficulty(-1);
                     menu = 2; // sudkuko grid
                 }
                 if (menu == 1 && medium.getGlobalBounds().contains(Vector2f(hori, vert)))
                 {
+                    new_game(0);
                     // set_difficulty(0);
                     menu = 2;
                 }
                 if (menu == 1 && hard.getGlobalBounds().contains(Vector2f(hori, vert)))
                 {
+                    new_game(1);
                     // set_difficulty(1);
                     menu = 2;
                 }
