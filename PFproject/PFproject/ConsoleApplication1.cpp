@@ -39,12 +39,15 @@ int set_difficulty(int level);                      //suggests the number of cel
  void reset_game(int board[9][9], int game[9][9]);                 
  void get_hint(int board[9][9], int game[9][9], int solution[9][9], int row, int column,int &count2);
  int calculate_score(int count1, int count2, int count3);
-
+ void new_game(int level);
 
  string feedback_msg = "Select a cell,then press 1-9 or Backspace.";
 
  
- int count1 = 0, count3 = 0;
+ int count1 = 0, count3 = 0, count2=0;
+ int current_level = -1;  //-1 is for easy
+ bool game_over = false;
+ string game_status = "Playing Game";
  
  
  // int main()
@@ -438,6 +441,26 @@ bool validInput(int n)
 
 
      */}
+     void new_game(int level) {
+         int empty_cells = set_difficulty(level);
+         if (empty_cells == 0)
+             return;
+         current_level = level;
+         generate_full_board();
+         copy_board(board, solution);
+         remove_numbers(empty_cells);
+         copy_board(board, game);
+
+         count1 = 0;
+         count2 = 0;
+         count3 = 0;
+         game_over = false;
+         game_status = "Playing_Game";
+
+         selected_r = -1;
+         selected_c = -1;
+
+     }
      bool is_fixed_cell(int board[9][9],int row, int column) {
          if (board[row][column] == 0)
              return false;
@@ -513,52 +536,60 @@ bool validInput(int n)
         }
         return true;
     }
-//     void reset_game(int board[9][9],int game[9][9]) {
-//         copy_board(board,game);
-//         cout << "Game reset! ";
-//
-//
-//     }
-//     void get_hint(int board[9][9], int game[9][9], int solution[9][9], int row, int column,int &count2) {
-//         int x = is_fixed_cell(board, row, column);
-//         if (x) {
-//             cout << "It is a fixed cell! ";
-//             return;
-//         }
-//         if (game[row][column] == 0) {
-//             game[row][column] = solution[row][column];
-//             cout << "Hint prvided! ";
-//         }
-//         else {
-//             cout << "Cell is already filled! ";
-//             return ;
-//         }
-//         count2++;
-//
-//     }
-//     int calculate_score(int count1, int count2, int count3) {
-//         int score = (count1 * 5) - (count2 * 2) - (count3 * 2);
-//         if (score < 0) {
-//             score = 0;
-//         }
-//         return score;
-//     }
-//     int set_difficulty(int level) {
-//         if (level == -1) {
-//             return 30;
-//         }
-//         else if (level == 0) {
-//             return 40;
-//         }
-//         else if (level == 1) {
-//             return 50;
-//         }
-//         else {
-//             cout << "Invalid choice";
-//             return 1;
-//         }
-//
-//     }
+     void reset_game(int board[9][9],int game[9][9]) {
+         copy_board(board,game);
+         cout << "Game reset! ";
+      count1=0;
+      count2=0;
+      count3=0;
+      game_over=false;
+      game_status="Playing_Game";
+
+
+     }
+     void get_hint(int board[9][9], int game[9][9], int solution[9][9], int row, int column,int &count2) {
+         if (row < 0 || row>8 || column < 0 || column>8)
+             return;
+         int x = is_fixed_cell(board, row, column);
+         if (x) {
+             cout << "It is a fixed cell! ";
+             return;
+         }
+         if (game[row][column] == 0) {
+             game[row][column] = solution[row][column];
+             cout << "Hint prvided! ";
+             count2++;
+         }
+         else {
+             cout << "Cell is already filled! ";
+             return ;
+         }
+        
+
+     }
+     int calculate_score(int count1, int count2, int count3) {
+         int score = (count1 * 5) - (count2 * 2) - (count3 * 2);
+         if (score < 0) {
+             score = 0;
+         }
+         return score;
+     }
+     int set_difficulty(int level) {
+         if (level == -1) {
+             return 30;
+         }
+         else if (level == 0) {
+             return 40;
+         }
+         else if (level == 1) {
+             return 50;
+         }
+         else {
+             cout << "Invalid choice";
+             return 0;
+         }
+
+     }
 //
 //    void print(int game[9][9])
 //
@@ -630,6 +661,25 @@ int main()
     exit_button.setPosition({ 400,430 });
     exit_button.setFillColor(Color(70, 130, 180));
 
+    RectangleShape bottom_panel(Vector2f(500, 65));
+    bottom_panel.setPosition(Vector2f(265, 555));
+    bottom_panel.setFillColor(Color(40, 45, 60));
+    bottom_panel.setOutlineThickness(2);
+    bottom_panel.setOutlineColor(Color::White);
+
+    RectangleShape reset_button(Vector2f(150, 50));
+    reset_button.setPosition(Vector2f(440, 650));
+    reset_button.setFillColor(Color(70, 130, 180));
+
+    Text reset_text(font);
+    reset_text.setString("Reset");
+    reset_text.setCharacterSize(24);
+    reset_text.setFillColor(Color::Black);
+    reset_text.setPosition(Vector2f(480, 660));
+
+
+
+
     Text exit_text(font);
     exit_text.setString("Exit");
     exit_text.setCharacterSize(30);
@@ -651,6 +701,21 @@ int main()
     easy_text.setCharacterSize(25);
     easy_text.setFillColor(Color::Black);
     easy_text.setPosition(Vector2f(370, 215));
+
+    RectangleShape number_buttons[9];
+    Text number_text(font);
+    number_text.setCharacterSize(24);
+    number_text.setFillColor(Color::White);
+    for (int i = 0;i < 9;i++) {
+        number_buttons[i].setSize(Vector2f(45, 45));
+        number_buttons[i].setPosition(Vector2f(275 + i * 53, 565));
+        number_buttons[i].setFillColor(Color(70, 90, 120));
+        number_buttons[i].setOutlineColor(Color::White);
+        number_buttons[i].setOutlineThickness(1);
+
+       
+
+    }
 
     RectangleShape medium(Vector2f(200, 60));
     medium.setFillColor(Color(70, 130, 180));
@@ -679,7 +744,9 @@ int main()
     Text feedback(font);
     feedback.setCharacterSize(22);
     feedback.setFillColor(Color::Red);
-    feedback.setPosition({ 290,560 });
+    feedback.setPosition({ 290,40 });
+
+    
 
 
 
@@ -693,7 +760,7 @@ int main()
             {
                 window.close();
             }
-            if (event->is<Event::MouseButtonPressed>())
+            if (event->is<Event::MouseButtonPressed>()) //mouse event
             {
                 Vector2i mouse_coordinates = Mouse::getPosition(window);
                 int hori = mouse_coordinates.x;
@@ -706,6 +773,42 @@ int main()
                         selected_c = (hori - 290) / 50;
                         selected_r = (vert - 80) / 50;
                     }
+                }
+                if (menu == 2) {
+                    for (int i = 0;i < 9;i++) {
+
+                        if (number_buttons[i].getGlobalBounds().contains(Vector2f(hori, vert))) {
+                            int num = i + 1;
+                            if (selected_r == -1 || selected_c == -1) {
+                                feedback.setFillColor(Color::Red);
+                                feedback_msg = "Select a cell!";
+
+                            }
+                            else if (is_fixed_cell(board, selected_r, selected_c)) {
+                                feedback.setFillColor(Color::Red);
+                                feedback_msg = "Fixed Cell!";
+                            }
+                            else {
+
+                                int prev_mistakes = count3;
+                                place_number(board, game, selected_r, selected_c, num, count1, count3);
+                                if (count3 > prev_mistakes) {
+                                    feedback.setFillColor(Color::Red);
+                                    feedback_msg = "Wrong Move! :(";
+                                }
+                                else {
+                                    feedback.setFillColor(Color(0, 128, 0));
+                                    feedback_msg = "Number Placed!";
+                                }
+
+                            }
+                        }
+                    }
+                }
+                if (menu == 2 && reset_button.getGlobalBounds().contains(Vector2f(hori, vert))) {
+                    reset_game(board, game);
+                    feedback.setFillColor(Color::Red);
+                    feedback_msg = "Game Reset!";
                 }
 
                 if (play_button.getGlobalBounds().contains(Vector2f(hori, vert)))
@@ -856,6 +959,17 @@ int main()
                     }
                 }
             }
+            window.draw(bottom_panel);
+            for (int i = 0;i < 9;i++) {
+                window.draw(number_buttons[i]);
+                number_text.setString(to_string(i + 1));
+                number_text.setPosition(Vector2f(290 + i * 53, 570));
+                window.draw(number_text);
+
+
+            }
+            window.draw(reset_button);
+            window.draw(reset_text);
             feedback.setString(feedback_msg);
             window.draw(feedback);
         }
