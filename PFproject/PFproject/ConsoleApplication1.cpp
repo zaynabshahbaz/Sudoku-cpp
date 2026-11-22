@@ -671,6 +671,17 @@ int main()
     reset_button.setPosition(Vector2f(440, 650));
     reset_button.setFillColor(Color(70, 130, 180));
 
+    RectangleShape hint_button(Vector2f(150, 50));
+    hint_button.setPosition(Vector2f(610, 650));
+    hint_button.setFillColor(Color(70, 130, 180));
+
+    Text hint_text(font);
+    hint_text.setString("Hint");
+    hint_text.setCharacterSize(24);
+    hint_text.setFillColor(Color::White);
+    hint_text.setPosition(Vector2f(655, 660));
+
+
     Text reset_text(font);
     reset_text.setString("Reset");
     reset_text.setCharacterSize(24);
@@ -809,6 +820,27 @@ int main()
                     reset_game(board, game);
                     feedback.setFillColor(Color::Red);
                     feedback_msg = "Game Reset!";
+                }
+                if (menu == 2 && hint_button.getGlobalBounds().contains(Vector2f(hori, vert))) {
+                    if (selected_r == -1 || selected_c == -1) {
+                        feedback.setFillColor(Color::Red);
+                        feedback_msg = "First select a cell!";
+                    }
+                    else {
+                        int previous_hints = count2;
+                        get_hint(board, game, solution, selected_r, selected_c, count2);
+
+
+                        if (count2 > previous_hints) {
+                            feedback.setFillColor(Color(0, 128, 0));
+                            feedback_msg = "Hint provided!";
+
+                        }
+                        else {
+                            feedback.setFillColor(Color::Red);
+                            feedback_msg = "Cell is fixed/filled!";
+                        }
+                    }
                 }
 
                 if (play_button.getGlobalBounds().contains(Vector2f(hori, vert)))
@@ -970,6 +1002,9 @@ int main()
             }
             window.draw(reset_button);
             window.draw(reset_text);
+
+            window.draw(hint_button);
+            window.draw(hint_text);
             feedback.setString(feedback_msg);
             window.draw(feedback);
         }
