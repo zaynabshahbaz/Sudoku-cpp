@@ -523,23 +523,175 @@
 //        cout << "  +-------+-------+-------+" << endl;
 //     }
 #include <SFML/Graphics.hpp>
+#include<optional>
+using namespace std;
+using namespace sf;
 
 int main()
 {
-    sf::RenderWindow window(sf::VideoMode({ 200, 200 }), "SFML works!");
-    sf::CircleShape shape(100.f);
-    shape.setFillColor(sf::Color::Green);
+    int menu = 0, game_start = 0;
+    Font font;
+    if(!font.openFromFile("Poppins-Regular.ttf"))
+    {
+        return -1;
+    }
+    sf::RenderWindow window(sf::VideoMode({ 1100,800 }), "Sudoku");
+    Text title(font);
+    title.setString("Welcome to Sudoku!");
+    title.setFillColor(Color::Black);
+    title.setCharacterSize(60);
+    title.setPosition({ 300,150 });
+
+    RectangleShape play_button({ 300,80 }); 
+    play_button.setPosition({ 400,300 });
+    play_button.setFillColor(Color(70, 130, 180));
+    Text play_text(font);
+    play_text.setString("Start game");
+    play_text.setCharacterSize(30);
+    play_text.setFillColor(Color::White);
+    play_text.setPosition({ 465,320 });
+
+    RectangleShape exit_button({ 300,80 });
+    exit_button.setPosition({ 400,430 });
+    exit_button.setFillColor(Color(70, 130, 180));
+
+    Text exit_text(font);
+    exit_text.setString("Exit");
+    exit_text.setCharacterSize(30);
+    exit_text.setFillColor(Color::White);
+    exit_text.setPosition({ 505,450 });
+
+    Text level(font);
+    level.setString("Select level:");
+    level.setCharacterSize(40);
+    level.setFillColor(Color::Black);
+    level.setPosition({ 350, 100 });
+
+    RectangleShape easy(Vector2f(200, 60));
+    easy.setFillColor(Color(70,130,180));
+    easy.setPosition(Vector2f(300, 200));
+     
+    Text easy_text(font);
+    easy_text.setString("Easy");
+    easy_text.setCharacterSize(25);
+    easy_text.setFillColor(Color:: Black);
+    easy_text.setPosition(Vector2f(370, 215));
+
+    RectangleShape medium(Vector2f(200, 60));
+    medium.setFillColor(Color(70,130,180));
+    medium.setPosition(Vector2f(300, 280));
+
+    Text medium_text(font);
+    medium_text.setString("Medium");
+    medium_text.setCharacterSize(25);
+    medium_text.setFillColor(Color::Black);
+    medium_text.setPosition(Vector2f(350, 295));
+
+    RectangleShape hard(Vector2f(200, 60));
+    hard.setFillColor(Color(70,130,180));
+    hard.setPosition(Vector2f(300, 360));
+
+    Text hard_text(font);
+    hard_text.setString("Hard");
+    hard_text.setCharacterSize(25);
+    hard_text.setFillColor(Color::Black);
+    hard_text.setPosition(Vector2f(370, 375));
+
+
+
+
+
 
     while (window.isOpen())
     {
-        while (const std::optional event = window.pollEvent())
+       
+        while (const optional event = window.pollEvent())
         {
-            if (event->is<sf::Event::Closed>())
+            if (event->is<Event::Closed>())
+            {
                 window.close();
+            }
+            if (event->is<Event::MouseButtonPressed>())
+            {
+                Vector2i mouse_coordinates = Mouse::getPosition(window);
+                int hori = mouse_coordinates.x;
+                int vert = mouse_coordinates.y;
+
+                if (play_button.getGlobalBounds().contains(Vector2f(hori, vert)))
+                {
+                    menu = 1;
+                }
+                if (easy.getGlobalBounds().contains(Vector2f(hori, vert)))
+                {
+                    //set_difficulty(-1);
+                    menu = 2; // sudkuko grid
+                }
+                if (medium.getGlobalBounds().contains(Vector2f(hori, vert)))
+                {
+                   // set_difficulty(0);
+                    menu = 2;
+                }
+                if (hard.getGlobalBounds().contains(Vector2f(hori, vert)))
+                {
+                   // set_difficulty(1);
+                    menu = 2;
+                }
+
+            }
         }
 
-        window.clear();
-        window.draw(shape);
+        window.clear(Color:: White);
+        if (menu == 0) // main screen
+        {
+            window.draw(title);
+            window.draw(play_button);
+            window.draw(play_text);
+            window.draw(exit_button);
+            window.draw(exit_text);
+        }
+
+        else if (menu == 1) // level screen
+        {
+            window.draw(level);
+
+            window.draw(easy);
+            window.draw(easy_text);
+            window.draw(medium);
+            window.draw(medium_text);
+            window.draw(hard);
+            window.draw(hard_text);
+        }
+        else if (menu == 2)
+        {
+            for (int r = 0;r < 9;r++)
+            {
+                for (int c = 0;c < 9;c++)
+                {
+                    RectangleShape cell(Vector2f(50, 50));
+                    cell.setFillColor(Color:: White);
+                    cell.setOutlineColor(Color::Black);
+                    cell.setOutlineThickness(1);
+                    cell.setPosition(Vector2f(290 + c * 50, 80 + r * 50));
+
+                    window.draw(cell);
+                }
+            }
+            for (int i = 0;i <= 3;i++)
+            {
+                RectangleShape vertical_line(Vector2f(4, 9 * 50));
+                vertical_line.setFillColor(Color::Black);
+                vertical_line.setPosition(Vector2f(290 + i *3 *50, 80));
+                window.draw(vertical_line);
+
+                RectangleShape horizontal_line(Vector2f( 9 * 50,4));
+                horizontal_line.setFillColor(Color::Black);
+                horizontal_line.setPosition(Vector2f(290 ,80+ i * 3 *50));
+                window.draw(horizontal_line);
+
+
+            }
+        }
+
         window.display();
     }
 }
