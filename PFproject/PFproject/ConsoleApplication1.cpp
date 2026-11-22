@@ -211,75 +211,76 @@ bool validInput(int n)
     return true;
  }
 // //member 2
-// bool find_empty_cell(int& row, int& col) {
-//     // calling by reference so that the bool check is applied directly on original variable
-//         for (row = 0;row < 9;row++) {
-//             for (col = 0;col < 9;col++) {
-//                 if (board[row][col] == 0) { return 1; }
-//             }
-//
-//         }return 0;//outside all loops meaning if it returns false that means all the locations are filled
-// }//this function will be used at two events,1. at start for puzzle generation to make sure exactly one solvable puzzle exist,2. when hint is to be required
-//  //solve sudoku by backtracking, bool is false if invalidation causes backtracking and true if grid is solved
-//
-// bool solve_sudoku(){  //its backtraking checks if the active board is valid and slvabke
-//     int r;
-//     int c;
-//     // traversal order is row by row
-//     if (!find_empty_cell(r, c)) { return true; }
-//     for (int n = 1;n <= 9;n++) {
-//         if (safe(n, r, c)) {
-//             //temporary assignment
-//             board[r][c] = n;
-//             //recursion
-//             if (solve_sudoku()) {
-//                 return true;
-//             }
-//             // bacjtracking(removed n from this cell back to 0)
-//
-//             board[r][c] = 0;
-//         }
-//     }//returning false(wrong path)
-//     return 0;
-// }
-// //this backtrack forces the loop to keep searching for other valid answers after finding one valid answer
-//
-// void count_solutions(int& count) {
-//     if (count > 1) {
-//         return;//if exactly one solution exist(succes) then it will stop
-//     }
-//     int r, c;
-//     if (!find_empty_cell(r, c)) {
-//         count++;//all cells are filled so it increment from zero to exactly one
-//         return;
-//     }
-//     for (int n = 1;n <= 9;n++) {
-//         if (safe(n, r, c)) {
-//             //temporary assignment
-//             board[r][c] = n;
-//             //recursion
-//             count_solutions(count);
-//             //even after finding one valid sol we will continue the search to find secondary solutions
-//                          // This forces the loop to try the next digits and scan for alternative solutions.
-//
-//             board[r][c] = 0;
-//
-//         }
-//     }
-// }
-//     bool is_puzzle_solvable() {
-//         bool solvable;
-//         int backup_board[9][9];
-//         //calling func to take num from (source)board and duplicate them in (result) backup_board
-//         copy_board(board, backup_board);
-//         //this will backtrack  and fill cells with valid numbers creating exactly 1 solution
-//         solvable = solve_sudoku();
-//         //here we are taking untouached game from backupp and copy it back to source(board),the global variable board(),we just know noe that puzzle is solvable
-//         copy_board(backup_board, board);
-//         return solvable;
-//     }
-// 
-//
+ bool find_empty_cell(int& row, int& col) {
+     // calling by reference so that the bool check is applied directly on original variable
+         for (row = 0;row < 9;row++) {
+             for (col = 0;col < 9;col++) {
+                 if (board[row][col] == 0) { return 1; }
+            }
+
+         }return 0;//outside all loops meaning if it returns false that means all the locations are filled
+ }
+ //this function will be used at two events,1. at start for puzzle generation to make sure exactly one solvable puzzle exist,2. when hint is to be required
+  //solve sudoku by backtracking, bool is false if invalidation causes backtracking and true if grid is solved
+
+ bool solve_sudoku(){  //its backtraking checks if the active board is valid and slvabke
+     int r;
+     int c;
+    // traversal order is row by row
+    if (!find_empty_cell(r, c)) { return true; }
+    for (int n = 1;n <= 9;n++) {
+        if (safe(n, r, c)) {
+             //temporary assignment
+             board[r][c] = n;
+             //recursion
+             if (solve_sudoku()) {
+                 return true;
+            }
+             // bacjtracking(removed n from this cell back to 0)
+
+             board[r][c] = 0;
+         }
+     }//returning false(wrong path)
+     return 0;
+ }
+ //this backtrack forces the loop to keep searching for other valid answers after finding one valid answer
+
+ void count_solutions(int& count) {
+     if (count > 1) {
+         return;//if exactly one solution exist(succes) then it will stop
+    }
+     int r, c;
+     if (!find_empty_cell(r, c)) {
+         count++;//all cells are filled so it increment from zero to exactly one
+         return;
+     }
+     for (int n = 1;n <= 9;n++) {
+         if (safe(n, r, c)) {
+             //temporary assignment
+             board[r][c] = n;
+             //recursion
+            count_solutions(count);
+             //even after finding one valid sol we will continue the search to find secondary solutions
+                          // This forces the loop to try the next digits and scan for alternative solutions.
+
+            board[r][c] = 0;
+
+        }
+     }
+ }
+     bool is_puzzle_solvable() {
+         bool solvable;
+         int backup_board[9][9];
+         //calling func to take num from (source)board and duplicate them in (result) backup_board
+        copy_board(board, backup_board);
+        //this will backtrack  and fill cells with valid numbers creating exactly 1 solution
+         solvable = solve_sudoku();
+         //here we are taking untouached game from backupp and copy it back to source(board),the global variable board(),we just know noe that puzzle is solvable
+         copy_board(backup_board, board);
+         return solvable;
+     }
+
+
      void fill_diagnol_boxes() {
          
          //loop for subgrids main diagnols
@@ -299,28 +300,30 @@ bool validInput(int n)
          }
      }
 
-     bool fill_remaining(int row=0,int col=3) {
-      
-         if (col >= 9 && row < 8) {
+     bool fill_remaining(int row = 0, int col = 3) {
+
+         if (col >= 9) {
              row += 1;
              col = 0;
          }
 
-         if (row >= 9 && col >= 9)return true;
+         if (row >= 9) { return true; }
 
-         if (row < 3) {
-             if (col < 3)col = 3;
+         if (row < 3 && col < 3) {
+             col = 3;
          }
 
-         else if (row < 6) {
-             if (col == (row / 3) * 3)col += 3;
+         else if (row >= 3 && row < 6 && col == 3) {
+             col = 6;
          }
 
-         else {
-             if (col == 6) {
-                 row += 1;
-                 col = 0;
-                 if (row >= 9)return true;
+         else if (row >= 6 && col == 6) {
+
+             row += 1;
+             col = 0;
+
+             if (row >= 9) {
+                 return true;
              }
          }
          //main back_tracking
@@ -328,21 +331,34 @@ bool validInput(int n)
              if (safe(num, row, col)) {
                  board[row][col] = num;
 
-                 if (fill_remaining(row, col + 1))return true;
-                 board[row][col] = 0;
+                 if (fill_remaining(row, col + 1)) {
+                     return true;
+                 }
+                     board[row][col] = 0;
+
+                 }
              }
-         }return false;
-     }
+                 return false;
+             
+         }
+     
+     
 
      void generate_full_board() 
      {
+         for (int r = 0;r < 9;r++) {
+             for (int c = 0;c < 9;c++) {
+                 board[r][c] = 0;
+             }
+         }
          fill_diagnol_boxes();
          fill_remaining(0, 3);
      }
 
 //it will give player empty numbers to solve
      void remove_numbers(int remove_cells) {
-         while (remove_cells > 0) {
+         int attempts = 200;
+         while (remove_cells > 0 && attempts > 0) {
 
              int cell_id;
              cell_id = gen() % 81;
@@ -350,17 +366,54 @@ bool validInput(int n)
              r = cell_id / 9;
              c = cell_id % 9;
              if (board[r][c] != 0) {
+                 int backup = board[r][c];
                  board[r][c] = 0;
-                 remove_cells--;
+                 int count = 0;
+                 count_solutions(count);
+                 if (count != 1) {
+                     board[r][c] = backup;
+                 }
+                 else{remove_cells--;
+
              }
-         }
-     }
+         }attempts--;
+     }}
 //     //MEMBER 3
 
-     void place_number(int board[9][9], int game[9][9],int row, int column, int number,int &count1,int &count3) {
-       
+     void place_number(int board[9][9], int game[9][9], int row, int column, int number, int& count1, int& count3) {
 
-        int x= is_fixed_cell(board, row, column);
+         if (row < 0 || row>8 || column < 0 || column>8) {
+             cout << "Invalid cell coordinates!";
+             return;
+         }
+         if (is_fixed_cell(board, row, column)) {
+             cout << "It is a fixed cell!" << endl;
+             return;
+         }
+         if (!validInput(number)) {
+             cout << "invalid number!";
+                 return;
+         }
+         if (check_mistake(game, row, column, number)) {
+             cout << "wrong move! :(" << endl;
+             count3++;
+             return;
+         }
+         int temp_board[9][9];
+         copy_board(::board, temp_board);
+         copy_board(game, ::board);
+         ::board[row][column] = number;
+         bool still_solvable = is_puzzle_solvable();
+         copy_board(temp_board, ::board);
+         if (!still_solvable) {
+             cout << "wrong move! :(" << endl;
+             count3++;
+             return;
+         }
+         game[row][column] = number;
+         cout << "Number Placed!" << endl;
+         count1++;
+        /*int x = is_fixed_cell(board, row, column);
         if (x) {
            cout << "It is a fixed cell!" << endl;
            return ;
@@ -378,12 +431,13 @@ bool validInput(int n)
            return ;
        }
        game[row][column] = number;
+       board[row][column] = number;
        cout << "Number placed!" << endl;
        count1++;
 
 
 
-     }
+     */}
      bool is_fixed_cell(int board[9][9],int row, int column) {
          if (board[row][column] == 0)
              return false;
@@ -411,7 +465,7 @@ bool validInput(int n)
          //Check for box
         for (int i = start_row;i < start_row + 3;i++) {
                           for (int j = start_column;j < start_column + 3;j++) {   //Navigates through the box
-                 if (i != row && j != column && game[i][j] == number) {
+               if(!(i==row&& j==column)&& game[i][j]== number){
                      return true;
                  }
              }
@@ -420,7 +474,17 @@ bool validInput(int n)
 
      }
      void undo_number(int board[9][9],int game[9][9], int row, int column){
-         int x = is_fixed_cell(board,row, column);
+         if (row < 0 || row>8 || column < 0 || column>8) {
+             cout << "Invalid cell coordinates" << endl;
+             
+         }
+         if (game[row][column] == 0) {
+             cout << "Cell is alreday empty" << endl;
+            
+         }
+         game[row][column] = 0;
+         cout << "Number removed Successfully!" << endl;
+         /*int x = is_fixed_cell(board, row, column);
         if (x) {
            cout << "It is a fixed cell!";
              return ;
@@ -428,7 +492,7 @@ bool validInput(int n)
          }
          game[row][column] = 0;
          cout << "Number removed successfuly! ";
-     }
+    */ }
      bool check_win(int game[9][9], int solution[9][9]) {
         for (int i = 0;i < 9;i++){
              for (int j = 0;j < 9;j++){
