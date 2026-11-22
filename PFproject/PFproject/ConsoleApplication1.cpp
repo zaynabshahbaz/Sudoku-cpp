@@ -675,6 +675,16 @@ int main()
     hint_button.setPosition(Vector2f(610, 650));
     hint_button.setFillColor(Color(70, 130, 180));
 
+    RectangleShape new_game_button(Vector2f(150, 50));
+    new_game_button.setFillColor(Color(70, 130, 180));
+    new_game_button.setPosition(Vector2f(270, 650));
+
+    Text new_game_text(font);
+    new_game_text.setString("New Game");
+    new_game_text.setCharacterSize(22);
+    new_game_text.setFillColor(Color::White);
+    new_game_text.setPosition(Vector2f(285, 660));
+
     Text hint_text(font);
     hint_text.setString("Hint");
     hint_text.setCharacterSize(24);
@@ -1003,8 +1013,12 @@ int main()
             window.draw(reset_button);
             window.draw(reset_text);
 
+            window.draw(new_game_button);
+            window.draw(new_game_text);
+
             window.draw(hint_button);
             window.draw(hint_text);
+
             feedback.setString(feedback_msg);
             window.draw(feedback);
         }
