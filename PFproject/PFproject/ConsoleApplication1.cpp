@@ -40,7 +40,14 @@ int set_difficulty(int level);                      //suggests the number of cel
  void get_hint(int board[9][9], int game[9][9], int solution[9][9], int row, int column,int &count2);
  int calculate_score(int count1, int count2, int count3);
 
-// int main()
+
+ string feedback_msg = "Select a cell,then press 1-9 or Backspace.";
+
+ 
+ int count1 = 0, count3 = 0;
+ 
+ 
+ // int main()
 // {
 //     int count1 = 0;
 //     int count2 = 0;
@@ -196,14 +203,13 @@ int set_difficulty(int level);                      //suggests the number of cel
      }
      return false;
  }
-// bool validInput(int n)
-// {
-//     if (n < 1 || n>9)
-//     {
-//         return false;
-//     }
-//     return true;
-// }
+bool validInput(int n)
+ {     if (n < 1 || n>9)
+     {
+         return false;
+    }
+    return true;
+ }
 // //member 2
 // bool find_empty_cell(int& row, int& col) {
 //     // calling by reference so that the bool check is applied directly on original variable
@@ -350,34 +356,34 @@ int set_difficulty(int level);                      //suggests the number of cel
          }
      }
 //     //MEMBER 3
-//
-//     void place_number(int board[9][9], int game[9][9],int row, int column, int number,int &count1,int &count3) {
-//         
-//
-//        int x= is_fixed_cell(board, row, column);
-//        if (x) {
-//            cout << "It is a fixed cell!" << endl;
-//            return ;
-//        }
-//        
-//        if (!validInput(number)) {
-//            cout << "Invalid number!";
-//            return ;
-//        }
-//
-//        int y= check_mistake(game,row,column,number);
-//        if (y) {
-//            cout << "Wrong Move!" << endl;
-//            count3++;
-//            return ;
-//        }
-//        game[row][column] = number;
-//        cout << "Number placed!" << endl;
-//        count1++;
-//
-//
-//
-//     }
+
+     void place_number(int board[9][9], int game[9][9],int row, int column, int number,int &count1,int &count3) {
+       
+
+        int x= is_fixed_cell(board, row, column);
+        if (x) {
+           cout << "It is a fixed cell!" << endl;
+           return ;
+        }
+        
+        if (!validInput(number)) {
+           cout << "Invalid number!";
+           return ;
+        }
+
+        int y= check_mistake(game,row,column,number);
+        if (y) {
+            cout << "Wrong Move!" << endl;
+            count3++;
+           return ;
+       }
+       game[row][column] = number;
+       cout << "Number placed!" << endl;
+       count1++;
+
+
+
+     }
      bool is_fixed_cell(int board[9][9],int row, int column) {
          if (board[row][column] == 0)
              return false;
@@ -386,65 +392,63 @@ int set_difficulty(int level);                      //suggests the number of cel
              return true;
 
      }
-//     bool check_mistake(int game[9][9],int row, int column, int number)
-//     {
-//         for (int i = 0;i < 9;i++) {            //row check
-//			 if (i != column && game[row][i] == number) {        //fixes the row and navigates through column
-//				 return true;
-//			 }
-//
-//        }
-//         for (int j = 0;j < 9;j++) {
-//             if (j != row && game[j][column] == number) {              //fix the column and then navigates through the rows
-//                 return true;
-//             }
-//         }
-//         //to find the starting position of the 3*3 box
-//         int start_row = (row / 3) * 3;                               //from the current row and column it finds the starting point of box
-//         int start_column = (column / 3) * 3;
-//           
-//
-//         //Check for box
-//         for (int i = start_row;i < start_row + 3;i++) {
-//                          for (int j = start_column;j < start_column + 3;j++) {   //Navigates through the box
-//                 if (i != row && j != column && game[i][j] == number) {
-//                     return true;
-//                 }
-//             }
-//         }
-//         return false;
-//
-//     }
-//     void undo_number(int board[9][9],int game[9][9], int row, int column){
-//         int x = is_fixed_cell(board,row, column);
-//         if (x) {
-//             cout << "It is a fixed cell!";
-//             return ;
-//
-//         }
-//         game[row][column] = 0;
-//         cout << "Number removed successfuly! ";
-//     }
-//     bool check_win(int game[9][9], int solution[9][9]) {
-//         for (int i = 0;i < 9;i++){
-//             for (int j = 0;j < 9;j++){
-//                 
-//                 if(game[i][j]==0){
-//                     cout<<"There is still an empty cell!";
-//                     return false;
-//
-//                 }
-//                 if (game[i][j] != solution[i][j]) {
-//                     cout << "Error somewhere! ";
-//                     return false;
-//                 }
-//
-//             }
-//        
-//
-//         }
-//         return true;
-//     }
+    bool check_mistake(int game[9][9],int row, int column, int number)
+     {
+      for (int i = 0;i < 9;i++) {            //row check
+			 if (i != column && game[row][i] == number) {        //fixes the row and navigates through column
+				 return true;
+			 }
+        }
+         for (int j = 0;j < 9;j++) {
+             if (j != row && game[j][column] == number) {              //fix the column and then navigates through the rows
+                 return true;
+            }
+         }
+         //to find the starting position of the 3*3 box
+      int start_row = (row / 3) * 3;                               //from the current row and column it finds the starting point of box
+         int start_column = (column / 3) * 3;           
+
+         //Check for box
+        for (int i = start_row;i < start_row + 3;i++) {
+                          for (int j = start_column;j < start_column + 3;j++) {   //Navigates through the box
+                 if (i != row && j != column && game[i][j] == number) {
+                     return true;
+                 }
+             }
+         }
+         return false;
+
+     }
+     void undo_number(int board[9][9],int game[9][9], int row, int column){
+         int x = is_fixed_cell(board,row, column);
+        if (x) {
+           cout << "It is a fixed cell!";
+             return ;
+
+         }
+         game[row][column] = 0;
+         cout << "Number removed successfuly! ";
+     }
+     bool check_win(int game[9][9], int solution[9][9]) {
+        for (int i = 0;i < 9;i++){
+             for (int j = 0;j < 9;j++){
+                 
+                if(game[i][j]==0){
+                    cout<<"There is still an empty cell!";
+                     return false;
+
+                 }
+                 if (game[i][j] != solution[i][j]) {
+                    cout << "Error somewhere! ";
+                     return false;
+                 }
+
+            }
+        
+
+        }
+        return true;
+    }
 //     void reset_game(int board[9][9],int game[9][9]) {
 //         copy_board(board,game);
 //         cout << "Game reset! ";
@@ -607,6 +611,11 @@ int main()
     Text number(font);
     number.setCharacterSize(30);
     number.setFillColor(Color::Black);
+    //member2
+    Text feedback(font);
+    feedback.setCharacterSize(22);
+    feedback.setFillColor(Color::Red);
+    feedback.setPosition({ 290,560 });
 
 
 
@@ -639,24 +648,71 @@ int main()
                 {
                     menu = 1;
                 }
-                if (menu==1 && easy.getGlobalBounds().contains(Vector2f(hori, vert)))
+                if (menu == 1 && easy.getGlobalBounds().contains(Vector2f(hori, vert)))
                 {
                     //set_difficulty(-1);
                     menu = 2; // sudkuko grid
                 }
-                if (menu==1&& medium.getGlobalBounds().contains(Vector2f(hori, vert)))
+                if (menu == 1 && medium.getGlobalBounds().contains(Vector2f(hori, vert)))
                 {
                     // set_difficulty(0);
                     menu = 2;
                 }
-                if (menu==1 && hard.getGlobalBounds().contains(Vector2f(hori, vert)))
+                if (menu == 1 && hard.getGlobalBounds().contains(Vector2f(hori, vert)))
                 {
                     // set_difficulty(1);
                     menu = 2;
                 }
 
             }
+
+            //member2(keyboard event
+            if (const auto* keyPressed = event->getIf<Event::KeyPressed>()) {
+                if (menu == 2) {
+                    int num = 0;
+                    bool erase = false;
+                    if (keyPressed->code >= Keyboard::Key::Num1 && keyPressed->code <= Keyboard::Key::Num9) {
+                        num = static_cast<int>(keyPressed->code) - static_cast<int>(Keyboard::Key::Num1) + 1;
+                    }
+                    else if (keyPressed->code >= Keyboard::Key::Numpad1 && keyPressed->code <= Keyboard::Key::Numpad9) {
+                        num = static_cast<int>(keyPressed->code) - static_cast<int>(Keyboard::Key::Numpad1) + 1;
+                    }
+                    else if (keyPressed->code == Keyboard::Key::Backspace || keyPressed->code == Keyboard::Key::Delete) {
+                        erase = true;
+                    }
+
+                    if (num != 0 || erase) {
+                        if (selected_r == -1 || selected_c == -1) {
+                            feedback.setFillColor(Color::Red);
+                            feedback_msg = "Please select a cell First!:)";
+                        }
+                        else if (is_fixed_cell(board, selected_r, selected_c)) {
+                            feedback.setFillColor(Color::Red);
+                            feedback_msg = "It i a fixed cell :/";
+                        }
+                        else if (erase) {
+                            undo_number(board, game, selected_r, selected_c);
+                            feedback.setFillColor(Color(0, 128, 0));
+                            feedback_msg = "Number Removed successfully ^-^!";
+                        }
+                        else {
+                            int prev_mistakes = count3;
+                            place_number(board, game, selected_r, selected_c, num, count1, count3);
+                            if (count3 > prev_mistakes) {
+                                feedback.setFillColor(Color::Red);
+                                feedback_msg = "Wrong Move! :(";
+                            }
+                            else {
+                                feedback.setFillColor(Color(0,128,0));
+                                feedback_msg = "Number Placed!...";
+                            }
+                        }
+                    }
+                }
+            }
+
         }
+        
 
         window.clear(Color::White);
         if (menu == 0) // main screen
@@ -736,7 +792,8 @@ int main()
                     }
                 }
             }
-
+            feedback.setString(feedback_msg);
+            window.draw(feedback);
         }
        
         window.display();
