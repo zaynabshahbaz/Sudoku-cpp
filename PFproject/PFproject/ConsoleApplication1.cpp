@@ -624,6 +624,7 @@ bool validInput(int n)
 //        cout << "  +-------+-------+-------+" << endl;
 //     }
 #include <SFML/Graphics.hpp>
+#include<SFML/Audio.hpp>
 #include<optional>
 using namespace std;
 using namespace sf;
@@ -638,6 +639,12 @@ int main()
     {
         return -1;
     }
+
+    Music bg_music;
+    bg_music.openFromFile("audio/background.ogg");
+    bg_music.setLooping(true);
+    bg_music.play();
+
     sf::RenderWindow window(sf::VideoMode({ 1100,800 }), "Sudoku");
     Text title(font);
     title.setString("Welcome to Sudoku!");
@@ -894,7 +901,7 @@ int main()
                 {
                     menu = 1;
                 }
-                if (menu == 0 && exit_button.getGlobalBounds().contains(Vector2f(hori, vert)));
+                if (menu == 0 && exit_button.getGlobalBounds().contains(Vector2f(hori, vert)))
                 {
                     window.close();
                 }
