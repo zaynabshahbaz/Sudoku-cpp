@@ -813,35 +813,50 @@ int main()
                     }
                 }
                 if (menu == 2) {
-                    for (int i = 0;i < 9;i++) {
+                    if (game_over) {
+                        feedback.setFillColor(Color::Red);
+                        feedback_msg = "GAme is already completed!";
+                    }
+                    else {
 
-                        if (number_buttons[i].getGlobalBounds().contains(Vector2f(hori, vert))) {
-                            int num = i + 1;
-                            if (selected_r == -1 || selected_c == -1) {
-                                feedback.setFillColor(Color::Red);
-                                feedback_msg = "Select a cell!";
+                        for (int i = 0;i < 9;i++) {
 
-                            }
-                            else if (is_fixed_cell(board, selected_r, selected_c)) {
-                                feedback.setFillColor(Color::Red);
-                                feedback_msg = "Fixed Cell!";
-                            }
-                            else {
-
-                                int prev_mistakes = count3;
-                                place_number(board, game, selected_r, selected_c, num, count1, count3);
-                                if (count3 > prev_mistakes) {
+                            if (number_buttons[i].getGlobalBounds().contains(Vector2f(hori, vert))) {
+                                int num = i + 1;
+                                if (selected_r == -1 || selected_c == -1) {
                                     feedback.setFillColor(Color::Red);
-                                    feedback_msg = "Wrong Move! :(";
+                                    feedback_msg = "Select a cell!";
+
+                                }
+                                else if (is_fixed_cell(board, selected_r, selected_c)) {
+                                    feedback.setFillColor(Color::Red);
+                                    feedback_msg = "Fixed Cell!";
                                 }
                                 else {
-                                    feedback.setFillColor(Color(0, 128, 0));
-                                    feedback_msg = "Number Placed!";
-                                }
 
+                                    int prev_mistakes = count3;
+                                    place_number(board, game, selected_r, selected_c, num, count1, count3);
+                                    if (count3 > prev_mistakes) {
+                                        feedback.setFillColor(Color::Red);
+                                        feedback_msg = "Wrong Move! :(";
+                                    }
+                                    else {
+                                        feedback.setFillColor(Color(0, 128, 0));
+                                        feedback_msg = "Number Placed!";
+                                        if (check_win(game, solution)) {
+                                            game_over = true;
+                                            game_status = "Won!";
+
+                                            feedback.setFillColor(Color::Green);
+                                            feedback_msg = "You Won!";
+                                        }
+                                    }
+
+                                }
                             }
                         }
                     }
+                   
                 }
                 if (menu == 2 && reset_button.getGlobalBounds().contains(Vector2f(hori, vert))) {
                     reset_game(board, game);
@@ -903,6 +918,11 @@ int main()
             //member2(keyboard event
             if (const auto* keyPressed = event->getIf<Event::KeyPressed>()) {
                 if (menu == 2) {
+                    if (game_over) {
+                        feedback.setFillColor(Color::Red);
+                        feedback_msg = "Game is already over!";
+                    }
+                    else{
                     int num = 0;
                     bool erase = false;
                     if (keyPressed->code >= Keyboard::Key::Num1 && keyPressed->code <= Keyboard::Key::Num9) {
@@ -937,11 +957,27 @@ int main()
                                 feedback_msg = "Wrong Move! :(";
                             }
                             else {
-                                feedback.setFillColor(Color(0,128,0));
+                                feedback.setFillColor(Color(0, 128, 0));
                                 feedback_msg = "Number Placed!...";
+                                if (check_win(game, solution)) {
+                                    game_over = true;
+                                    game_status = "Won!";
+
+                                    feedback.setFillColor(Color::Green);
+                                    feedback_msg = "You Won!";
+                                }
+
                             }
+
+
                         }
+
+                    
                     }
+                   
+                    
+                    }
+                
                 }
             }
 
