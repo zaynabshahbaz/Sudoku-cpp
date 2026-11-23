@@ -758,11 +758,31 @@ int main()
     Text number(font);
     number.setCharacterSize(30);
     number.setFillColor(Color::Black);
-    //member2
+   
     Text feedback(font);
     feedback.setCharacterSize(22);
     feedback.setFillColor(Color::Red);
     feedback.setPosition({ 290,40 });
+
+    Text status_text(font);
+    status_text.setCharacterSize(22);
+        status_text.setFillColor(Color::Black);
+        status_text.setPosition(Vector2f(780,150));
+
+
+
+    Text score_text(font);
+    score_text.setCharacterSize(22);
+    score_text.setFillColor(Color::Black);
+    score_text.setPosition(Vector2f(780,200));
+
+    Text mistakes_text(font);
+    mistakes_text.setCharacterSize(22);
+        mistakes_text.setFillColor(Color::Black);
+        mistakes_text.setPosition(Vector2f(780,250));
+   
+
+
 
     
 
@@ -1006,6 +1026,13 @@ int main()
                     }
                 }
             }
+            score_text.setString("Score: " + to_string(calculate_score(count1, count2, count3)));
+            mistakes_text.setString("Mistakes: " + to_string(count3));
+            status_text.setString("Status: " + game_status);
+
+            window.draw(score_text);
+            window.draw(mistakes_text);
+            window.draw(status_text);
             window.draw(bottom_panel);
             for (int i = 0;i < 9;i++) {
                 window.draw(number_buttons[i]);
