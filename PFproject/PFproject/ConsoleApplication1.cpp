@@ -890,9 +890,13 @@ int main()
                     feedback.setFillColor(Color::Green);
                     feedback_msg = "New Game!";
                 }
-                if (play_button.getGlobalBounds().contains(Vector2f(hori, vert)))
+                if (menu==0 && play_button.getGlobalBounds().contains(Vector2f(hori, vert)))
                 {
                     menu = 1;
+                }
+                if (menu == 0 && exit_button.getGlobalBounds().contains(Vector2f(hori, vert)));
+                {
+                    window.close();
                 }
                 if (menu == 1 && easy.getGlobalBounds().contains(Vector2f(hori, vert)))
                 {
@@ -984,7 +988,7 @@ int main()
         }
         
 
-        window.clear(Color::White);
+        window.clear(Color(200,240,250));
         if (menu == 0) // main screen
         {
             window.draw(title);
