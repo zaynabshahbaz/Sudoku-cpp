@@ -602,9 +602,10 @@ int main()
  
     Text title(font);
     title.setString("Welcome to Sudoku!");
-    title.setFillColor(Color::Black);
-    title.setCharacterSize(60);
-    title.setPosition({ 300,150 });
+    title.setFillColor(Color(230,203,168));
+    title.setCharacterSize(70);
+    title.setPosition({ 200,150 });
+    title.setStyle(Text::Bold);
 
     RectangleShape play_button({ 300,80 });
     play_button.setPosition({ 400,300 });
@@ -668,9 +669,9 @@ int main()
 
     Text level(font);
     level.setString("Select difficulty level:");
-    level.setCharacterSize(40);
-    level.setFillColor(Color::Black);
-    level.setPosition({ 350, 100 });
+    level.setCharacterSize(60);
+    level.setFillColor(Color(230,203,168));
+    level.setPosition({ 250, 100 });
 
     RectangleShape easy(Vector2f(200, 60));
     easy.setFillColor(Color(75, 46, 32));
@@ -722,9 +723,10 @@ int main()
     number.setFillColor(Color::Black);
    
     Text feedback(font);
-    feedback.setCharacterSize(22);
+    feedback.setCharacterSize(26);
     feedback.setFillColor(Color::Red);
     feedback.setPosition({ 290,40 });
+    feedback.setStyle(Text::Bold);
 
     Text status_text(font);
     status_text.setCharacterSize(30);
