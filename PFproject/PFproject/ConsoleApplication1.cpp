@@ -641,11 +641,24 @@ int main()
     }
 
     Music bg_music;
-    bg_music.openFromFile("audio/background.ogg");
+    bg_music.openFromFile("audio/background-muisc.ogg");
     bg_music.setLooping(true);
     bg_music.play();
 
-    sf::RenderWindow window(sf::VideoMode({ 1100,800 }), "Sudoku");
+    SoundBuffer correct_buffer;
+    SoundBuffer wrong_buffer;
+    Sound correct_sound(correct_buffer);
+    Sound wrong_sound(wrong_buffer);
+    if (!correct_buffer.loadFromFile("audio/correct.ogg"))
+    {
+        return 1;
+    }
+    if (!wrong_buffer.loadFromFile("audio/wrong2.wav"))
+    {
+        return 1;
+    }
+
+    RenderWindow window(VideoMode({ 1100,800 }), "Sudoku");
     Text title(font);
     title.setString("Welcome to Sudoku!");
     title.setFillColor(Color::Black);
@@ -712,20 +725,20 @@ int main()
     exit_text.setPosition({ 505,450 });
 
     Text level(font);
-    level.setString("Select level:");
+    level.setString("Select difficulty level:");
     level.setCharacterSize(40);
     level.setFillColor(Color::Black);
     level.setPosition({ 350, 100 });
 
     RectangleShape easy(Vector2f(200, 60));
     easy.setFillColor(Color(70, 130, 180));
-    easy.setPosition(Vector2f(300, 200));
+    easy.setPosition(Vector2f(400, 200));
 
     Text easy_text(font);
     easy_text.setString("Easy");
     easy_text.setCharacterSize(25);
     easy_text.setFillColor(Color::Black);
-    easy_text.setPosition(Vector2f(370, 215));
+    easy_text.setPosition(Vector2f(475, 215));
 
     RectangleShape number_buttons[9];
     Text number_text(font);
@@ -744,23 +757,23 @@ int main()
 
     RectangleShape medium(Vector2f(200, 60));
     medium.setFillColor(Color(70, 130, 180));
-    medium.setPosition(Vector2f(300, 280));
+    medium.setPosition(Vector2f(400, 280));
 
     Text medium_text(font);
     medium_text.setString("Medium");
     medium_text.setCharacterSize(25);
     medium_text.setFillColor(Color::Black);
-    medium_text.setPosition(Vector2f(350, 295));
+    medium_text.setPosition(Vector2f(450, 295));
 
     RectangleShape hard(Vector2f(200, 60));
     hard.setFillColor(Color(70, 130, 180));
-    hard.setPosition(Vector2f(300, 360));
+    hard.setPosition(Vector2f(400, 360));
 
     Text hard_text(font);
     hard_text.setString("Hard");
     hard_text.setCharacterSize(25);
     hard_text.setFillColor(Color::Black);
-    hard_text.setPosition(Vector2f(370, 375));
+    hard_text.setPosition(Vector2f(470, 375));
 
     Text number(font);
     number.setCharacterSize(30);
@@ -846,10 +859,12 @@ int main()
                                     if (count3 > prev_mistakes) {
                                         feedback.setFillColor(Color::Red);
                                         feedback_msg = "Wrong Move! :(";
+                                        wrong_sound.play();
                                     }
                                     else {
                                         feedback.setFillColor(Color(0, 128, 0));
                                         feedback_msg = "Number Placed!";
+                                       correct_sound.play();
                                         if (check_win(game, solution)) {
                                             game_over = true;
                                             game_status = "Won!";
