@@ -3,6 +3,7 @@
 #include<random>//for generating random num by mt19937
 #include<algorithm>//required for shuffle
 #include<ctime>//for generating the seed value
+#include<fstream>
 using namespace std;
 int board[9][9] = { 0 };
 int solution[9][9] = { 0 };
@@ -10,6 +11,8 @@ int game[9][9] = { 0 }; // temp, only when connecting sfml with the CLI
 int selected_r = -1;
 int selected_c = -1;
 mt19937 gen(static_cast<unsigned int>(time(0)));//to make code lines smaller and efficient
+int get_and_save_high_score(int current_score);
+
 int count = 0;//global varoiable used in count_solutions functions
 void copy_board(int source[9][9], int result[9][9]);
 bool validR( int n, int row);
@@ -44,111 +47,35 @@ int set_difficulty(int level);                      //suggests the number of cel
  string feedback_msg = "Select a cell,then press 1-9 or Backspace.";
 
  
- int count1 = 0, count3 = 0, count2=0;
+ int count1 = 0;//correct answers
+ int count3 = 0;//mistakes
+ int count2 = 0;//hints
  int current_level = -1;  //-1 is for easy
  bool game_over = false;
  string game_status = "Playing Game";
+ int final_score = 0;
+ int high_score = 0;
+
+ int get_and_save_high_score(int current_score) {
+     int best = 0;
+
+     ifstream infile("highestscore.txt");
+     if (infile.is_open()) {
+         infile >> best;
+         infile.close();
+     }
+     if (current_score > best) {
+         best = current_score;
+         ofstream outfile("highestscore.txt");
+         if (outfile.is_open()) {
+             outfile << best;
+             outfile.close();
+
+         }
+     }return best;
+ }
  
  
- // int main()
-// {
-//     int count1 = 0;
-//     int count2 = 0;
-//     int count3 = 0;
-//     int game[9][9];
-//     int level;
-//     cout << "Enter level number(-1 for easy,0 for medium ,1 for hard)";
-//     cin >> level;             //later used for setting difficulty
-//
-//
-//     int empty_cell = set_difficulty(level);
-//     while (empty_cell == 1) {            //If user enters wrong level it will ask again 
-//         cout << "Invalid Level" << endl;
-//         cout << "Input level";
-//         cin >> level;
-//         empty_cell = set_difficulty(level);
-//
-//
-//     }
-//
-//
-//     generate_full_board();
-//
-//
-//     copy_board(board, solution);
-//     remove_numbers(empty_cell);
-//     copy_board(board, game); //for user
-//
-//     int row, column, number;
-//     int option;
-//
-//     while (true) 
-//     {
-//         print(game);
-//         cout << "Enter the choice" << endl;
-//         cout << "To eneter a number: 1" << endl << "To remove a number: 2" << endl << "To check win: 3" << endl << "To get hint: 4" <<endl;
-//         cout << "TO reset Game: 5" << endl << "To exit: 6" << endl;
-//         cin >> option;
-//         if (option > 6 || option < 1) {
-//             cout << "Invalid option!";
-//             continue;
-//
-//
-//
-//         }
-//         if (option == 6) {
-//             cout << "Game Ended!";
-//             break;
-//         }
-//         if (option == 3) {
-//             if (check_win(game, solution/*solution board by zainab*/)) {
-//                 cout << "You Won!" << endl;
-//
-//                 cout << "Your score is: " << calculate_score(count1, count2, count3);
-//                 break;
-//             }
-//             else {
-//                 cout << "You have not completed the puzzle yet!" << endl;
-//             }
-//         }
-//         else if (option == 5) {
-//             reset_game(board, game);
-//         }
-//         else {
-//             cout << "Enter the row (1-9) :";
-//             cin >> row;
-//             row--;
-//
-//             cout << "Enter the column (1-9) :";
-//             cin >> column;
-//             column--;
-//             if (row < 0 || row>8 || column < 0 || column>8) {
-//                 cout << "Invalid input!";
-//                 continue;
-//             }
-//             if (option == 1) {
-//
-//
-//                 cout << "Enter the number: ";
-//                 cin >> number;
-//                 place_number(board, game, row, column, number, count1, count3);
-//             }
-//             else if (option == 2) {
-//                 undo_number(board, game, row, column);
-//             }
-//             else if (option == 4) {
-//                 get_hint(board, game, solution, row, column, count2);
-//             }
-//         }
-//       
-//     }
-//     return 0;
-//
-// }
-// 
-//
-// 
-//
  void copy_board(int source[9][9], int result[9][9])
  {
      for (int row = 0;row < 9;row++)
