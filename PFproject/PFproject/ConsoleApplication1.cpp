@@ -821,8 +821,9 @@ int main()
             if (event->is<Event::MouseButtonPressed>()) //mouse event
             {
                 Vector2i mouse_coordinates = Mouse::getPosition(window);
-                int hori = mouse_coordinates.x;
-                int vert = mouse_coordinates.y;
+                Vector2 screen = window.mapPixelToCoords(mouse_coordinates);
+                int hori =screen.x;
+                int vert = screen.y;
 
                 if (menu == 2)
                 {
@@ -915,6 +916,7 @@ int main()
                 if (menu==0 && play_button.getGlobalBounds().contains(Vector2f(hori, vert)))
                 {
                     menu = 1;
+                    continue;
                 }
                 if (menu == 0 && exit_button.getGlobalBounds().contains(Vector2f(hori, vert)))
                 {
