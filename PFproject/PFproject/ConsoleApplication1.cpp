@@ -727,6 +727,40 @@ int main()
     mistakes_text.setCharacterSize(22);
         mistakes_text.setFillColor(Color::Black);
         mistakes_text.setPosition(Vector2f(780,250));
+
+
+        //code for menu screen 3
+        Text win_title(font);
+        win_title.setString("You Won! ");
+        win_title.setCharacterSize(50);
+        win_title.setFillColor(Color(0, 128, 0));
+        win_title.setPosition({ 230,130 });
+
+        Text win_stats_text(font);
+        win_stats_text.setCharacterSize(24);
+        win_stats_text.setFillColor(Color(60, 60, 60));
+        win_stats_text.setPosition({ 310,205 });
+
+        Text win_current_score_text(font);
+        win_current_score_text.setCharacterSize(32);
+        win_current_score_text.setFillColor(Color::Black);
+        win_current_score_text.setPosition({ 380,255 });
+
+        Text win_high_score_text(font);
+        win_high_score_text.setCharacterSize(32);
+        win_high_score_text.setFillColor(Color::Blue);
+        win_high_score_text.setPosition({ 380,310 });
+
+        RectangleShape play_again_button({ 260,70 });
+        play_again_button.setPosition({ 420,400 });
+        play_again_button.setFillColor(Color(70, 130, 180));
+
+        Text play_again_text(font);
+        play_again_text.setString("Play Again");
+        play_again_text.setCharacterSize(28);
+        play_again_text.setFillColor(Color::White);
+        play_again_text.setPosition({ 480,417 });
+
    
 
 
@@ -1045,7 +1079,17 @@ int main()
             feedback.setString(feedback_msg);
             window.draw(feedback);
         }
-       
+        else if (menu == 3)
+        {  
+        window.draw(win_title);
+        window.draw(win_stats_text);
+        window.draw(win_current_score_text);
+        window.draw(win_high_score_text);
+        window.draw(play_again_button);
+        window.draw(play_again_text);
+
+
+       }
         window.display();
     }
 }
