@@ -646,6 +646,17 @@ int main()
     bg_music.play();
 
     sf::RenderWindow window(sf::VideoMode({ 1100,800 }), "Sudoku");
+    View view(FloatRect({ 0,0 }, { 1100,800 }));
+    window.setView(view);
+
+    Texture wood_texture;
+    wood_texture.loadFromFile("C:/Users/Hammad Computer/Documents/GitHub/sudoku/PFproject/PFproject/assests/wood3.jpg");
+       
+    Sprite background(wood_texture);
+    background.setScale({
+        (float)window.getSize().x / wood_texture.getSize().x,
+        (float)window.getSize().y / wood_texture.getSize().y
+        });
     Text title(font);
     title.setString("Welcome to Sudoku!");
     title.setFillColor(Color::Black);
@@ -655,6 +666,7 @@ int main()
     RectangleShape play_button({ 300,80 });
     play_button.setPosition({ 400,300 });
     play_button.setFillColor(Color(70, 130, 180));
+
     Text play_text(font);
     play_text.setString("Start game");
     play_text.setCharacterSize(30);
@@ -730,12 +742,12 @@ int main()
     RectangleShape number_buttons[9];
     Text number_text(font);
     number_text.setCharacterSize(24);
-    number_text.setFillColor(Color::White);
+    number_text.setFillColor(Color(255,243,223));
     for (int i = 0;i < 9;i++) {
-        number_buttons[i].setSize(Vector2f(45, 45));
-        number_buttons[i].setPosition(Vector2f(275 + i * 53, 565));
-        number_buttons[i].setFillColor(Color(70, 90, 120));
-        number_buttons[i].setOutlineColor(Color::White);
+        number_buttons[i].setSize(Vector2f(52, 52));
+        number_buttons[i].setPosition(Vector2f(215 + i * 52, 565));
+        number_buttons[i].setFillColor(Color(101, 64, 40));
+        number_buttons[i].setOutlineColor(Color(220,190,150));
         number_buttons[i].setOutlineThickness(1);
 
        
@@ -801,6 +813,28 @@ int main()
 
         while (const optional event = window.pollEvent())
         {
+            if (const auto* resized = event->getIf<Event::Resized>()) {
+                float window_ratio = (float)resized->size.x / resized->size.y;
+                float view_ratio = 1100.0f / 800.0f;
+                float width = 1.0f;
+                float height = 1.0f;
+                float x = 0.0f;
+                float y = 0.0f;
+
+                if (window_ratio > view_ratio) {
+                    width = view_ratio / window_ratio;
+                    x = (1.0f - width) / 2.0f;
+                }
+                else {
+                    height = window_ratio / view_ratio;
+                    y = (1.0f - height) / 2.0f;
+
+                }
+                view.setViewport(FloatRect({ x,y }, { width,height }));
+                window.setView(view);
+
+            }
+
             if (event->is<Event::Closed>())
             {
                 window.close();
@@ -808,14 +842,16 @@ int main()
             if (event->is<Event::MouseButtonPressed>()) //mouse event
             {
                 Vector2i mouse_coordinates = Mouse::getPosition(window);
-                int hori = mouse_coordinates.x;
-                int vert = mouse_coordinates.y;
+                Vector2f mouse_position = window.mapPixelToCoords(mouse_coordinates);
+
+                int hori = static_cast<int>(mouse_position.x);
+                int vert = static_cast<int>(mouse_position.y);
 
                 if (menu == 2)
                 {
-                    if (hori >= 290 && hori < 740 && vert >= 80 && vert < 530)
+                    if (hori >= 150 && hori < 600 && vert >= 80 && vert < 530)
                     {
-                        selected_c = (hori - 290) / 50;
+                        selected_c = (hori - 150) / 50;
                         selected_r = (vert - 80) / 50;
                     }
                 }
@@ -995,7 +1031,9 @@ int main()
         }
         
 
-        window.clear(Color(200,240,250));
+        window.clear();
+        window.draw(background);
+
         if (menu == 0) // main screen
         {
             window.draw(title);
@@ -1029,11 +1067,11 @@ int main()
                     }
                     else
                     {
-                        cell.setFillColor(Color:: White);
+                        cell.setFillColor(Color(210,190,160));
                     }
                     cell.setOutlineColor(Color::Black);
                     cell.setOutlineThickness(1);
-                    cell.setPosition(Vector2f(290 + c * 50, 80 + r * 50));
+                    cell.setPosition(Vector2f(150 + c * 50, 80 + r * 50));
 
                     window.draw(cell);
                 }
@@ -1042,12 +1080,12 @@ int main()
             {
                 RectangleShape vertical_line(Vector2f(4, 9 * 50));
                 vertical_line.setFillColor(Color::Black);
-                vertical_line.setPosition(Vector2f(290 + i * 3 * 50, 80));
+                vertical_line.setPosition(Vector2f(150 + i * 3 * 50, 80));
                 window.draw(vertical_line);
 
                 RectangleShape horizontal_line(Vector2f(9 * 50, 4));
                 horizontal_line.setFillColor(Color::Black);
-                horizontal_line.setPosition(Vector2f(290, 80 + i * 3 * 50));
+                horizontal_line.setPosition(Vector2f(150, 80 + i * 3 * 50));
                 window.draw(horizontal_line);
 
 
@@ -1059,7 +1097,7 @@ int main()
                     if (game[r][c] != 0)
                     {
                         number.setString(to_string(game[r][c]));
-                        number.setPosition(Vector2f(298 + c * 50, 88 + r * 50));
+                        number.setPosition(Vector2f(158 + c * 50, 88 + r * 50));
 
                         if (is_fixed_cell(board, r, c))
                         {
@@ -1080,11 +1118,11 @@ int main()
             window.draw(score_text);
             window.draw(mistakes_text);
             window.draw(status_text);
-            window.draw(bottom_panel);
+            
             for (int i = 0;i < 9;i++) {
                 window.draw(number_buttons[i]);
                 number_text.setString(to_string(i + 1));
-                number_text.setPosition(Vector2f(290 + i * 53, 570));
+                number_text.setPosition(Vector2f(234 + i * 52, 570));
                 window.draw(number_text);
 
 
