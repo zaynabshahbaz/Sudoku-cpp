@@ -608,7 +608,7 @@ int main()
 
     RectangleShape play_button({ 300,80 });
     play_button.setPosition({ 400,300 });
-    play_button.setFillColor(Color(70, 130, 180));
+    play_button.setFillColor(Color(75, 46, 32));
 
     Text play_text(font);
     play_text.setString("Start game");
@@ -618,7 +618,7 @@ int main()
 
     RectangleShape exit_button({ 300,80 });
     exit_button.setPosition({ 400,430 });
-    exit_button.setFillColor(Color(70, 130, 180));
+    exit_button.setFillColor(Color(75, 46, 32));
 
     RectangleShape bottom_panel(Vector2f(500, 65));
     bottom_panel.setPosition(Vector2f(265, 555));
@@ -627,35 +627,35 @@ int main()
     bottom_panel.setOutlineColor(Color::White);
 
     RectangleShape reset_button(Vector2f(150, 50));
-    reset_button.setPosition(Vector2f(440, 650));
-    reset_button.setFillColor(Color(70, 130, 180));
+    reset_button.setPosition(Vector2f(800,430));
+    reset_button.setFillColor(Color(75, 46, 32));
 
     RectangleShape hint_button(Vector2f(150, 50));
-    hint_button.setPosition(Vector2f(610, 650));
-    hint_button.setFillColor(Color(70, 130, 180));
+    hint_button.setPosition(Vector2f(800, 500));
+    hint_button.setFillColor(Color(75, 46, 32));
 
     RectangleShape new_game_button(Vector2f(150, 50));
-    new_game_button.setFillColor(Color(70, 130, 180));
-    new_game_button.setPosition(Vector2f(270, 650));
+    new_game_button.setFillColor(Color(75, 46, 32));
+    new_game_button.setPosition(Vector2f(800,360));
 
     Text new_game_text(font);
     new_game_text.setString("New Game");
     new_game_text.setCharacterSize(22);
     new_game_text.setFillColor(Color::White);
-    new_game_text.setPosition(Vector2f(285, 660));
+    new_game_text.setPosition(Vector2f(815, 370));
 
     Text hint_text(font);
     hint_text.setString("Hint");
     hint_text.setCharacterSize(24);
     hint_text.setFillColor(Color::White);
-    hint_text.setPosition(Vector2f(655, 660));
+    hint_text.setPosition(Vector2f(855, 510));
 
 
     Text reset_text(font);
     reset_text.setString("Reset");
     reset_text.setCharacterSize(24);
-    reset_text.setFillColor(Color::Black);
-    reset_text.setPosition(Vector2f(480, 660));
+    reset_text.setFillColor(Color::White);
+    reset_text.setPosition(Vector2f(845, 440));
 
 
 
@@ -673,13 +673,13 @@ int main()
     level.setPosition({ 350, 100 });
 
     RectangleShape easy(Vector2f(200, 60));
-    easy.setFillColor(Color(70, 130, 180));
+    easy.setFillColor(Color(75, 46, 32));
     easy.setPosition(Vector2f(400, 200));
 
     Text easy_text(font);
     easy_text.setString("Easy");
     easy_text.setCharacterSize(25);
-    easy_text.setFillColor(Color::Black);
+    easy_text.setFillColor(Color::White);
     easy_text.setPosition(Vector2f(475, 215));
 
     RectangleShape number_buttons[9];
@@ -688,7 +688,7 @@ int main()
     number_text.setFillColor(Color(255,243,223));
     for (int i = 0;i < 9;i++) {
         number_buttons[i].setSize(Vector2f(52, 52));
-        number_buttons[i].setPosition(Vector2f(215 + i * 52, 565));
+        number_buttons[i].setPosition(Vector2f(145 + i * 52, 565));
         number_buttons[i].setFillColor(Color(101, 64, 40));
         number_buttons[i].setOutlineColor(Color(220,190,150));
         number_buttons[i].setOutlineThickness(1);
@@ -698,23 +698,23 @@ int main()
     }
 
     RectangleShape medium(Vector2f(200, 60));
-    medium.setFillColor(Color(70, 130, 180));
+    medium.setFillColor(Color(75, 46, 32));
     medium.setPosition(Vector2f(400, 280));
 
     Text medium_text(font);
     medium_text.setString("Medium");
     medium_text.setCharacterSize(25);
-    medium_text.setFillColor(Color::Black);
+    medium_text.setFillColor(Color::White);
     medium_text.setPosition(Vector2f(450, 295));
 
     RectangleShape hard(Vector2f(200, 60));
-    hard.setFillColor(Color(70, 130, 180));
+    hard.setFillColor(Color(75, 46, 32));
     hard.setPosition(Vector2f(400, 360));
 
     Text hard_text(font);
     hard_text.setString("Hard");
     hard_text.setCharacterSize(25);
-    hard_text.setFillColor(Color::Black);
+    hard_text.setFillColor(Color::White);
     hard_text.setPosition(Vector2f(470, 375));
 
     Text number(font);
@@ -727,21 +727,24 @@ int main()
     feedback.setPosition({ 290,40 });
 
     Text status_text(font);
-    status_text.setCharacterSize(22);
-        status_text.setFillColor(Color::Black);
-        status_text.setPosition(Vector2f(780,150));
+    status_text.setCharacterSize(30);
+        status_text.setFillColor(Color(230,203,168));
+        status_text.setPosition(Vector2f(700,150));
+        status_text.setStyle(Text::Bold);
 
 
 
     Text score_text(font);
-    score_text.setCharacterSize(22);
-    score_text.setFillColor(Color::Black);
-    score_text.setPosition(Vector2f(780,200));
+    score_text.setCharacterSize(30);
+    score_text.setFillColor(Color(230,203,168));
+    score_text.setPosition(Vector2f(700,200));
+    score_text.setStyle(Text::Bold);
 
     Text mistakes_text(font);
-    mistakes_text.setCharacterSize(22);
-        mistakes_text.setFillColor(Color::Black);
-        mistakes_text.setPosition(Vector2f(780,250));
+    mistakes_text.setCharacterSize(30);
+    mistakes_text.setFillColor(Color(230,203,168));
+    mistakes_text.setPosition(Vector2f(700,250));
+    mistakes_text.setStyle(Text::Bold);
 
 
         //code for menu screen 3
@@ -1103,7 +1106,7 @@ int main()
             for (int i = 0;i < 9;i++) {
                 window.draw(number_buttons[i]);
                 number_text.setString(to_string(i + 1));
-                number_text.setPosition(Vector2f(234 + i * 52, 570));
+                number_text.setPosition(Vector2f(164 + i * 52, 570));
                 window.draw(number_text);
 
 
