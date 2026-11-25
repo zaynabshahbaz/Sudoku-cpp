@@ -12,6 +12,7 @@ using namespace sf;
 mt19937 gen(static_cast<unsigned int>(time(0)));//to make code lines smaller and efficient
 
 //some global variables
+int menu = 0;
 int board[9][9] = { 0 };
 int solution[9][9] = { 0 };
 int game[9][9] = { 0 }; // temp, only when connecting sfml with the CLI
@@ -317,8 +318,20 @@ bool validInput(int n)
              }
          }attempts--;
      }}
+     //helper function
+     void handle_win(sf::Text& win_stats_text, sf::Text& win_current_score_text, sf::Text& win_high_score_text)
+     {
+         game_over = true;
+         game_status = "Won!";
+         final_score = calculate_score(count1, count2, count3);
+         high_score = get_and_save_high_score(final_score);
 
-
+             win_stats_text.setString("Correct: " + to_string(count1) + "Hints: " + to_string(count2) + " Mistakes: " + to_string(count3));
+         win_current_score_text.setString("Your Score: " + to_string(final_score));
+         win_high_score_text.setString("High Score: " + to_string(high_score));
+         menu = 3;
+     }
+    
     //MEMBER 3
 
      void place_number(int board[9][9], int game[9][9], int row, int column, int number, int& count1, int& count3) {
@@ -497,578 +510,580 @@ bool validInput(int n)
 
      }
 
+
+
 //main function of the game
-int main()
-{
-    int menu = 0, game_start = 0;
-    int empty_cell = 30;
-    
-    Font font;
-    if (!font.openFromFile("Poppins-Regular.ttf"))
-    {
-        return -1;
-    }
-
-    Music bg_music;
-    bg_music.openFromFile("audio/background-muisc.ogg");
-    bg_music.setLooping(true);
-    bg_music.play();
-
-
-    sf::RenderWindow window(sf::VideoMode({ 1100,800 }), "Sudoku");
-    View view(FloatRect({ 0,0 }, { 1100,800 }));
-    window.setView(view);
-
-    Texture wood_texture;
-    wood_texture.loadFromFile("C:/Users/Hammad Computer/Documents/GitHub/sudoku/PFproject/PFproject/assests/wood3.jpg");
-       
-    Sprite background(wood_texture);
-    background.setScale({
-        (float)window.getSize().x / wood_texture.getSize().x,
-        (float)window.getSize().y / wood_texture.getSize().y
-        });
-
-    SoundBuffer correct_buffer;
-    SoundBuffer wrong_buffer;
-    Sound correct_sound(correct_buffer);
-    Sound wrong_sound(wrong_buffer);
-    if (!correct_buffer.loadFromFile("audio/correct.ogg"))
-    {
-        return 1;
-    }
-    if (!wrong_buffer.loadFromFile("audio/wrong2.wav"))
-    {
-        return 1;
-    }
-
- //menu screen 1
-    Text title(font);
-    title.setString("Welcome to Sudoku!");
-    title.setFillColor(Color(230,203,168));
-    title.setCharacterSize(70);
-    title.setPosition({ 200,150 });
-    title.setStyle(Text::Bold);
-
-    RectangleShape play_button({ 300,80 });
-    play_button.setPosition({ 400,300 });
-    play_button.setFillColor(Color(75, 46, 32));
-
-    Text play_text(font);
-    play_text.setString("Start game");
-    play_text.setCharacterSize(30);
-    play_text.setFillColor(Color::White);
-    play_text.setPosition({ 465,320 });
-
-    RectangleShape exit_button({ 300,80 });
-    exit_button.setPosition({ 400,430 });
-    exit_button.setFillColor(Color(75, 46, 32));
-
-    RectangleShape bottom_panel(Vector2f(500, 65));
-    bottom_panel.setPosition(Vector2f(265, 555));
-    bottom_panel.setFillColor(Color(40, 45, 60));
-    bottom_panel.setOutlineThickness(2);
-    bottom_panel.setOutlineColor(Color::White);
-
-    RectangleShape reset_button(Vector2f(150, 50));
-    reset_button.setPosition(Vector2f(800,430));
-    reset_button.setFillColor(Color(75, 46, 32));
-
-    RectangleShape hint_button(Vector2f(150, 50));
-    hint_button.setPosition(Vector2f(800, 500));
-    hint_button.setFillColor(Color(75, 46, 32));
-
-    RectangleShape new_game_button(Vector2f(150, 50));
-    new_game_button.setFillColor(Color(75, 46, 32));
-    new_game_button.setPosition(Vector2f(800,360));
-
-    Text new_game_text(font);
-    new_game_text.setString("New Game");
-    new_game_text.setCharacterSize(22);
-    new_game_text.setFillColor(Color::White);
-    new_game_text.setPosition(Vector2f(815, 370));
-
-    Text hint_text(font);
-    hint_text.setString("Hint");
-    hint_text.setCharacterSize(24);
-    hint_text.setFillColor(Color::White);
-    hint_text.setPosition(Vector2f(855, 510));
-
-
-    Text reset_text(font);
-    reset_text.setString("Reset");
-    reset_text.setCharacterSize(24);
-    reset_text.setFillColor(Color::White);
-    reset_text.setPosition(Vector2f(845, 440));
-
-
-
-
-    Text exit_text(font);
-    exit_text.setString("Exit");
-    exit_text.setCharacterSize(30);
-    exit_text.setFillColor(Color::White);
-    exit_text.setPosition({ 505,450 });
-
-    Text level(font);
-    level.setString("Select difficulty level:");
-    level.setCharacterSize(60);
-    level.setFillColor(Color(230,203,168));
-    level.setPosition({ 250, 100 });
-
-    RectangleShape easy(Vector2f(200, 60));
-    easy.setFillColor(Color(75, 46, 32));
-    easy.setPosition(Vector2f(400, 200));
-
-    Text easy_text(font);
-    easy_text.setString("Easy");
-    easy_text.setCharacterSize(25);
-    easy_text.setFillColor(Color::White);
-    easy_text.setPosition(Vector2f(475, 215));
-
-    RectangleShape number_buttons[9];
-    Text number_text(font);
-    number_text.setCharacterSize(24);
-    number_text.setFillColor(Color(255,243,223));
-    for (int i = 0;i < 9;i++) {
-        number_buttons[i].setSize(Vector2f(52, 52));
-        number_buttons[i].setPosition(Vector2f(145 + i * 52, 565));
-        number_buttons[i].setFillColor(Color(101, 64, 40));
-        number_buttons[i].setOutlineColor(Color(220,190,150));
-        number_buttons[i].setOutlineThickness(1);
-
-       
-
-    }
-
-    RectangleShape medium(Vector2f(200, 60));
-    medium.setFillColor(Color(75, 46, 32));
-    medium.setPosition(Vector2f(400, 280));
-
-    Text medium_text(font);
-    medium_text.setString("Medium");
-    medium_text.setCharacterSize(25);
-    medium_text.setFillColor(Color::White);
-    medium_text.setPosition(Vector2f(450, 295));
-
-    RectangleShape hard(Vector2f(200, 60));
-    hard.setFillColor(Color(75, 46, 32));
-    hard.setPosition(Vector2f(400, 360));
-
-    Text hard_text(font);
-    hard_text.setString("Hard");
-    hard_text.setCharacterSize(25);
-    hard_text.setFillColor(Color::White);
-    hard_text.setPosition(Vector2f(470, 375));
-
-    Text number(font);
-    number.setCharacterSize(30);
-    number.setFillColor(Color::Black);
-   
-    Text feedback(font);
-    feedback.setCharacterSize(26);
-    feedback.setFillColor(Color::Red);
-    feedback.setPosition({ 290,40 });
-    feedback.setStyle(Text::Bold);
-
-    Text status_text(font);
-    status_text.setCharacterSize(30);
-        status_text.setFillColor(Color(230,203,168));
-        status_text.setPosition(Vector2f(700,150));
-        status_text.setStyle(Text::Bold);
-
-
-
-    Text score_text(font);
-    score_text.setCharacterSize(30);
-    score_text.setFillColor(Color(230,203,168));
-    score_text.setPosition(Vector2f(700,200));
-    score_text.setStyle(Text::Bold);
-
-    Text mistakes_text(font);
-    mistakes_text.setCharacterSize(30);
-    mistakes_text.setFillColor(Color(230,203,168));
-    mistakes_text.setPosition(Vector2f(700,250));
-    mistakes_text.setStyle(Text::Bold);
-
-
-        //code for menu screen 3
-        Text win_title(font);
-        win_title.setString("You Won! ");
-        win_title.setCharacterSize(50);
-        win_title.setFillColor(Color(0, 128, 0));
-        win_title.setPosition({ 230,130 });
-
-        Text win_stats_text(font);
-        win_stats_text.setCharacterSize(24);
-        win_stats_text.setFillColor(Color(60, 60, 60));
-        win_stats_text.setPosition({ 310,205 });
-
-        Text win_current_score_text(font);
-        win_current_score_text.setCharacterSize(32);
-        win_current_score_text.setFillColor(Color::Black);
-        win_current_score_text.setPosition({ 380,255 });
-
-        Text win_high_score_text(font);
-        win_high_score_text.setCharacterSize(32);
-        win_high_score_text.setFillColor(Color::Blue);
-        win_high_score_text.setPosition({ 380,310 });
-
-        RectangleShape play_again_button({ 260,70 });
-        play_again_button.setPosition({ 420,400 });
-        play_again_button.setFillColor(Color(70, 130, 180));
-
-        Text play_again_text(font);
-        play_again_text.setString("Play Again");
-        play_again_text.setCharacterSize(28);
-        play_again_text.setFillColor(Color::White);
-        play_again_text.setPosition({ 480,417 });
-
-     while (window.isOpen())
-    {
-
-        while (const optional event = window.pollEvent())
-        {
-            if (const auto* resized = event->getIf<Event::Resized>()) {
-                float window_ratio = (float)resized->size.x / resized->size.y;
-                float view_ratio = 1100.0f / 800.0f;
-                float width = 1.0f;
-                float height = 1.0f;
-                float x = 0.0f;
-                float y = 0.0f;
-
-                if (window_ratio > view_ratio) {
-                    width = view_ratio / window_ratio;
-                    x = (1.0f - width) / 2.0f;
-                }
-                else {
-                    height = window_ratio / view_ratio;
-                    y = (1.0f - height) / 2.0f;
-
-                }
-                view.setViewport(FloatRect({ x,y }, { width,height }));
-                window.setView(view);
-
-            }
-
-            if (event->is<Event::Closed>())
-            {
-                window.close();
-            }
-            if (event->is<Event::MouseButtonPressed>()) //mouse event
-            {
-                Vector2i mouse_coordinates = Mouse::getPosition(window);
-
-                Vector2f mouse_position = window.mapPixelToCoords(mouse_coordinates);
-
-                int hori = static_cast<int>(mouse_position.x);
-                int vert = static_cast<int>(mouse_position.y);
-
-                if (menu == 2)
-                {
-                    if (hori >= 150 && hori < 600 && vert >= 80 && vert < 530)
-                    {
-                        selected_c = (hori - 150) / 50;
-                        selected_r = (vert - 80) / 50;
-                    }
-                }
-                if (menu == 2) {
-                    if (game_over) {
-                        feedback.setFillColor(Color::Red);
-                        feedback_msg = "GAme is already completed!";
-                    }
-                    else {
-
-                        for (int i = 0;i < 9;i++) {
-
-                            if (number_buttons[i].getGlobalBounds().contains(Vector2f(hori, vert))) {
-                                int num = i + 1;
-                                if (selected_r == -1 || selected_c == -1) {
-                                    feedback.setFillColor(Color::Red);
-                                    feedback_msg = "Select a cell!";
-
-                                }
-                                else if (is_fixed_cell(board, selected_r, selected_c)) {
-                                    feedback.setFillColor(Color::Red);
-                                    feedback_msg = "Fixed Cell!";
-                                }
-                                else {
-
-                                    int prev_mistakes = count3;
-                                    place_number(board, game, selected_r, selected_c, num, count1, count3);
-                                    if (count3 > prev_mistakes) {
-                                        feedback.setFillColor(Color::Red);
-                                        feedback_msg = "Wrong Move! :(";
-                                        wrong_sound.play();
-                                    }
-                                    else {
-                                        feedback.setFillColor(Color(0, 128, 0));
-                                        feedback_msg = "Number Placed!";
-                                       correct_sound.play();
-                                        if (check_win(game, solution)) {
-                                            game_over = true;
-                                            game_status = "Won!";
-
-                                            feedback.setFillColor(Color::Green);
-                                            feedback_msg = "You Won!";
-                                        }
-                                    }
-
-                                }
-                            }
-                        }
-                    }
-                   
-                }
-                if (menu == 2 && reset_button.getGlobalBounds().contains(Vector2f(hori, vert))) {
-                    reset_game(board, game);
-                    feedback.setFillColor(Color::Red);
-                    feedback_msg = "Game Reset!";
-                }
-                if (menu == 2 && hint_button.getGlobalBounds().contains(Vector2f(hori, vert))) {
-                    if (selected_r == -1 || selected_c == -1) {
-                        feedback.setFillColor(Color::Red);
-                        feedback_msg = "First select a cell!";
-                    }
-                    else {
-                        int previous_hints = count2;
-                        get_hint(board, game, solution, selected_r, selected_c, count2);
-
-
-                        if (count2 > previous_hints) {
-                            feedback.setFillColor(Color(0, 128, 0));
-                            feedback_msg = "Hint provided!";
-
-                        }
-                        else {
-                            feedback.setFillColor(Color::Red);
-                            feedback_msg = "Cell is fixed/filled!";
-                        }
-                    }
-                }
-                if (menu==2&& new_game_button.getGlobalBounds().contains(Vector2f(hori,vert))) {
-                    new_game(current_level);
-
-                    feedback.setFillColor(Color::Green);
-                    feedback_msg = "New Game!";
-                }
-                if (menu==0 && play_button.getGlobalBounds().contains(Vector2f(hori, vert)))
-                {
-                    menu = 1;
-                    continue;
-                }
-                if (menu == 0 && exit_button.getGlobalBounds().contains(Vector2f(hori, vert)))
-                {
-                    window.close();
-                }
-                if (menu == 1 && easy.getGlobalBounds().contains(Vector2f(hori, vert)))
-                {
-                    new_game(-1);
-                    //set_difficulty(-1);
-                    menu = 2; // sudkuko grid
-                }
-                if (menu == 1 && medium.getGlobalBounds().contains(Vector2f(hori, vert)))
-                {
-                    new_game(0);
-                    // set_difficulty(0);
-                    menu = 2;
-                }
-                if (menu == 1 && hard.getGlobalBounds().contains(Vector2f(hori, vert)))
-                {
-                    new_game(1);
-                    // set_difficulty(1);
-                    menu = 2;
-                }
-
-            }
-
-            //member2(keyboard event
-            if (const auto* keyPressed = event->getIf<Event::KeyPressed>()) {
-                if (menu == 2) {
-                    if (game_over) {
-                        feedback.setFillColor(Color::Red);
-                        feedback_msg = "Game is already over!";
-                    }
-                    else{
-                    int num = 0;
-                    bool erase = false;
-                    if (keyPressed->code >= Keyboard::Key::Num1 && keyPressed->code <= Keyboard::Key::Num9) {
-                        num = static_cast<int>(keyPressed->code) - static_cast<int>(Keyboard::Key::Num1) + 1;
-                    }
-                    else if (keyPressed->code >= Keyboard::Key::Numpad1 && keyPressed->code <= Keyboard::Key::Numpad9) {
-                        num = static_cast<int>(keyPressed->code) - static_cast<int>(Keyboard::Key::Numpad1) + 1;
-                    }
-                    else if (keyPressed->code == Keyboard::Key::Backspace || keyPressed->code == Keyboard::Key::Delete) {
-                        erase = true;
-                    }
-
-                    if (num != 0 || erase) {
-                        if (selected_r == -1 || selected_c == -1) {
-                            feedback.setFillColor(Color::Red);
-                            feedback_msg = "Please select a cell First!:)";
-                        }
-                        else if (is_fixed_cell(board, selected_r, selected_c)) {
-                            feedback.setFillColor(Color::Red);
-                            feedback_msg = "It i a fixed cell :/";
-                        }
-                        else if (erase) {
-                            undo_number(board, game, selected_r, selected_c);
-                            feedback.setFillColor(Color(0, 128, 0));
-                            feedback_msg = "Number Removed successfully ^-^!";
-                        }
-                        else {
-                            int prev_mistakes = count3;
-                            place_number(board, game, selected_r, selected_c, num, count1, count3);
-                            if (count3 > prev_mistakes) {
-                                feedback.setFillColor(Color::Red);
-                                feedback_msg = "Wrong Move! :(";
-                            }
-                            else {
-                                feedback.setFillColor(Color(0, 128, 0));
-                                feedback_msg = "Number Placed!...";
-                                if (check_win(game, solution)) {
-                                    game_over = true;
-                                    game_status = "Won!";
-
-                                    feedback.setFillColor(Color::Green);
-                                    feedback_msg = "You Won!";
-                                }
-
-                            }
-
-
-                        }
-
-                    
-                    }
-                   
-                    
-                    }
-                
-                }
-            }
-
-        }
-        
-
-        window.clear();
-        window.draw(background);
-
-        if (menu == 0) // main screen
-        {
-            window.draw(title);
-            window.draw(play_button);
-            window.draw(play_text);
-            window.draw(exit_button);
-            window.draw(exit_text);
-        }
-
-        else if (menu == 1) // level screen
-        {
-            window.draw(level);
-
-            window.draw(easy);
-            window.draw(easy_text);
-            window.draw(medium);
-            window.draw(medium_text);
-            window.draw(hard);
-            window.draw(hard_text);
-        }
-        else if (menu == 2) // soduko screen
-        {
-            for (int r = 0;r < 9;r++)
-            {
-                for (int c = 0;c < 9;c++)
-                {
-                    RectangleShape cell(Vector2f(50, 50));
-                    if (r == selected_r && c == selected_c)
-                    {
-                        cell.setFillColor(Color(173, 216, 230));
-                    }
-                    else
-                    {
-                        cell.setFillColor(Color(210,190,160));
-                    }
-                    cell.setOutlineColor(Color::Black);
-                    cell.setOutlineThickness(1);
-                    cell.setPosition(Vector2f(150 + c * 50, 80 + r * 50));
-
-                    window.draw(cell);
-                }
-            }
-            for (int i = 0;i <= 3;i++)
-            {
-                RectangleShape vertical_line(Vector2f(4, 9 * 50));
-                vertical_line.setFillColor(Color::Black);
-                vertical_line.setPosition(Vector2f(150 + i * 3 * 50, 80));
-                window.draw(vertical_line);
-
-                RectangleShape horizontal_line(Vector2f(9 * 50, 4));
-                horizontal_line.setFillColor(Color::Black);
-                horizontal_line.setPosition(Vector2f(150, 80 + i * 3 * 50));
-                window.draw(horizontal_line);
-
-
-            }
-            for (int r = 0;r < 9;r++)
-            {
-                for (int c = 0;c < 9;c++)
-                {
-                    if (game[r][c] != 0)
-                    {
-                        number.setString(to_string(game[r][c]));
-                        number.setPosition(Vector2f(158 + c * 50, 88 + r * 50));
-
-                        if (is_fixed_cell(board, r, c))
-                        {
-                            number.setFillColor(Color::Black);
-                        }
-                        else
-                        {
-                            number.setFillColor(Color::Blue);
-                        }
-                        window.draw(number);
-                    }
-                }
-            }
-            score_text.setString("Score: " + to_string(calculate_score(count1, count2, count3)));
-            mistakes_text.setString("Mistakes: " + to_string(count3));
-            status_text.setString("Status: " + game_status);
-
-            window.draw(score_text);
-            window.draw(mistakes_text);
-            window.draw(status_text);
-            
-            for (int i = 0;i < 9;i++) {
-                window.draw(number_buttons[i]);
-                number_text.setString(to_string(i + 1));
-                number_text.setPosition(Vector2f(164 + i * 52, 570));
-                window.draw(number_text);
-
-
-            }
-            window.draw(reset_button);
-            window.draw(reset_text);
-
-            window.draw(new_game_button);
-            window.draw(new_game_text);
-
-            window.draw(hint_button);
-            window.draw(hint_text);
-
-            feedback.setString(feedback_msg);
-            window.draw(feedback);
-        }
-        else if (menu == 3)
-        {  
-        window.draw(win_title);
-        window.draw(win_stats_text);
-        window.draw(win_current_score_text);
-        window.draw(win_high_score_text);
-        window.draw(play_again_button);
-        window.draw(play_again_text);
-
-
-       }
-        window.display();
-    }
-}
+     int main()
+     {
+         int game_start = 0;
+         int empty_cell = 30;
+
+         Font font;
+         if (!font.openFromFile("Poppins-Regular.ttf"))
+         {
+             return -1;
+         }
+
+         Music bg_music;
+         bg_music.openFromFile("audio/background-muisc.ogg");
+         bg_music.setLooping(true);
+         bg_music.play();
+
+
+         sf::RenderWindow window(sf::VideoMode({ 1100,800 }), "Sudoku");
+         View view(FloatRect({ 0,0 }, { 1100,800 }));
+         window.setView(view);
+
+         Texture wood_texture;
+         wood_texture.loadFromFile("C:/Users/Hammad Computer/Documents/GitHub/sudoku/PFproject/PFproject/assests/wood3.jpg");
+
+         Sprite background(wood_texture);
+         background.setScale({
+             (float)window.getSize().x / wood_texture.getSize().x,
+             (float)window.getSize().y / wood_texture.getSize().y
+             });
+
+         SoundBuffer correct_buffer;
+         SoundBuffer wrong_buffer;
+         Sound correct_sound(correct_buffer);
+         Sound wrong_sound(wrong_buffer);
+         if (!correct_buffer.loadFromFile("audio/correct.ogg"))
+         {
+             return 1;
+         }
+         if (!wrong_buffer.loadFromFile("audio/wrong2.wav"))
+         {
+             return 1;
+         }
+
+         //menu screen 1
+         Text title(font);
+         title.setString("Welcome to Sudoku!");
+         title.setFillColor(Color(230, 203, 168));
+         title.setCharacterSize(70);
+         title.setPosition({ 200,150 });
+         title.setStyle(Text::Bold);
+
+         RectangleShape play_button({ 300,80 });
+         play_button.setPosition({ 400,300 });
+         play_button.setFillColor(Color(75, 46, 32));
+
+         Text play_text(font);
+         play_text.setString("Start game");
+         play_text.setCharacterSize(30);
+         play_text.setFillColor(Color::White);
+         play_text.setPosition({ 465,320 });
+
+         RectangleShape exit_button({ 300,80 });
+         exit_button.setPosition({ 400,430 });
+         exit_button.setFillColor(Color(75, 46, 32));
+
+         Text exit_text(font);
+         exit_text.setString("Exit");
+         exit_text.setCharacterSize(30);
+         exit_text.setFillColor(Color::White);
+         exit_text.setPosition({ 505,450 });
+
+         //menu screen 3
+         RectangleShape bottom_panel(Vector2f(500, 65));
+         bottom_panel.setPosition(Vector2f(265, 555));
+         bottom_panel.setFillColor(Color(40, 45, 60));
+         bottom_panel.setOutlineThickness(2);
+         bottom_panel.setOutlineColor(Color::White);
+
+         RectangleShape reset_button(Vector2f(150, 50));
+         reset_button.setPosition(Vector2f(800, 430));
+         reset_button.setFillColor(Color(75, 46, 32));
+
+         RectangleShape hint_button(Vector2f(150, 50));
+         hint_button.setPosition(Vector2f(800, 500));
+         hint_button.setFillColor(Color(75, 46, 32));
+
+         RectangleShape new_game_button(Vector2f(150, 50));
+         new_game_button.setFillColor(Color(75, 46, 32));
+         new_game_button.setPosition(Vector2f(800, 360));
+
+         Text new_game_text(font);
+         new_game_text.setString("New Game");
+         new_game_text.setCharacterSize(22);
+         new_game_text.setFillColor(Color::White);
+         new_game_text.setPosition(Vector2f(815, 370));
+
+         Text hint_text(font);
+         hint_text.setString("Hint");
+         hint_text.setCharacterSize(24);
+         hint_text.setFillColor(Color::White);
+         hint_text.setPosition(Vector2f(855, 510));
+
+
+         Text reset_text(font);
+         reset_text.setString("Reset");
+         reset_text.setCharacterSize(24);
+         reset_text.setFillColor(Color::White);
+         reset_text.setPosition(Vector2f(845, 440));
+         //meny screen 2
+         Text level(font);
+         level.setString("Select difficulty level:");
+         level.setCharacterSize(60);
+         level.setFillColor(Color(230, 203, 168));
+         level.setPosition({ 250, 100 });
+
+         RectangleShape easy(Vector2f(200, 60));
+         easy.setFillColor(Color(75, 46, 32));
+         easy.setPosition(Vector2f(400, 200));
+
+         Text easy_text(font);
+         easy_text.setString("Easy");
+         easy_text.setCharacterSize(25);
+         easy_text.setFillColor(Color::White);
+         easy_text.setPosition(Vector2f(475, 215));
+
+         RectangleShape medium(Vector2f(200, 60));
+         medium.setFillColor(Color(75, 46, 32));
+         medium.setPosition(Vector2f(400, 280));
+
+         Text medium_text(font);
+         medium_text.setString("Medium");
+         medium_text.setCharacterSize(25);
+         medium_text.setFillColor(Color::White);
+         medium_text.setPosition(Vector2f(450, 295));
+
+         RectangleShape hard(Vector2f(200, 60));
+         hard.setFillColor(Color(75, 46, 32));
+         hard.setPosition(Vector2f(400, 360));
+
+         Text hard_text(font);
+         hard_text.setString("Hard");
+         hard_text.setCharacterSize(25);
+         hard_text.setFillColor(Color::White);
+         hard_text.setPosition(Vector2f(470, 375));
+         //meny 3 screen
+         RectangleShape number_buttons[9];
+         Text number_text(font);
+         number_text.setCharacterSize(24);
+         number_text.setFillColor(Color(255, 243, 223));
+         for (int i = 0;i < 9;i++) {
+             number_buttons[i].setSize(Vector2f(52, 52));
+             number_buttons[i].setPosition(Vector2f(145 + i * 52, 565));
+             number_buttons[i].setFillColor(Color(101, 64, 40));
+             number_buttons[i].setOutlineColor(Color(220, 190, 150));
+             number_buttons[i].setOutlineThickness(1);
+         }
+
+         Text number(font);
+         number.setCharacterSize(30);
+         number.setFillColor(Color::Black);
+
+         Text feedback(font);
+         feedback.setCharacterSize(26);
+         feedback.setFillColor(Color::Red);
+         feedback.setPosition({ 290,40 });
+         feedback.setStyle(Text::Bold);
+
+         Text status_text(font);
+         status_text.setCharacterSize(30);
+         status_text.setFillColor(Color(230, 203, 168));
+         status_text.setPosition(Vector2f(700, 150));
+         status_text.setStyle(Text::Bold);
+
+         Text score_text(font);
+         score_text.setCharacterSize(30);
+         score_text.setFillColor(Color(230, 203, 168));
+         score_text.setPosition(Vector2f(700, 200));
+         score_text.setStyle(Text::Bold);
+
+         Text mistakes_text(font);
+         mistakes_text.setCharacterSize(30);
+         mistakes_text.setFillColor(Color(230, 203, 168));
+         mistakes_text.setPosition(Vector2f(700, 250));
+         mistakes_text.setStyle(Text::Bold);
+
+
+         //code for menu screen 4
+         Text win_title(font);
+         win_title.setString("You Won! ");
+         win_title.setCharacterSize(50);
+         win_title.setFillColor(Color(0, 128, 0));
+         win_title.setPosition({ 230,130 });
+
+         Text win_stats_text(font);
+         win_stats_text.setCharacterSize(24);
+         win_stats_text.setFillColor(Color(60, 60, 60));
+         win_stats_text.setPosition({ 310,205 });
+
+         Text win_current_score_text(font);
+         win_current_score_text.setCharacterSize(32);
+         win_current_score_text.setFillColor(Color::Black);
+         win_current_score_text.setPosition({ 380,255 });
+
+         Text win_high_score_text(font);
+         win_high_score_text.setCharacterSize(32);
+         win_high_score_text.setFillColor(Color::Blue);
+         win_high_score_text.setPosition({ 380,310 });
+
+         RectangleShape play_again_button({ 260,70 });
+         play_again_button.setPosition({ 420,400 });
+         play_again_button.setFillColor(Color(70, 130, 180));
+
+         Text play_again_text(font);
+         play_again_text.setString("Play Again");
+         play_again_text.setCharacterSize(28);
+         play_again_text.setFillColor(Color::White);
+         play_again_text.setPosition({ 480,417 });
+
+         while (window.isOpen())
+         {
+
+             while (const optional event = window.pollEvent())
+             {
+                 if (const auto* resized = event->getIf<Event::Resized>()) {
+                     float window_ratio = (float)resized->size.x / resized->size.y;
+                     float view_ratio = 1100.0f / 800.0f;
+                     float width = 1.0f;
+                     float height = 1.0f;
+                     float x = 0.0f;
+                     float y = 0.0f;
+
+                     if (window_ratio > view_ratio) {
+                         width = view_ratio / window_ratio;
+                         x = (1.0f - width) / 2.0f;
+                     }
+                     else {
+                         height = window_ratio / view_ratio;
+                         y = (1.0f - height) / 2.0f;
+
+                     }
+                     view.setViewport(FloatRect({ x,y }, { width,height }));
+                     window.setView(view);
+
+                 }
+
+                 if (event->is<Event::Closed>())
+                 {
+                     window.close();
+                 }
+                 if (event->is<Event::MouseButtonPressed>()) //mouse event
+                 {
+                     Vector2i mouse_coordinates = Mouse::getPosition(window);
+
+                     Vector2f mouse_position = window.mapPixelToCoords(mouse_coordinates);
+
+                     int hori = static_cast<int>(mouse_position.x);
+                     int vert = static_cast<int>(mouse_position.y);
+
+                     if (menu == 2)
+                     {
+                         if (hori >= 150 && hori < 600 && vert >= 80 && vert < 530)
+                         {
+                             selected_c = (hori - 150) / 50;
+                             selected_r = (vert - 80) / 50;
+                         }
+                     }
+                     if (menu == 2) {
+                         if (game_over) {
+                             feedback.setFillColor(Color::Red);
+                             feedback_msg = "GAme is already completed!";
+                         }
+                         else {
+
+                             for (int i = 0;i < 9;i++) {
+
+                                 if (number_buttons[i].getGlobalBounds().contains(Vector2f(hori, vert))) {
+                                     int num = i + 1;
+                                     if (selected_r == -1 || selected_c == -1) {
+                                         feedback.setFillColor(Color::Red);
+                                         feedback_msg = "Select a cell!";
+
+                                     }
+                                     else if (is_fixed_cell(board, selected_r, selected_c)) {
+                                         feedback.setFillColor(Color::Red);
+                                         feedback_msg = "Fixed Cell!";
+                                     }
+                                     else {
+
+                                         int prev_mistakes = count3;
+                                         place_number(board, game, selected_r, selected_c, num, count1, count3);
+                                         if (count3 > prev_mistakes) {
+                                             feedback.setFillColor(Color::Red);
+                                             feedback_msg = "Wrong Move! :(";
+                                             wrong_sound.play();
+                                         }
+                                         else {
+                                             feedback.setFillColor(Color(0, 128, 0));
+                                             feedback_msg = "Number Placed!";
+                                             correct_sound.play();
+                                             if (check_win(game, solution)) {
+                                                 handle_win(win_stats_text, win_current_score_text, win_high_score_text);
+                                             }
+                                         }
+
+                                     }
+                                 }
+                             }
+                         }
+
+                     }
+                     if (menu == 2 && reset_button.getGlobalBounds().contains(Vector2f(hori, vert))) {
+                         reset_game(board, game);
+                         feedback.setFillColor(Color::Red);
+                         feedback_msg = "Game Reset!";
+                     }
+                     if (menu == 2 && hint_button.getGlobalBounds().contains(Vector2f(hori, vert))) {
+                         if (selected_r == -1 || selected_c == -1) {
+                             feedback.setFillColor(Color::Red);
+                             feedback_msg = "First select a cell!";
+                         }
+                         else {
+                             int previous_hints = count2;
+                             get_hint(board, game, solution, selected_r, selected_c, count2);
+
+
+                             if (count2 > previous_hints) {
+                                 feedback.setFillColor(Color(0, 128, 0));
+                                 feedback_msg = "Hint provided!";
+                                 if (check_win(game, solution)) {
+                                     handle_win(win_stats_text, win_current_score_text, win_high_score_text);
+
+                                 }
+                             }
+                             else {
+                                 feedback.setFillColor(Color::Red);
+                                 feedback_msg = "Cell is fixed/filled!";
+                             }
+                         }
+                     }
+                         if (menu == 2 && new_game_button.getGlobalBounds().contains(Vector2f(hori, vert))) {
+                             new_game(current_level);
+
+                             feedback.setFillColor(Color::Green);
+                             feedback_msg = "New Game!";
+                         }
+                         if (menu == 0 && play_button.getGlobalBounds().contains(Vector2f(hori, vert)))
+                         {
+                             menu = 1;
+                             continue;
+                         }
+                         if (menu == 0 && exit_button.getGlobalBounds().contains(Vector2f(hori, vert)))
+                         {
+                             window.close();
+                         }
+                         if (menu == 1 && easy.getGlobalBounds().contains(Vector2f(hori, vert)))
+                         {
+                             new_game(-1);
+                             //set_difficulty(-1);
+                             menu = 2; // sudkuko grid
+                         }
+                         if (menu == 1 && medium.getGlobalBounds().contains(Vector2f(hori, vert)))
+                         {
+                             new_game(0);
+                             // set_difficulty(0);
+                             menu = 2;
+                         }
+                         if (menu == 1 && hard.getGlobalBounds().contains(Vector2f(hori, vert)))
+                         {
+                             new_game(1);
+                             // set_difficulty(1);
+                             menu = 2;
+                         }
+
+
+                         //just checking might deletre it later on
+                         if (menu == 3 && play_again_button.getGlobalBounds().contains(Vector2f(hori, vert)))
+                         {
+                             feedback_msg = "Select a cell then press 1-9 or Backspace";
+                             menu = 1;
+                         }
+
+                     }
+
+
+
+
+                     //member2(keyboard event
+                     if (const auto* keyPressed = event->getIf<Event::KeyPressed>()) {
+                         if (menu == 2) {
+                             if (game_over) {
+                                 feedback.setFillColor(Color::Red);
+                                 feedback_msg = "Game is already over!";
+                             }
+                             else {
+                                 int num = 0;
+                                 bool erase = false;
+                                 if (keyPressed->code >= Keyboard::Key::Num1 && keyPressed->code <= Keyboard::Key::Num9) {
+                                     num = static_cast<int>(keyPressed->code) - static_cast<int>(Keyboard::Key::Num1) + 1;
+                                 }
+                                 else if (keyPressed->code >= Keyboard::Key::Numpad1 && keyPressed->code <= Keyboard::Key::Numpad9) {
+                                     num = static_cast<int>(keyPressed->code) - static_cast<int>(Keyboard::Key::Numpad1) + 1;
+                                 }
+                                 else if (keyPressed->code == Keyboard::Key::Backspace || keyPressed->code == Keyboard::Key::Delete) {
+                                     erase = true;
+                                 }
+
+                                 if (num != 0 || erase) {
+                                     if (selected_r == -1 || selected_c == -1) {
+                                         feedback.setFillColor(Color::Red);
+                                         feedback_msg = "Please select a cell First!:)";
+                                     }
+                                     else if (is_fixed_cell(board, selected_r, selected_c)) {
+                                         feedback.setFillColor(Color::Red);
+                                         feedback_msg = "It i a fixed cell :/";
+                                     }
+                                     else if (erase) {
+                                         undo_number(board, game, selected_r, selected_c);
+                                         feedback.setFillColor(Color(0, 128, 0));
+                                         feedback_msg = "Number Removed successfully ^-^!";
+                                     }
+                                     else {
+                                         int prev_mistakes = count3;
+                                         place_number(board, game, selected_r, selected_c, num, count1, count3);
+                                         if (count3 > prev_mistakes) {
+                                             feedback.setFillColor(Color::Red);
+                                             feedback_msg = "Wrong Move! :(";
+                                         }
+                                         else {
+                                             feedback.setFillColor(Color(0, 128, 0));
+                                             feedback_msg = "Number Placed!...";
+                                             if (check_win(game, solution)) {
+                                                 handle_win(win_stats_text, win_current_score_text, win_high_score_text);
+                                             }
+
+                                         }
+
+
+                                     }
+
+
+                                 }
+
+
+                             }
+
+                         }
+                     }
+
+                 }
+
+
+                 window.clear();
+                 window.draw(background);
+
+                 if (menu == 0) // main screen
+                 {
+                     window.draw(title);
+                     window.draw(play_button);
+                     window.draw(play_text);
+                     window.draw(exit_button);
+                     window.draw(exit_text);
+                 }
+
+                 else if (menu == 1) // level screen
+                 {
+                     window.draw(level);
+
+                     window.draw(easy);
+                     window.draw(easy_text);
+                     window.draw(medium);
+                     window.draw(medium_text);
+                     window.draw(hard);
+                     window.draw(hard_text);
+                 }
+                 else if (menu == 2) // soduko screen
+                 {
+                     for (int r = 0;r < 9;r++)
+                     {
+                         for (int c = 0;c < 9;c++)
+                         {
+                             RectangleShape cell(Vector2f(50, 50));
+                             if (r == selected_r && c == selected_c)
+                             {
+                                 cell.setFillColor(Color(173, 216, 230));
+                             }
+                             else
+                             {
+                                 cell.setFillColor(Color(210, 190, 160));
+                             }
+                             cell.setOutlineColor(Color::Black);
+                             cell.setOutlineThickness(1);
+                             cell.setPosition(Vector2f(150 + c * 50, 80 + r * 50));
+
+                             window.draw(cell);
+                         }
+                     }
+                     for (int i = 0;i <= 3;i++)
+                     {
+                         RectangleShape vertical_line(Vector2f(4, 9 * 50));
+                         vertical_line.setFillColor(Color::Black);
+                         vertical_line.setPosition(Vector2f(150 + i * 3 * 50, 80));
+                         window.draw(vertical_line);
+
+                         RectangleShape horizontal_line(Vector2f(9 * 50, 4));
+                         horizontal_line.setFillColor(Color::Black);
+                         horizontal_line.setPosition(Vector2f(150, 80 + i * 3 * 50));
+                         window.draw(horizontal_line);
+
+
+                     }
+                     for (int r = 0;r < 9;r++)
+                     {
+                         for (int c = 0;c < 9;c++)
+                         {
+                             if (game[r][c] != 0)
+                             {
+                                 number.setString(to_string(game[r][c]));
+                                 number.setPosition(Vector2f(158 + c * 50, 88 + r * 50));
+
+                                 if (is_fixed_cell(board, r, c))
+                                 {
+                                     number.setFillColor(Color::Black);
+                                 }
+                                 else
+                                 {
+                                     number.setFillColor(Color::Blue);
+                                 }
+                                 window.draw(number);
+                             }
+                         }
+                     }
+                     score_text.setString("Score: " + to_string(calculate_score(count1, count2, count3)));
+                     mistakes_text.setString("Mistakes: " + to_string(count3));
+                     status_text.setString("Status: " + game_status);
+
+                     window.draw(score_text);
+                     window.draw(mistakes_text);
+                     window.draw(status_text);
+
+                     for (int i = 0;i < 9;i++) {
+                         window.draw(number_buttons[i]);
+                         number_text.setString(to_string(i + 1));
+                         number_text.setPosition(Vector2f(164 + i * 52, 570));
+                         window.draw(number_text);
+
+
+                     }
+                     window.draw(reset_button);
+                     window.draw(reset_text);
+
+                     window.draw(new_game_button);
+                     window.draw(new_game_text);
+
+                     window.draw(hint_button);
+                     window.draw(hint_text);
+
+                     feedback.setString(feedback_msg);
+                     window.draw(feedback);
+                 }
+                 else if (menu == 3)
+                 {
+                     window.draw(win_title);
+                     window.draw(win_stats_text);
+                     window.draw(win_current_score_text);
+                     window.draw(win_high_score_text);
+                     window.draw(play_again_button);
+                     window.draw(play_again_text);
+
+
+                 }
+                 window.display();
+             }
+         }
+     
