@@ -3,17 +3,24 @@
 #include<random>//for generating random num by mt19937
 #include<algorithm>//required for shuffle
 #include<ctime>//for generating the seed value
-#include<fstream>
+#include<fstream>//for storing highest score valur in text file
+#include <SFML/Graphics.hpp>
+#include<SFML/Audio.hpp>
+#include<optional>
 using namespace std;
+using namespace sf;
+mt19937 gen(static_cast<unsigned int>(time(0)));//to make code lines smaller and efficient
+
+//some global variables
 int board[9][9] = { 0 };
 int solution[9][9] = { 0 };
 int game[9][9] = { 0 }; // temp, only when connecting sfml with the CLI
 int selected_r = -1;
 int selected_c = -1;
-mt19937 gen(static_cast<unsigned int>(time(0)));//to make code lines smaller and efficient
-int get_and_save_high_score(int current_score);
-
 int count = 0;//global varoiable used in count_solutions functions
+
+
+//member 1 module
 void copy_board(int source[9][9], int result[9][9]);
 bool validR( int n, int row);
 bool validC(int n, int col);
@@ -21,7 +28,6 @@ bool validB( int n, int row, int col);
 bool safe(int n, int row, int col);
 bool validInput(int n);
 void print(int game[9][9]);
-
  void is_valid_input();
  //member 2 module:
  bool find_empty_cell(int &row,int &col);//calling by reference so that the solver knows the coordinates on which candidate innput value can be put
@@ -32,6 +38,7 @@ bool solve_sudoku();//it will use backtracking to see if there are still empty s
  bool fill_remaining(int row,int col);
  void generate_full_board();
 void remove_numbers(int remove_cells);
+int get_and_save_high_score(int current_score);
  //member 3 module:
  void place_number(int board[9][9], int game[9][9], int row, int column, int number,int &count1,int &count3);   //takes input and check its validation and whether it is with in the domain
  void undo_number(int board[9][9], int game[9][9], int row, int column);                //helps to remove the input you gave
@@ -46,7 +53,7 @@ int set_difficulty(int level);                      //suggests the number of cel
 
  string feedback_msg = "Select a cell,then press 1-9 or Backspace.";
 
- 
+ //some more global variables
  int count1 = 0;//correct answers
  int count3 = 0;//mistakes
  int count2 = 0;//hints
@@ -55,7 +62,7 @@ int set_difficulty(int level);                      //suggests the number of cel
  string game_status = "Playing Game";
  int final_score = 0;
  int high_score = 0;
-
+ //function using file handling concept for high score
  int get_and_save_high_score(int current_score) {
      int best = 0;
 
@@ -75,7 +82,7 @@ int set_difficulty(int level);                      //suggests the number of cel
      }return best;
  }
  
- 
+ //member 1 functions code
  void copy_board(int source[9][9], int result[9][9])
  {
      for (int row = 0;row < 9;row++)
@@ -140,7 +147,9 @@ bool validInput(int n)
     }
     return true;
  }
-// //member 2
+
+
+//member 2
  bool find_empty_cell(int& row, int& col) {
      // calling by reference so that the bool check is applied directly on original variable
          for (row = 0;row < 9;row++) {
@@ -308,7 +317,9 @@ bool validInput(int n)
              }
          }attempts--;
      }}
-//     //MEMBER 3
+
+
+    //MEMBER 3
 
      void place_number(int board[9][9], int game[9][9], int row, int column, int number, int& count1, int& count3) {
 
@@ -343,31 +354,7 @@ bool validInput(int n)
          game[row][column] = number;
          cout << "Number Placed!" << endl;
          count1++;
-        /*int x = is_fixed_cell(board, row, column);
-        if (x) {
-           cout << "It is a fixed cell!" << endl;
-           return ;
         }
-        
-        if (!validInput(number)) {
-           cout << "Invalid number!";
-           return ;
-        }
-
-        int y= check_mistake(game,row,column,number);
-        if (y) {
-            cout << "Wrong Move!" << endl;
-            count3++;
-           return ;
-       }
-       game[row][column] = number;
-       board[row][column] = number;
-       cout << "Number placed!" << endl;
-       count1++;
-
-
-
-     */}
      void new_game(int level) {
          int empty_cells = set_difficulty(level);
          if (empty_cells == 0)
@@ -434,15 +421,7 @@ bool validInput(int n)
          }
          game[row][column] = 0;
          cout << "Number removed Successfully!" << endl;
-         /*int x = is_fixed_cell(board, row, column);
-        if (x) {
-           cout << "It is a fixed cell!";
-             return ;
-
          }
-         game[row][column] = 0;
-         cout << "Number removed successfuly! ";
-    */ }
      bool check_win(int game[9][9], int solution[9][9]) {
         for (int i = 0;i < 9;i++){
              for (int j = 0;j < 9;j++){
@@ -517,45 +496,8 @@ bool validInput(int n)
          }
 
      }
-//
-//    void print(int game[9][9])
-//
-//     {
-//        cout << endl << "    1 2 3   4 5 6   7 8 9 " << endl;
-//        for (int r = 0;r < 9;r++)
-//        {
-//            if (r % 3 == 0)
-//            {
-//                cout << "  +-------+-------+-------+" << endl;
-//
-//            }
-//            cout << r + 1 << " |";
-//            for (int c = 0;c < 9;c++)
-//            {
-//                cout << ' ';
-//                    if (game[r][c] == 0)
-//                    {
-//                        cout << '.';
-//                    }
-//                    else
-//                    {
-//                        cout << game[r][c];
-//                    }
-//                    if (c % 3 == 2)
-//                    {
-//                        cout << " |";
-//                    }
-//            }
-//            cout << endl;
-//        }
-//        cout << "  +-------+-------+-------+" << endl;
-//     }
-#include <SFML/Graphics.hpp>
-#include<SFML/Audio.hpp>
-#include<optional>
-using namespace std;
-using namespace sf;
 
+//main function of the game
 int main()
 {
     int menu = 0, game_start = 0;
@@ -599,7 +541,7 @@ int main()
         return 1;
     }
 
- 
+ //menu screen 1
     Text title(font);
     title.setString("Welcome to Sudoku!");
     title.setFillColor(Color(230,203,168));
@@ -781,16 +723,7 @@ int main()
         play_again_text.setFillColor(Color::White);
         play_again_text.setPosition({ 480,417 });
 
-   
-
-
-
-    
-
-
-
-
-    while (window.isOpen())
+     while (window.isOpen())
     {
 
         while (const optional event = window.pollEvent())
@@ -1139,5 +1072,3 @@ int main()
         window.display();
     }
 }
-    
-
