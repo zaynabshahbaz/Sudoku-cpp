@@ -581,63 +581,63 @@ bool validInput(int n)
          play_text.setFillColor(Color::White);
          play_text.setPosition({ 465,320 });
 
-         RectangleShape exit_button({ 300,80 });
+         RectangleShape exit_button({ 300,80 });  //exit button
          exit_button.setPosition({ 400,430 });
          exit_button.setFillColor(Color(75, 46, 32));
 
-         Text exit_text(font);
+         Text exit_text(font);                   //font of exit button
          exit_text.setString("Exit");
          exit_text.setCharacterSize(30);
          exit_text.setFillColor(Color::White);
          exit_text.setPosition({ 505,450 });
 
          //menu screen 3
-         RectangleShape bottom_panel(Vector2f(500, 65));
+         RectangleShape bottom_panel(Vector2f(500, 65));     //panel for number buttons
          bottom_panel.setPosition(Vector2f(265, 555));
          bottom_panel.setFillColor(Color(40, 45, 60));
          bottom_panel.setOutlineThickness(2);
          bottom_panel.setOutlineColor(Color::White);
 
-         RectangleShape reset_button(Vector2f(150, 50));
+         RectangleShape reset_button(Vector2f(150, 50));       //rest button
          reset_button.setPosition(Vector2f(800, 430));
          reset_button.setFillColor(Color(75, 46, 32));
 
-         RectangleShape hint_button(Vector2f(150, 50));
+         RectangleShape hint_button(Vector2f(150, 50));            //hint button
          hint_button.setPosition(Vector2f(800, 500));
          hint_button.setFillColor(Color(75, 46, 32));
 
-         RectangleShape new_game_button(Vector2f(150, 50));
+         RectangleShape new_game_button(Vector2f(150, 50));         //new game button
          new_game_button.setFillColor(Color(75, 46, 32));
          new_game_button.setPosition(Vector2f(800, 360));
 
-         Text new_game_text(font);
+         Text new_game_text(font);                             //font of new game button
          new_game_text.setString("New Game");
          new_game_text.setCharacterSize(22);
          new_game_text.setFillColor(Color::White);
          new_game_text.setPosition(Vector2f(815, 370));
 
-         Text hint_text(font);
+         Text hint_text(font);                   //font of hint button
          hint_text.setString("Hint");
          hint_text.setCharacterSize(24);
          hint_text.setFillColor(Color::White);
          hint_text.setPosition(Vector2f(855, 510));
 
 
-         Text reset_text(font);
+         Text reset_text(font);                     //font of reset button
          reset_text.setString("Reset");
          reset_text.setCharacterSize(24);
          reset_text.setFillColor(Color::White);
          reset_text.setPosition(Vector2f(845, 440));
-         //meny screen 2
+         //menu screen 2
          Text level(font);
-         level.setString("Select difficulty level:");
+         level.setString("Select difficulty level:");    //text
          level.setCharacterSize(60);
          level.setFillColor(Color(230, 203, 168));
          level.setPosition({ 250, 180 });
 
          CircleShape easy(1);
-         easy.setPointCount(100);
-         easy.setScale(Vector2f(175, 37.5));
+         easy.setPointCount(100);                //easy button
+         easy.setScale(Vector2f(175, 37.5));      //scale to make it oval
          easy.setFillColor(Color(75, 46, 32));
          easy.setPosition(Vector2f(380, 320));
 
@@ -645,48 +645,49 @@ bool validInput(int n)
          easy_text.setString("Easy");
          easy_text.setCharacterSize(25);
          easy_text.setFillColor(Color::White);
-         FloatRect easy_bounds = easy_text.getLocalBounds();
-         easy_text.setOrigin({
+         FloatRect easy_bounds = easy_text.getLocalBounds(); 
+
+         easy_text.setOrigin({   //set origin to centre
              easy_bounds.position.x + easy_bounds.size.x / 2,
              easy_bounds.position.y+easy_bounds.size.y/2
              });
-         easy_text.setPosition(Vector2f(550, 357.5));
+         easy_text.setPosition(Vector2f(550, 357.5));   //setting position to centre
 
-         CircleShape medium(1);
+         CircleShape medium(1);       //medium button
          medium.setPointCount(100);
          medium.setScale(Vector2f(175, 37.5));
          medium.setFillColor(Color(75, 46, 32));
          medium.setPosition(Vector2f(380, 425));
 
-         Text medium_text(font);
+         Text medium_text(font);         //font of medium button
          medium_text.setString("Medium");
          medium_text.setCharacterSize(25);
          medium_text.setFillColor(Color::White);
-         FloatRect medium_bounds = medium_text.getLocalBounds();
+         FloatRect medium_bounds = medium_text.getLocalBounds();   //calculate dimensions to centre it
          medium_text.setOrigin({
              medium_bounds.position.x + medium_bounds.size.x / 2,
              medium_bounds.position.y + medium_bounds.size.y / 2
              });
          medium_text.setPosition(Vector2f(550, 462.5));
 
-         CircleShape hard(1);
+         CircleShape hard(1);              //hard button
          hard.setPointCount(100);
          hard.setScale(Vector2f(175, 37.5));
          hard.setFillColor(Color(75, 46, 32));
          hard.setPosition(Vector2f(380, 530));
 
          Text hard_text(font);
-         hard_text.setString("Hard");
+         hard_text.setString("Hard"); //font of hard button
          hard_text.setCharacterSize(25);
          hard_text.setFillColor(Color::White);
-         FloatRect hard_bounds = hard_text.getLocalBounds();
+         FloatRect hard_bounds = hard_text.getLocalBounds();  //Calculate dimensins to centre it
          hard_text.setOrigin({
              hard_bounds.position.x+hard_bounds.size.x/2,
              hard_bounds.position.y+hard_bounds.size.y/2
 
              });
          hard_text.setPosition(Vector2f(550, 567.5));
-         //meny 3 screen
+         //menu 3 screen
          RectangleShape number_buttons[9];
          Text number_text(font);
          number_text.setCharacterSize(24);
