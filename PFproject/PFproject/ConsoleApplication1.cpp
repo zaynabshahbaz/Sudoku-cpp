@@ -516,9 +516,9 @@ bool validInput(int n)
      int main()
      {
          int game_start = 0;
-         int empty_cell = 30;
+         int empty_cell = 30;    //no of empty cells
 
-         Font font;
+         Font font;                   //loading the font into game
          if (!font.openFromFile("Poppins-Regular.ttf"))
          {
              return -1;
@@ -530,20 +530,20 @@ bool validInput(int n)
          bg_music.play();
 
 
-         sf::RenderWindow window(sf::VideoMode({ 1100,800 }), "Sudoku");
+         sf::RenderWindow window(sf::VideoMode({ 1100,800 }), "Sudoku");     //creating maingame window
          View view(FloatRect({ 0,0 }, { 1100,800 }));
          window.setView(view);
 
-         Texture wood_texture;
+         Texture wood_texture;    //loading background
          wood_texture.loadFromFile("assests/wood3.jpg");
 
-         Sprite background(wood_texture);
-         background.setScale({
+         Sprite background(wood_texture);         //Background sprite created
+         background.setScale({                       //Stretch it to cover the window
              (float)window.getSize().x / wood_texture.getSize().x,
              (float)window.getSize().y / wood_texture.getSize().y
              });
 
-        Texture icon_texture;
+        Texture icon_texture;                 //loading home icon
          icon_texture.loadFromFile("assests/home-icon.png");
          Sprite home(icon_texture);
          home.setScale({ 0.12f,0.12f });
@@ -554,7 +554,7 @@ bool validInput(int n)
          SoundBuffer wrong_buffer;
          Sound correct_sound(correct_buffer);
          Sound wrong_sound(wrong_buffer);
-         if (!correct_buffer.loadFromFile("audio/correct.ogg"))
+         if (!correct_buffer.loadFromFile("audio/correct.ogg"))    //loading sound files
          {
              return 1;
          }
@@ -565,17 +565,17 @@ bool validInput(int n)
 
          //menu screen 1
          Text title(font);
-         title.setString("Welcome to Sudoku!");
-         title.setFillColor(Color(230, 203, 168));
+         title.setString("Welcome to Sudoku!");      //text
+         title.setFillColor(Color(230, 203, 168));     //beige
          title.setCharacterSize(70);
          title.setPosition({ 200,150 });
          title.setStyle(Text::Bold);
 
-         RectangleShape play_button({ 300,80 });
+         RectangleShape play_button({ 300,80 });      //start button
          play_button.setPosition({ 400,300 });
          play_button.setFillColor(Color(75, 46, 32));
 
-         Text play_text(font);
+         Text play_text(font);                      //editing text of start button
          play_text.setString("Start game");
          play_text.setCharacterSize(30);
          play_text.setFillColor(Color::White);
