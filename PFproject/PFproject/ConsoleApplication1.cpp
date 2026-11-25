@@ -32,14 +32,14 @@ void print(int game[9][9]);
  void is_valid_input();
  //member 2 module:
  bool find_empty_cell(int &row,int &col);//calling by reference so that the solver knows the coordinates on which candidate innput value can be put
-bool solve_sudoku();//it will use backtracking to see if there are still empty spots on the grid,if not it will return 0
- void count_solutions(int &count);//will track no of valid answers across all recursive calls
- bool is_puzzle_solvable();
- void fill_diagnol_boxes();
- bool fill_remaining(int row,int col);
+bool solve_sudoku();//solve sudoku grid recursively by backtracking
+ void count_solutions(int &count);//counts valid solution so exactly one solution exists
+ bool is_puzzle_solvable();//checks if copy board is solvable without changing the original board
+ void fill_diagnol_boxes();//randomly sill the main diagnol
+ bool fill_remaining(int row,int col);//fills cells remaining after diagnols are filled
  void generate_full_board();
 void remove_numbers(int remove_cells);
-int get_and_save_high_score(int current_score);
+int get_and_save_high_score(int current_score);//reads previos high score from high score txt
  //member 3 module:
  void place_number(int board[9][9], int game[9][9], int row, int column, int number,int &count1,int &count3);   //takes input and check its validation and whether it is with in the domain
  void undo_number(int board[9][9], int game[9][9], int row, int column);                //helps to remove the input you gave
@@ -223,10 +223,7 @@ bool validInput(int n)
 
      void fill_diagnol_boxes() {
          
-         //loop for subgrids main diagnols
-         //top_left=r=0,c=0
-         //center r=3,c=3
-         //bottom_right r=6,c=6
+         //loop for subgrids main diagnol
          for (int i = 0;i < 9;i += 3) {
              int number[] = { 1,2,3,4,5,6,7,8,9 };
              shuffle(number, number + 9, gen);
@@ -266,7 +263,7 @@ bool validInput(int n)
                  return true;
              }
          }
-         //main back_tracking
+        
          for (int num = 1;num <= 9;++num) {
              if (safe(num, row, col)) {
                  board[row][col] = num;
