@@ -535,13 +535,20 @@ bool validInput(int n)
          window.setView(view);
 
          Texture wood_texture;
-         wood_texture.loadFromFile("C:/Users/Hammad Computer/Documents/GitHub/sudoku/PFproject/PFproject/assests/wood3.jpg");
+         wood_texture.loadFromFile("assests/wood3.jpg");
 
          Sprite background(wood_texture);
          background.setScale({
              (float)window.getSize().x / wood_texture.getSize().x,
              (float)window.getSize().y / wood_texture.getSize().y
              });
+
+        Texture icon_texture;
+         icon_texture.loadFromFile("assests/home-icon.png");
+         Sprite home(icon_texture);
+         home.setScale({ 0.12f,0.12f });
+         home.setPosition({ 855,565 });
+         
 
          SoundBuffer correct_buffer;
          SoundBuffer wrong_buffer;
@@ -794,12 +801,12 @@ bool validInput(int n)
                                  if (number_buttons[i].getGlobalBounds().contains(Vector2f(hori, vert))) {
                                      int num = i + 1;
                                      if (selected_r == -1 || selected_c == -1) {
-                                         feedback.setFillColor(Color::Red);
+                                         feedback.setFillColor(Color(190, 70, 60));
                                          feedback_msg = "Select a cell!";
 
                                      }
                                      else if (is_fixed_cell(board, selected_r, selected_c)) {
-                                         feedback.setFillColor(Color::Red);
+                                         feedback.setFillColor(Color(190, 70, 60));
                                          feedback_msg = "Fixed Cell!";
                                      }
                                      else {
@@ -807,7 +814,7 @@ bool validInput(int n)
                                          int prev_mistakes = count3;
                                          place_number(board, game, selected_r, selected_c, num, count1, count3);
                                          if (count3 > prev_mistakes) {
-                                             feedback.setFillColor(Color::Red);
+                                             feedback.setFillColor(Color(190, 70, 60));
                                              feedback_msg = "Wrong Move! :(";
                                              wrong_sound.play();
                                          }
@@ -828,12 +835,12 @@ bool validInput(int n)
                      }
                      if (menu == 2 && reset_button.getGlobalBounds().contains(Vector2f(hori, vert))) {
                          reset_game(board, game);
-                         feedback.setFillColor(Color::Red);
+                         feedback.setFillColor(Color(230, 190, 100));
                          feedback_msg = "Game Reset!";
                      }
                      if (menu == 2 && hint_button.getGlobalBounds().contains(Vector2f(hori, vert))) {
                          if (selected_r == -1 || selected_c == -1) {
-                             feedback.setFillColor(Color::Red);
+                             feedback.setFillColor(Color(190, 70, 60));
                              feedback_msg = "First select a cell!";
                          }
                          else {
@@ -850,15 +857,19 @@ bool validInput(int n)
                                  }
                              }
                              else {
-                                 feedback.setFillColor(Color::Red);
+                                 feedback.setFillColor(Color(190, 70, 60));
                                  feedback_msg = "Cell is fixed/filled!";
                              }
                          }
                      }
+                     if (menu == 2 && home.getGlobalBounds().contains(Vector2f(hori, vert)))
+                     {
+                         menu = 0;
+                     }
                          if (menu == 2 && new_game_button.getGlobalBounds().contains(Vector2f(hori, vert))) {
                              new_game(current_level);
 
-                             feedback.setFillColor(Color::Green);
+                             feedback.setFillColor(Color(230,190,100));
                              feedback_msg = "New Game!";
                          }
                          if (menu == 0 && play_button.getGlobalBounds().contains(Vector2f(hori, vert)))
@@ -924,12 +935,12 @@ bool validInput(int n)
 
                                  if (num != 0 || erase) {
                                      if (selected_r == -1 || selected_c == -1) {
-                                         feedback.setFillColor(Color::Red);
+                                         feedback.setFillColor(Color(190, 70, 60));
                                          feedback_msg = "Please select a cell First!:)";
                                      }
                                      else if (is_fixed_cell(board, selected_r, selected_c)) {
-                                         feedback.setFillColor(Color::Red);
-                                         feedback_msg = "It i a fixed cell :/";
+                                         feedback.setFillColor(Color(190, 70, 60));
+                                         feedback_msg = "It is a fixed cell :/";
                                      }
                                      else if (erase) {
                                          undo_number(board, game, selected_r, selected_c);
@@ -1071,6 +1082,8 @@ bool validInput(int n)
 
                      window.draw(hint_button);
                      window.draw(hint_text);
+
+                     window.draw(home);
 
                      feedback.setString(feedback_msg);
                      window.draw(feedback);
