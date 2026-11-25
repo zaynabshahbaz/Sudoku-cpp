@@ -520,14 +520,8 @@ bool validInput(int n)
          {
              return -1;
          }
-
-         Music bg_music;
-         bg_music.openFromFile("audio/background-muisc.ogg");
-         bg_music.setLooping(true);
-         bg_music.play();
-
-
-         sf::RenderWindow window(sf::VideoMode({ 1100,800 }), "Sudoku");     //creating maingame window
+     
+         sf::RenderWindow window(sf::VideoMode({ 1100,800 }), "Sudoku");
          View view(FloatRect({ 0,0 }, { 1100,800 }));
          window.setView(view);
 
@@ -551,7 +545,9 @@ bool validInput(int n)
          SoundBuffer wrong_buffer;
          Sound correct_sound(correct_buffer);
          Sound wrong_sound(wrong_buffer);
-         if (!correct_buffer.loadFromFile("audio/correct.ogg"))    //loading sound files
+         SoundBuffer click_buffer;
+         Sound click_sound(click_buffer);
+         if (!correct_buffer.loadFromFile("audio/correct.ogg"))
          {
              return 1;
          }
@@ -559,6 +555,7 @@ bool validInput(int n)
          {
              return 1;
          }
+         click_buffer.loadFromFile("audio/click.wav");
 
          //menu screen 1
          Text title(font);
@@ -794,6 +791,7 @@ bool validInput(int n)
                  }
                  if (event->is<Event::MouseButtonPressed>()) //mouse event
                  {
+                     bool special_sound = false;
                      Vector2i mouse_coordinates = Mouse::getPosition(window);
 
                      Vector2f mouse_position = window.mapPixelToCoords(mouse_coordinates);
@@ -837,11 +835,13 @@ bool validInput(int n)
                                              feedback.setFillColor(Color(190, 70, 60));
                                              feedback_msg = "Wrong Move! :(";
                                              wrong_sound.play();
+                                             special_sound = true;
                                          }
                                          else {
                                              feedback.setFillColor(Color(0, 128, 0));
                                              feedback_msg = "Number Placed!";
                                              correct_sound.play();
+                                             special_sound = true;
                                              if (check_win(game, solution)) {
                                                  handle_win(win_stats_text, win_current_score_text, win_high_score_text);
                                              }
@@ -927,7 +927,10 @@ bool validInput(int n)
                              feedback_msg = "Select a cell then press 1-9 or Backspace";
                              menu = 1;
                          }
-
+                         if (!special_sound)
+                         {
+                             click_sound.play();
+                         }
                      }
 
 
