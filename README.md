@@ -14,7 +14,6 @@ This project is a graphical Sudoku game developed in C++ using SFML. The game al
 - User-entered numbers
 - Mouse-based cell selection
 - Number input buttons
-- Number remaining counter
 - Mistake detection
 - Score system
 - Hint system
