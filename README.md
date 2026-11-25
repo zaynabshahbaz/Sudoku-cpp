@@ -1,5 +1,5 @@
 ## Sudoku Game(C++ & SFML)
-**Group Number: **4
+Group Number: 4
 **Team Members:**
 - Shifa Eman-       26L_0744
 - Zainab Shahbaz-   26L-0774
