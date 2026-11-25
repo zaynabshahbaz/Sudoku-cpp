@@ -633,37 +633,59 @@ bool validInput(int n)
          level.setString("Select difficulty level:");
          level.setCharacterSize(60);
          level.setFillColor(Color(230, 203, 168));
-         level.setPosition({ 250, 100 });
+         level.setPosition({ 250, 180 });
 
-         RectangleShape easy(Vector2f(200, 60));
+         CircleShape easy(1);
+         easy.setPointCount(100);
+         easy.setScale(Vector2f(175, 37.5));
          easy.setFillColor(Color(75, 46, 32));
-         easy.setPosition(Vector2f(400, 200));
+         easy.setPosition(Vector2f(380, 320));
 
          Text easy_text(font);
          easy_text.setString("Easy");
          easy_text.setCharacterSize(25);
          easy_text.setFillColor(Color::White);
-         easy_text.setPosition(Vector2f(475, 215));
+         FloatRect easy_bounds = easy_text.getLocalBounds();
+         easy_text.setOrigin({
+             easy_bounds.position.x + easy_bounds.size.x / 2,
+             easy_bounds.position.y+easy_bounds.size.y/2
+             });
+         easy_text.setPosition(Vector2f(550, 357.5));
 
-         RectangleShape medium(Vector2f(200, 60));
+         CircleShape medium(1);
+         medium.setPointCount(100);
+         medium.setScale(Vector2f(175, 37.5));
          medium.setFillColor(Color(75, 46, 32));
-         medium.setPosition(Vector2f(400, 280));
+         medium.setPosition(Vector2f(380, 425));
 
          Text medium_text(font);
          medium_text.setString("Medium");
          medium_text.setCharacterSize(25);
          medium_text.setFillColor(Color::White);
-         medium_text.setPosition(Vector2f(450, 295));
+         FloatRect medium_bounds = medium_text.getLocalBounds();
+         medium_text.setOrigin({
+             medium_bounds.position.x + medium_bounds.size.x / 2,
+             medium_bounds.position.y + medium_bounds.size.y / 2
+             });
+         medium_text.setPosition(Vector2f(550, 462.5));
 
-         RectangleShape hard(Vector2f(200, 60));
+         CircleShape hard(1);
+         hard.setPointCount(100);
+         hard.setScale(Vector2f(175, 37.5));
          hard.setFillColor(Color(75, 46, 32));
-         hard.setPosition(Vector2f(400, 360));
+         hard.setPosition(Vector2f(380, 530));
 
          Text hard_text(font);
          hard_text.setString("Hard");
          hard_text.setCharacterSize(25);
          hard_text.setFillColor(Color::White);
-         hard_text.setPosition(Vector2f(470, 375));
+         FloatRect hard_bounds = hard_text.getLocalBounds();
+         hard_text.setOrigin({
+             hard_bounds.position.x+hard_bounds.size.x/2,
+             hard_bounds.position.y+hard_bounds.size.y/2
+
+             });
+         hard_text.setPosition(Vector2f(550, 567.5));
          //meny 3 screen
          RectangleShape number_buttons[9];
          Text number_text(font);
