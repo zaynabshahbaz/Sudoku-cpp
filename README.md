@@ -1,11 +1,11 @@
-# Sudoku Game(C++ & SFML)
+## Sudoku Game(C++ & SFML)
 **Group Number: **4
 **Team Members:**
-Shifa Eman-       26L_0744
-Zainab Shahbaz-   26L-0774
-Hadia Nadeem-     26L-0777
+- Shifa Eman-       26L_0744
+- Zainab Shahbaz-   26L-0774
+- Hadia Nadeem-     26L-0777
 
-##Overview
+## Overview
 This is a desktop-based 9x9 Sudoku puzzle game developed in **C++** using the **SFML (Simple and Fast Multimedia Library)**. The goal of the game is to fill a 9x9 grid with digits so that each column, each row, and each of the nine 3x3 subgrids contain all digits from 1 to 9 without repetition. The game provides visual feedback, sound effects, hints, scoring, mistake tracking, and a win screen.
 
 
@@ -104,9 +104,9 @@ The project contains
 - README documentation
 
 ## Authors
--Hadia
--Zainab
--Shifa
+- Hadia
+- Zainab
+- Shifa
 
 
 
