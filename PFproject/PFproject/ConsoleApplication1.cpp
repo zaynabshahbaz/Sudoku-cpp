@@ -513,9 +513,9 @@ bool validInput(int n)
      int main()
      {
          int game_start = 0;
-         int empty_cell = 30;
+         int empty_cell = 30;    //no of empty cells
 
-         Font font;
+         Font font;                   //loading the font into game
          if (!font.openFromFile("Poppins-Regular.ttf"))
          {
              return -1;
@@ -527,24 +527,31 @@ bool validInput(int n)
          bg_music.play();
 
 
-         sf::RenderWindow window(sf::VideoMode({ 1100,800 }), "Sudoku");
+         sf::RenderWindow window(sf::VideoMode({ 1100,800 }), "Sudoku");     //creating maingame window
          View view(FloatRect({ 0,0 }, { 1100,800 }));
          window.setView(view);
 
-         Texture wood_texture;
-         wood_texture.loadFromFile("C:/Users/Hammad Computer/Documents/GitHub/sudoku/PFproject/PFproject/assests/wood3.jpg");
+         Texture wood_texture;    //loading background
+         wood_texture.loadFromFile("assests/wood3.jpg");
 
-         Sprite background(wood_texture);
-         background.setScale({
+         Sprite background(wood_texture);         //Background sprite created
+         background.setScale({                       //Stretch it to cover the window
              (float)window.getSize().x / wood_texture.getSize().x,
              (float)window.getSize().y / wood_texture.getSize().y
              });
+
+        Texture icon_texture;                 //loading home icon
+         icon_texture.loadFromFile("assests/home-icon.png");
+         Sprite home(icon_texture);
+         home.setScale({ 0.12f,0.12f });
+         home.setPosition({ 855,565 });
+         
 
          SoundBuffer correct_buffer;
          SoundBuffer wrong_buffer;
          Sound correct_sound(correct_buffer);
          Sound wrong_sound(wrong_buffer);
-         if (!correct_buffer.loadFromFile("audio/correct.ogg"))
+         if (!correct_buffer.loadFromFile("audio/correct.ogg"))    //loading sound files
          {
              return 1;
          }
@@ -555,106 +562,129 @@ bool validInput(int n)
 
          //menu screen 1
          Text title(font);
-         title.setString("Welcome to Sudoku!");
-         title.setFillColor(Color(230, 203, 168));
+         title.setString("Welcome to Sudoku!");      //text
+         title.setFillColor(Color(230, 203, 168));     //beige
          title.setCharacterSize(70);
          title.setPosition({ 200,150 });
          title.setStyle(Text::Bold);
 
-         RectangleShape play_button({ 300,80 });
+         RectangleShape play_button({ 300,80 });      //start button
          play_button.setPosition({ 400,300 });
          play_button.setFillColor(Color(75, 46, 32));
 
-         Text play_text(font);
+         Text play_text(font);                      //editing text of start button
          play_text.setString("Start game");
          play_text.setCharacterSize(30);
          play_text.setFillColor(Color::White);
          play_text.setPosition({ 465,320 });
 
-         RectangleShape exit_button({ 300,80 });
+         RectangleShape exit_button({ 300,80 });  //exit button
          exit_button.setPosition({ 400,430 });
          exit_button.setFillColor(Color(75, 46, 32));
 
-         Text exit_text(font);
+         Text exit_text(font);                   //font of exit button
          exit_text.setString("Exit");
          exit_text.setCharacterSize(30);
          exit_text.setFillColor(Color::White);
          exit_text.setPosition({ 505,450 });
 
          //menu screen 3
-         RectangleShape bottom_panel(Vector2f(500, 65));
+         RectangleShape bottom_panel(Vector2f(500, 65));     //panel for number buttons
          bottom_panel.setPosition(Vector2f(265, 555));
          bottom_panel.setFillColor(Color(40, 45, 60));
          bottom_panel.setOutlineThickness(2);
          bottom_panel.setOutlineColor(Color::White);
 
-         RectangleShape reset_button(Vector2f(150, 50));
+         RectangleShape reset_button(Vector2f(150, 50));       //rest button
          reset_button.setPosition(Vector2f(800, 430));
          reset_button.setFillColor(Color(75, 46, 32));
 
-         RectangleShape hint_button(Vector2f(150, 50));
+         RectangleShape hint_button(Vector2f(150, 50));            //hint button
          hint_button.setPosition(Vector2f(800, 500));
          hint_button.setFillColor(Color(75, 46, 32));
 
-         RectangleShape new_game_button(Vector2f(150, 50));
+         RectangleShape new_game_button(Vector2f(150, 50));         //new game button
          new_game_button.setFillColor(Color(75, 46, 32));
          new_game_button.setPosition(Vector2f(800, 360));
 
-         Text new_game_text(font);
+         Text new_game_text(font);                             //font of new game button
          new_game_text.setString("New Game");
          new_game_text.setCharacterSize(22);
          new_game_text.setFillColor(Color::White);
          new_game_text.setPosition(Vector2f(815, 370));
 
-         Text hint_text(font);
+         Text hint_text(font);                   //font of hint button
          hint_text.setString("Hint");
          hint_text.setCharacterSize(24);
          hint_text.setFillColor(Color::White);
          hint_text.setPosition(Vector2f(855, 510));
 
 
-         Text reset_text(font);
+         Text reset_text(font);                     //font of reset button
          reset_text.setString("Reset");
          reset_text.setCharacterSize(24);
          reset_text.setFillColor(Color::White);
          reset_text.setPosition(Vector2f(845, 440));
-         //meny screen 2
+         //menu screen 2
          Text level(font);
-         level.setString("Select difficulty level:");
+         level.setString("Select difficulty level:");    //text
          level.setCharacterSize(60);
          level.setFillColor(Color(230, 203, 168));
-         level.setPosition({ 250, 100 });
+         level.setPosition({ 250, 180 });
 
-         RectangleShape easy(Vector2f(200, 60));
+         CircleShape easy(1);
+         easy.setPointCount(100);                //easy button
+         easy.setScale(Vector2f(175, 37.5));      //scale to make it oval
          easy.setFillColor(Color(75, 46, 32));
-         easy.setPosition(Vector2f(400, 200));
+         easy.setPosition(Vector2f(380, 320));
 
          Text easy_text(font);
          easy_text.setString("Easy");
          easy_text.setCharacterSize(25);
          easy_text.setFillColor(Color::White);
-         easy_text.setPosition(Vector2f(475, 215));
+         FloatRect easy_bounds = easy_text.getLocalBounds(); 
 
-         RectangleShape medium(Vector2f(200, 60));
+         easy_text.setOrigin({   //set origin to centre
+             easy_bounds.position.x + easy_bounds.size.x / 2,
+             easy_bounds.position.y+easy_bounds.size.y/2
+             });
+         easy_text.setPosition(Vector2f(550, 357.5));   //setting position to centre
+
+         CircleShape medium(1);       //medium button
+         medium.setPointCount(100);
+         medium.setScale(Vector2f(175, 37.5));
          medium.setFillColor(Color(75, 46, 32));
-         medium.setPosition(Vector2f(400, 280));
+         medium.setPosition(Vector2f(380, 425));
 
-         Text medium_text(font);
+         Text medium_text(font);         //font of medium button
          medium_text.setString("Medium");
          medium_text.setCharacterSize(25);
          medium_text.setFillColor(Color::White);
-         medium_text.setPosition(Vector2f(450, 295));
+         FloatRect medium_bounds = medium_text.getLocalBounds();   //calculate dimensions to centre it
+         medium_text.setOrigin({
+             medium_bounds.position.x + medium_bounds.size.x / 2,
+             medium_bounds.position.y + medium_bounds.size.y / 2
+             });
+         medium_text.setPosition(Vector2f(550, 462.5));
 
-         RectangleShape hard(Vector2f(200, 60));
+         CircleShape hard(1);              //hard button
+         hard.setPointCount(100);
+         hard.setScale(Vector2f(175, 37.5));
          hard.setFillColor(Color(75, 46, 32));
-         hard.setPosition(Vector2f(400, 360));
+         hard.setPosition(Vector2f(380, 530));
 
          Text hard_text(font);
-         hard_text.setString("Hard");
+         hard_text.setString("Hard"); //font of hard button
          hard_text.setCharacterSize(25);
          hard_text.setFillColor(Color::White);
-         hard_text.setPosition(Vector2f(470, 375));
-         //meny 3 screen
+         FloatRect hard_bounds = hard_text.getLocalBounds();  //Calculate dimensins to centre it
+         hard_text.setOrigin({
+             hard_bounds.position.x+hard_bounds.size.x/2,
+             hard_bounds.position.y+hard_bounds.size.y/2
+
+             });
+         hard_text.setPosition(Vector2f(550, 567.5));
+         //menu 3 screen
          RectangleShape number_buttons[9];
          Text number_text(font);
          number_text.setCharacterSize(24);
@@ -791,12 +821,12 @@ bool validInput(int n)
                                  if (number_buttons[i].getGlobalBounds().contains(Vector2f(hori, vert))) {
                                      int num = i + 1;
                                      if (selected_r == -1 || selected_c == -1) {
-                                         feedback.setFillColor(Color::Red);
+                                         feedback.setFillColor(Color(190, 70, 60));
                                          feedback_msg = "Select a cell!";
 
                                      }
                                      else if (is_fixed_cell(board, selected_r, selected_c)) {
-                                         feedback.setFillColor(Color::Red);
+                                         feedback.setFillColor(Color(190, 70, 60));
                                          feedback_msg = "Fixed Cell!";
                                      }
                                      else {
@@ -804,7 +834,7 @@ bool validInput(int n)
                                          int prev_mistakes = count3;
                                          place_number(board, game, selected_r, selected_c, num, count1, count3);
                                          if (count3 > prev_mistakes) {
-                                             feedback.setFillColor(Color::Red);
+                                             feedback.setFillColor(Color(190, 70, 60));
                                              feedback_msg = "Wrong Move! :(";
                                              wrong_sound.play();
                                          }
@@ -825,12 +855,12 @@ bool validInput(int n)
                      }
                      if (menu == 2 && reset_button.getGlobalBounds().contains(Vector2f(hori, vert))) {
                          reset_game(board, game);
-                         feedback.setFillColor(Color::Red);
+                         feedback.setFillColor(Color(230, 190, 100));
                          feedback_msg = "Game Reset!";
                      }
                      if (menu == 2 && hint_button.getGlobalBounds().contains(Vector2f(hori, vert))) {
                          if (selected_r == -1 || selected_c == -1) {
-                             feedback.setFillColor(Color::Red);
+                             feedback.setFillColor(Color(190, 70, 60));
                              feedback_msg = "First select a cell!";
                          }
                          else {
@@ -847,15 +877,19 @@ bool validInput(int n)
                                  }
                              }
                              else {
-                                 feedback.setFillColor(Color::Red);
+                                 feedback.setFillColor(Color(190, 70, 60));
                                  feedback_msg = "Cell is fixed/filled!";
                              }
                          }
                      }
+                     if (menu == 2 && home.getGlobalBounds().contains(Vector2f(hori, vert)))
+                     {
+                         menu = 0;
+                     }
                          if (menu == 2 && new_game_button.getGlobalBounds().contains(Vector2f(hori, vert))) {
                              new_game(current_level);
 
-                             feedback.setFillColor(Color::Green);
+                             feedback.setFillColor(Color(230,190,100));
                              feedback_msg = "New Game!";
                          }
                          if (menu == 0 && play_button.getGlobalBounds().contains(Vector2f(hori, vert)))
@@ -921,12 +955,12 @@ bool validInput(int n)
 
                                  if (num != 0 || erase) {
                                      if (selected_r == -1 || selected_c == -1) {
-                                         feedback.setFillColor(Color::Red);
+                                         feedback.setFillColor(Color(190, 70, 60));
                                          feedback_msg = "Please select a cell First!:)";
                                      }
                                      else if (is_fixed_cell(board, selected_r, selected_c)) {
-                                         feedback.setFillColor(Color::Red);
-                                         feedback_msg = "It i a fixed cell :/";
+                                         feedback.setFillColor(Color(190, 70, 60));
+                                         feedback_msg = "It is a fixed cell :/";
                                      }
                                      else if (erase) {
                                          undo_number(board, game, selected_r, selected_c);
@@ -1068,6 +1102,8 @@ bool validInput(int n)
 
                      window.draw(hint_button);
                      window.draw(hint_text);
+
+                     window.draw(home);
 
                      feedback.setString(feedback_msg);
                      window.draw(feedback);
