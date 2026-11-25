@@ -1,8 +1,26 @@
-# Sudoku Game
+# Sudoku Game(C++ & SFML)
+**Group Number: **4
+**Team Members:**
+Shifa Eman-       26L_0744
+Zainab Shahbaz-   26L-0774
+Hadia Nadeem-     26L-0777
 
-## Game Description
+##Overview
+This is a desktop-based 9x9 Sudoku puzzle game developed in **C++** using the **SFML (Simple and Fast Multimedia Library)**. The goal of the game is to fill a 9x9 grid with digits so that each column, each row, and each of the nine 3x3 subgrids contain all digits from 1 to 9 without repetition. The game provides visual feedback, sound effects, hints, scoring, mistake tracking, and a win screen.
 
-This project is a graphical Sudoku game developed in C++ using SFML. The game allows the player to select a difficulty level and solve a randomly generated Sudoku puzzle. The game provides visual feedback, sound effects, hints, scoring, mistake tracking, and a win screen.
+
+## Game Layout
+### 1.Main Menu
+<img width="1110" height="809" alt="WhatsApp Image 2026-11-25 at 10 41 59 PM" src="https://github.com/user-attachments/assets/b9f6373e-712f-4b2e-b92b-4175a2713f97" />
+
+### 2.Difficulty Selection
+<img width="1140" height="802" alt="WhatsApp Image 2026-11-25 at 10 42 16 PM" src="https://github.com/user-attachments/assets/929c2a55-b9f4-4d46-b353-b7a740049fa1" />
+
+### 3. Gameplay Screen
+<img width="1127" height="809" alt="WhatsApp Image 2026-11-25 at 10 42 47 PM" src="https://github.com/user-attachments/assets/e12e818f-ea4a-40b5-a849-c81f88758bea" />
+
+### 4. Win Screen
+<img width="1124" height="813" alt="WhatsApp Image 2026-11-25 at 10 41 44 PM" src="https://github.com/user-attachments/assets/1b8994a3-d318-49ea-a957-ad7f2f4488cb" />
 
 ## Features
 
@@ -26,7 +44,6 @@ This project is a graphical Sudoku game developed in C++ using SFML. The game al
 - High-score functionality
 - Resizable/maximizable game window
 
-## Controls
 
 ### Mouse
 
@@ -38,9 +55,7 @@ This project is a graphical Sudoku game developed in C++ using SFML. The game al
 - Click the **Home** button to return to the main menu.
 
 ### Difficulty
-
 The player can choose:
-
 - Easy
 - Medium
 - Hard
@@ -81,6 +96,7 @@ The required assets must remain in their specified folders so that the game can 
 The project contains
 
 - C++ source code for the Sudoku game
+- `highscore.txt` file for storing highest score using filehandling
 - `assets` folder for images
 - `audio` folder for sound effects
 - Font files required by the game
@@ -88,9 +104,11 @@ The project contains
 - README documentation
 
 ## Authors
-Hadia
-Zainab
-Shifa
+-Hadia
+-Zainab
+-Shifa
+
+
 
 
 
