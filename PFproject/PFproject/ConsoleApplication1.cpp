@@ -7,6 +7,8 @@
 #include <SFML/Graphics.hpp>
 #include<SFML/Audio.hpp>
 #include<optional>
+
+
 using namespace std;
 using namespace sf;
 mt19937 gen(static_cast<unsigned int>(time(0)));//to make code lines smaller and efficient
@@ -175,6 +177,7 @@ bool validInput(int n)
              //recursion
              if (solve_sudoku()) {
                  return true;
+
             }
              // bacjtracking(removed n from this cell back to 0)
 
